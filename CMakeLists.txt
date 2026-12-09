@@ -77,7 +77,7 @@ endif()
 #  Target 2 — NextZip.app (standalone macOS app, same core)
 # ─────────────────────────────────────────────────────────────────────────────
 if(NEXTZIP_BUILD_APP)
-  set(NEXTZIP_APP_VERSION "1.0.1")
+  set(NEXTZIP_APP_VERSION "1.0.2")
 
   set(APP_SHELL_SOURCES
     shell-app/main.mm
