@@ -46,4 +46,13 @@
 - (void)openCurrentEditorFile;         // open the host's current file as an archive
 - (void)handleFileSaved:(NSString*)path; // write a temp we extracted back into its archive
 - (void)showAbout;
+
+// Headless entry points for the app's Finder Services (work without a window;
+// password prompts and error alerts are modal). Extract keeps paths and
+// auto-renames collisions; quick-add uses the default settings and returns the
+// archive path. The folder name for "Extract to <name>/" strips .tar.gz doubles.
+- (BOOL)extractArchiveAtPath:(NSString*)archivePath toFolder:(NSString*)dest;
+- (void)testArchiveAtPath:(NSString*)archivePath;
+- (nullable NSString*)quickAddInputs:(NSArray<NSString*>*)inputs format:(NSString*)fmt notify:(BOOL)notify;
++ (NSString*)extractFolderNameForArchive:(NSString*)archivePath;
 @end

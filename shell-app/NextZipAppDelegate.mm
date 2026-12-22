@@ -1,7 +1,9 @@
 #import "NextZipAppDelegate.h"
 #import "NextZipMainWindowController.h"
 #import "NextZipMenuBuilder.h"
+#import "NextZipLocalizer.h"
 #import "NextZipDialogs.h"
+#import "NextZipController.h"
 #include "SevenZipEngine.h"
 
 // MRU of recently-opened archive paths.
@@ -15,6 +17,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 @implementation NextZipAppDelegate {
 	NSMutableArray<NextZipMainWindowController*>* _wcs;
 	BOOL _serviceInvoked;   // a Finder Service ran → don't also pop an empty window on cold start
+	NextZipController* _serviceController;   // headless controller for the archive Services
 }
 
 - (instancetype)init {
@@ -25,6 +28,9 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 #pragma mark - Lifecycle
 
 - (void)applicationWillFinishLaunching:(NSNotification*)note {
+	// UI strings follow the system languages (Contents/Resources/localization/).
+	NSString* l10n = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"localization"];
+	[NextZipLocalizer loadFromDirectory:l10n language:[NextZipLocalizer systemLanguageStemInDirectory:l10n]];
 	[NSApp setMainMenu:[NextZipMenuBuilder buildMainMenuForDelegate:self]];
 	[NSApp setServicesProvider:self];   // Finder right-click → Services (see NSServices in Info.plist)
 }
@@ -46,6 +52,78 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 
 - (void)nzCompressAndEmail:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
 	[self _serviceCompress:[self _filePathsFromPasteboard:pboard] thenEmail:YES];
+}
+
+// 7-Zip-style archive actions (shown by Finder only for archive files —
+// NSSendFileTypes in Info.plist). They run on a headless controller: password
+// prompts and errors are modal, the result is revealed in Finder.
+- (NextZipController*)_serviceController {
+	if (!_serviceController) {
+		_serviceController = [[NextZipController alloc] init];
+		NSString* so = bundledSevenZipSo();
+		if (so.length) [_serviceController setEnginePath:so];
+	}
+	return _serviceController;
+}
+
+// A Service call is synchronous for the sender (Finder) and times out, so the
+// handlers only take the paths off the pasteboard and reply; the work — which
+// may run a modal password prompt, a long extract or the test report — runs on
+// the next main-queue turn.
+- (void)_runService:(NSPasteboard*)pboard work:(void (^)(NSArray<NSString*>* paths))work {
+	NSArray<NSString*>* paths = [self _filePathsFromPasteboard:pboard];
+	if (paths.count == 0) return;
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[NSApp activateIgnoringOtherApps:YES];
+		work(paths);
+		// Launched just for this Service and nothing is on screen → leave the
+		// Dock as we found it (same rule as terminate-after-last-window).
+		if (self->_wcs.count == 0) [NSApp terminate:nil];
+	});
+}
+
+- (void)nzExtractHere:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
+	[self _runService:pboard work:^(NSArray<NSString*>* paths) {
+		NSMutableArray<NSURL*>* made = [NSMutableArray array];
+		for (NSString* a in paths) {
+			NSString* dest = [a stringByDeletingLastPathComponent];
+			if ([[self _serviceController] extractArchiveAtPath:a toFolder:dest])
+				[made addObject:[NSURL fileURLWithPath:dest]];
+		}
+		if (made.count) [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:made];
+	}];
+}
+
+- (void)nzExtractToFolder:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
+	[self _runService:pboard work:^(NSArray<NSString*>* paths) {
+		NSMutableArray<NSURL*>* made = [NSMutableArray array];
+		for (NSString* a in paths) {
+			NSString* dest = [[a stringByDeletingLastPathComponent]
+			                  stringByAppendingPathComponent:[NextZipController extractFolderNameForArchive:a]];
+			if ([[self _serviceController] extractArchiveAtPath:a toFolder:dest])
+				[made addObject:[NSURL fileURLWithPath:dest]];
+		}
+		if (made.count) [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:made];
+	}];
+}
+
+- (void)nzOpenArchive:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
+	[self _runService:pboard work:^(NSArray<NSString*>* paths) {
+		for (NSString* a in paths) [self _openOrFocusArchive:a];
+	}];
+}
+
+- (void)nzTestArchive:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
+	[self _runService:pboard work:^(NSArray<NSString*>* paths) {
+		for (NSString* a in paths) [[self _serviceController] testArchiveAtPath:a];
+	}];
+}
+
+- (void)nzAddToZip:(NSPasteboard*)pboard userData:(NSString*)userData error:(NSString**)error {
+	[self _runService:pboard work:^(NSArray<NSString*>* paths) {
+		NSString* made = [[self _serviceController] quickAddInputs:paths format:@"zip" notify:NO];
+		if (made) [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[[NSURL fileURLWithPath:made]]];
+	}];
 }
 
 - (NSArray<NSString*>*)_filePathsFromPasteboard:(NSPasteboard*)pboard {
@@ -71,8 +149,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 	NZAddOptions* o = [NextZipDialogs runAddForInputs:paths];
 	if (!o || o.archivePath.length == 0) return;             // cancelled
 	if ([[NSFileManager defaultManager] fileExistsAtPath:o.archivePath]) {
-		[self _serviceAlert:@"Archive already exists"
-		               info:[NSString stringWithFormat:@"%@\n\n(Adding into an existing archive isn't supported here.)", o.archivePath]];
+		[self _serviceAlert:NZ(NZS_SVC_EXISTS) info:NZF(NZS_SVC_EXISTS_INFO, o.archivePath)];
 		return;
 	}
 
@@ -98,7 +175,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 	for (NSString* p in paths) ins.push_back(p.UTF8String);
 
 	if (!eng.compress(o.archivePath.UTF8String, opt, ins)) {
-		[self _serviceAlert:@"Could not create archive" info:[NSString stringWithUTF8String:eng.error().c_str()]];
+		[self _serviceAlert:NZ(NZS_SVC_CREATE_FAILED) info:[NSString stringWithUTF8String:eng.error().c_str()]];
 		return;
 	}
 	NSURL* arcURL = [NSURL fileURLWithPath:o.archivePath];
@@ -148,14 +225,13 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 	// Fallback 2: open a blank message in the default app + select the file to drag in.
 	[[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:@[arcURL]];
 	[[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"mailto:?subject=Archive%20attached"]];
-	[self _serviceAlert:@"Archive created — attach it manually"
-	               info:[NSString stringWithFormat:@"%@\n\nYour mail app couldn't be scripted to attach the file. It's now selected in Finder — drag it into the new message.", path]];
+	[self _serviceAlert:NZ(NZS_SVC_ATTACH_MANUAL) info:NZF(NZS_SVC_ATTACH_INFO, path)];
 }
 
 - (void)_serviceAlert:(NSString*)msg info:(NSString*)info {
 	NSAlert* a = [[NSAlert alloc] init];
 	a.messageText = msg; a.informativeText = info ?: @"";
-	[a addButtonWithTitle:@"OK"]; [a runModal];
+	[a addButtonWithTitle:NZ(NZS_OK)]; [a runModal];
 }
 
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication*)sender { return YES; }
@@ -223,7 +299,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 - (IBAction)openArchive:(nullable id)sender {
 	NSOpenPanel* p = [NSOpenPanel openPanel];
 	p.canChooseFiles = YES; p.canChooseDirectories = NO; p.allowsMultipleSelection = YES;
-	p.message = @"Choose an archive to open.";
+	p.message = NZ(NZS_OPEN_PANEL_MSG);
 	// No type filter: the engine content-detects every format 7-Zip reads.
 	NSWindow* parent = NSApp.keyWindow ?: _wcs.firstObject.window;
 	void (^handle)(NSModalResponse) = ^(NSModalResponse rc) {
@@ -247,9 +323,9 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 		[m removeObjectAtIndex:(NSUInteger)idx];
 		[[NSUserDefaults standardUserDefaults] setObject:m forKey:kRecentArchivesKey];
 		NSAlert* a = [[NSAlert alloc] init];
-		a.messageText = @"File not found";
+		a.messageText = NZ(NZS_FILE_NOT_FOUND);
 		a.informativeText = path;
-		[a addButtonWithTitle:@"OK"]; [a runModal];
+		[a addButtonWithTitle:NZ(NZS_OK)]; [a runModal];
 	}
 }
 
@@ -266,7 +342,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 
 - (NSMenu*)applicationDockMenu:(NSApplication*)sender {
 	NSMenu* menu = [[NSMenu alloc] init];
-	NSMenuItem* it = [[NSMenuItem alloc] initWithTitle:@"New Window"
+	NSMenuItem* it = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_NEW_WINDOW)
 	                                            action:@selector(newWindow:) keyEquivalent:@""];
 	it.target = self; [menu addItem:it];
 	return menu;
@@ -275,11 +351,11 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 #pragma mark - Open Recent (NSMenuDelegate)
 
 - (void)menuNeedsUpdate:(NSMenu*)menu {
-	if (![menu.title isEqualToString:@"Open Recent"]) return;
+	if (![menu.title isEqualToString:NZ(NZS_MENU_OPEN_RECENT)]) return;
 	[menu removeAllItems];
 	NSArray* mru = [[NSUserDefaults standardUserDefaults] arrayForKey:kRecentArchivesKey] ?: @[];
 	if (mru.count == 0) {
-		NSMenuItem* empty = [[NSMenuItem alloc] initWithTitle:@"(no recent archives)" action:nil keyEquivalent:@""];
+		NSMenuItem* empty = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_NO_RECENT) action:nil keyEquivalent:@""];
 		empty.enabled = NO; [menu addItem:empty];
 		return;
 	}
@@ -292,7 +368,7 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 		[menu addItem:it];
 	}
 	[menu addItem:[NSMenuItem separatorItem]];
-	NSMenuItem* clear = [[NSMenuItem alloc] initWithTitle:@"Clear Menu"
+	NSMenuItem* clear = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_CLEAR)
 	                                              action:@selector(clearRecentArchives:) keyEquivalent:@""];
 	clear.target = self; [menu addItem:clear];
 }
