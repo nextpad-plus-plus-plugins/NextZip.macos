@@ -24,3 +24,6 @@ deps/7z.so
 
 # Release zips (also attached to GitHub releases)
 dist/
+
+# translation review tables / proposed files (tools/translate_l10n.py output)
+tools/l10n-pending/

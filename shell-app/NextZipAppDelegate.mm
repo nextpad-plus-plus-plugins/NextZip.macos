@@ -4,6 +4,7 @@
 #import "NextZipLocalizer.h"
 #import "NextZipDialogs.h"
 #import "NextZipController.h"
+#import "NextZipPrefs.h"
 #include "SevenZipEngine.h"
 
 // MRU of recently-opened archive paths.
@@ -30,7 +31,8 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 - (void)applicationWillFinishLaunching:(NSNotification*)note {
 	// UI strings follow the system languages (Contents/Resources/localization/).
 	NSString* l10n = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"localization"];
-	[NextZipLocalizer loadFromDirectory:l10n language:[NextZipLocalizer systemLanguageStemInDirectory:l10n]];
+	[NextZipLocalizer loadFromDirectory:l10n
+	                           language:[NextZipPrefs languageOverride] ?: [NextZipLocalizer systemLanguageStemInDirectory:l10n]];
 	[NSApp setMainMenu:[NextZipMenuBuilder buildMainMenuForDelegate:self]];
 	[NSApp setServicesProvider:self];   // Finder right-click → Services (see NSServices in Info.plist)
 }
@@ -332,6 +334,8 @@ static NSString* bundledSevenZipSo(void) { return [[NSBundle mainBundle] pathFor
 - (IBAction)clearRecentArchives:(nullable id)sender {
 	[[NSUserDefaults standardUserDefaults] removeObjectForKey:kRecentArchivesKey];
 }
+
+- (IBAction)showPreferences:(nullable id)sender { [NextZipDialogs runPreferences]; }
 
 - (IBAction)showNextZipHelp:(nullable id)sender {
 	NSURL* url = [NSURL URLWithString:kHelpURL];

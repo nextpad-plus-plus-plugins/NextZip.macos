@@ -46,6 +46,7 @@
 - (void)openCurrentEditorFile;         // open the host's current file as an archive
 - (void)handleFileSaved:(NSString*)path; // write a temp we extracted back into its archive
 - (void)showAbout;
+- (void)showPreferences;               // modal NextZip Preferences (both shells)
 
 // Headless entry points for the app's Finder Services (work without a window;
 // password prompts and error alerts are modal). Extract keeps paths and

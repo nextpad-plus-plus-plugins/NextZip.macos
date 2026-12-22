@@ -8,6 +8,7 @@
  */
 #import "NextZipDialogs.h"
 #import "NextZipLocalizer.h"
+#import "NextZipPrefs.h"
 
 @implementation NZAddOptions @end
 @implementation NZExtractOptions @end
@@ -471,6 +472,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 
 	self.overwritePopup = nzPopup();
 	[self.overwritePopup addItemsWithTitles:@[NZ(NZS_OVERWRITE_ALWAYS), NZ(NZS_OVERWRITE_SKIP), NZ(NZS_OVERWRITE_RENAME)]];
+	[self.overwritePopup selectItemAtIndex:[NextZipPrefs overwriteMode]];
 	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_OVERWRITE_MODE)), self.overwritePopup])];
 
 	self.pwField = [NSTextField textFieldWithString:@""];
@@ -608,8 +610,92 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 }
 @end
 
+// ── Preferences ──────────────────────────────────────────────────────────────
+@interface _NZPrefsController : NSObject
+@property (strong) NSWindow* win;
+@property (strong) NSButton* hideMetaCheck;
+@property (strong) NSPopUpButton* overwritePopup;
+@property (strong) NSPopUpButton* levelPopup;
+@property (strong) NSPopUpButton* langPopup;
+@property (strong) NSArray<NSArray<NSString*>*>* languages;
+@end
+@implementation _NZPrefsController
+- (void)build {
+	NSStackView* v = [[NSStackView alloc] init];
+	v.orientation = NSUserInterfaceLayoutOrientationVertical;
+	v.alignment = NSLayoutAttributeLeading; v.spacing = 12;
+	v.translatesAutoresizingMaskIntoConstraints = NO;
+	v.edgeInsets = NSEdgeInsetsMake(18,18,18,18);
+
+	self.hideMetaCheck = [NSButton checkboxWithTitle:NZ(NZS_PREFS_HIDE_MACOSX) target:nil action:nil];
+	self.hideMetaCheck.state = [NextZipPrefs hideMacMetadata] ? NSControlStateValueOn : NSControlStateValueOff;
+	[v addArrangedSubview:self.hideMetaCheck];
+
+	self.overwritePopup = nzPopup();
+	[self.overwritePopup addItemsWithTitles:@[NZ(NZS_OVERWRITE_ALWAYS), NZ(NZS_OVERWRITE_SKIP), NZ(NZS_OVERWRITE_RENAME)]];
+	[self.overwritePopup selectItemAtIndex:[NextZipPrefs overwriteMode]];
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_PREFS_OVERWRITE)), self.overwritePopup])];
+
+	self.levelPopup = nzPopup();
+	nzFill(self.levelPopup, @[@[NZ(NZS_LEVEL_STORE),@0],@[NZ(NZS_LEVEL_FASTEST),@1],@[NZ(NZS_LEVEL_FAST),@3],
+	                          @[NZ(NZS_LEVEL_NORMAL),@5],@[NZ(NZS_LEVEL_MAXIMUM),@7],@[NZ(NZS_LEVEL_ULTRA),@9]]);
+	int lvl = [NextZipPrefs quickAddLevel];
+	for (NSMenuItem* it in self.levelPopup.itemArray)
+		if ([it.representedObject intValue] == lvl) { [self.levelPopup selectItem:it]; break; }
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_PREFS_QUICK_LEVEL)), self.levelPopup])];
+
+	self.languages = [NextZipLocalizer availableLanguages];
+	self.langPopup = nzPopup();
+	[self.langPopup addItemWithTitle:NZ(NZS_PREFS_LANG_AUTO)];
+	NSString* cur = [NextZipPrefs languageOverride];
+	for (NSArray<NSString*>* pair in self.languages) {
+		[self.langPopup addItemWithTitle:pair[1]];
+		if (cur && [cur caseInsensitiveCompare:pair[0]] == NSOrderedSame) [self.langPopup selectItem:self.langPopup.lastItem];
+	}
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_PREFS_LANGUAGE)), self.langPopup])];
+	NSTextField* hint = nzLabel(NZ(NZS_PREFS_RELAUNCH));
+	hint.textColor = [NSColor secondaryLabelColor]; hint.font = [NSFont systemFontOfSize:11];
+	[v addArrangedSubview:hint];
+
+	NSButton* cancel = [NSButton buttonWithTitle:NZ(NZS_CANCEL) target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
+	NSButton* ok = [NSButton buttonWithTitle:NZ(NZS_SAVE) target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
+	NSStackView* buttons = nzRow(@[cancel, ok]);
+	[v addArrangedSubview:buttons];
+	[buttons.trailingAnchor constraintEqualToAnchor:v.trailingAnchor constant:-18].active = YES;
+
+	NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,460,10)
+		styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
+	w.title = NZ(NZS_PREFS_TITLE);
+	w.contentView = v;
+	[w setContentSize:v.fittingSize]; [w center];
+	self.win = w;
+}
+- (void)ok:(id)s {
+	[NextZipPrefs setHideMacMetadata:self.hideMetaCheck.state == NSControlStateValueOn];
+	[NextZipPrefs setOverwriteMode:(int)self.overwritePopup.indexOfSelectedItem];
+	[NextZipPrefs setQuickAddLevel:[self.levelPopup.selectedItem.representedObject intValue]];
+	NSInteger li = self.langPopup.indexOfSelectedItem;   // 0 = automatic
+	[NextZipPrefs setLanguageOverride:(li > 0 && (NSUInteger)(li - 1) < self.languages.count) ? self.languages[(NSUInteger)(li - 1)][0] : nil];
+	[NSApp stopModalWithCode:NSModalResponseOK];
+}
+- (void)cancel:(id)s { [NSApp stopModalWithCode:NSModalResponseCancel]; }
+- (BOOL)run {
+	NSModalResponse resp = [NSApp runModalForWindow:self.win];
+	[self.win orderOut:nil];
+	return resp == NSModalResponseOK;
+}
+@end
+
 // ════════════════════════════════════════════════════════════════════════════
 @implementation NextZipDialogs
+
++ (BOOL)runPreferences {
+	_NZPrefsController* c = [_NZPrefsController new];
+	[c build];
+	BOOL saved = [c run];
+	if (saved) [[NSNotificationCenter defaultCenter] postNotificationName:NextZipPrefsDidChangeNotification object:nil];
+	return saved;
+}
 
 + (NZAddOptions*)runAddForInputs:(NSArray<NSString*>*)inputs {
 	if (inputs.count == 0) return nil;

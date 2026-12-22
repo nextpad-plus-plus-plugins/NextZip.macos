@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="Show NextZip Archive Manager"/>
       <Item id="1903" name="Open Current File as Archive"/>
+      <Item id="1904" name="NextZip Preferences…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip Preferences"/>
+      <Item id="2002" name="Settings…"/>
+      <Item id="2003" name="Hide macOS metadata entries (__MACOSX, ._ files)"/>
+      <Item id="2004" name="Default overwrite mode:"/>
+      <Item id="2005" name="Quick-add compression level:"/>
+      <Item id="2006" name="Language:"/>
+      <Item id="2007" name="Automatic (Nextpad++ / system language)"/>
+      <Item id="2008" name="Language changes take effect after a relaunch."/>
+      <Item id="2009" name="Save"/>
     </Strings>
   </Native-Langue>
 </NextZip>

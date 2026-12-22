@@ -17,9 +17,10 @@
 #include "NextZipController.h"
 #include "NextZipHost.h"
 #include "NextZipLocalizer.h"
+#include "NextZipPrefs.h"
 
 static const char* PLUGIN_NAME = "NextZip";
-static const int   NB_FUNC = 5;
+static const int   NB_FUNC = 6;
 static FuncItem    funcItem[NB_FUNC];
 static NppData     nppData;
 
@@ -112,6 +113,7 @@ static void cmdShowPanel()    { (void)controller(); [g_host togglePanel]; }
 static void cmdOpenArchive()  { [controller() showOpenPanel]; }
 static void cmdOpenCurrent()  { [controller() openCurrentEditorFile]; }
 static void cmdAbout()        { [controller() showAbout]; }
+static void cmdPrefs()        { [controller() showPreferences]; }
 
 // ── exports ───────────────────────────────────────────────────────────────────
 // The plugin's own folder (…/plugins/NextZip), located from this dylib's path:
@@ -131,7 +133,7 @@ extern "C" NPP_EXPORT void setInfo(NppData data) {
 	NSString* dir = pluginDirectory();
 	NSString* lang = @"english";
 	if (dir) lang = [NextZipLocalizer loadFromDirectory:[dir stringByAppendingPathComponent:@"localization"]
-	                                           language:[NextZipLocalizer hostLanguageStem]];
+	                                           language:[NextZipPrefs languageOverride] ?: [NextZipLocalizer hostLanguageStem]];
 	os_log(OS_LOG_DEFAULT, "[NextZip] language: %{public}s (host says %{public}s, strings in %{public}s)",
 	       lang.UTF8String, [NextZipLocalizer hostLanguageStem].UTF8String, (dir ?: @"?").UTF8String);
 	strlcpy(funcItem[0]._itemName, NZ(NZS_PLUGIN_SHOW_PANEL).UTF8String,   NPP_MENU_ITEM_SIZE);
@@ -140,10 +142,12 @@ extern "C" NPP_EXPORT void setInfo(NppData data) {
 	funcItem[1]._pFunc = cmdOpenArchive; funcItem[1]._init2Check = false; funcItem[1]._pShKey = nullptr;
 	strlcpy(funcItem[2]._itemName, NZ(NZS_PLUGIN_OPEN_CURRENT).UTF8String, NPP_MENU_ITEM_SIZE);
 	funcItem[2]._pFunc = cmdOpenCurrent; funcItem[2]._init2Check = false; funcItem[2]._pShKey = nullptr;
-	strlcpy(funcItem[3]._itemName, "—",                                    NPP_MENU_ITEM_SIZE);
-	funcItem[3]._pFunc = nullptr;        funcItem[3]._init2Check = false; funcItem[3]._pShKey = nullptr;
-	strlcpy(funcItem[4]._itemName, NZ(NZS_MENU_ABOUT).UTF8String,          NPP_MENU_ITEM_SIZE);
-	funcItem[4]._pFunc = cmdAbout;       funcItem[4]._init2Check = false; funcItem[4]._pShKey = nullptr;
+	strlcpy(funcItem[3]._itemName, NZ(NZS_PLUGIN_PREFS).UTF8String,        NPP_MENU_ITEM_SIZE);
+	funcItem[3]._pFunc = cmdPrefs;       funcItem[3]._init2Check = false; funcItem[3]._pShKey = nullptr;
+	strlcpy(funcItem[4]._itemName, "—",                                    NPP_MENU_ITEM_SIZE);
+	funcItem[4]._pFunc = nullptr;        funcItem[4]._init2Check = false; funcItem[4]._pShKey = nullptr;
+	strlcpy(funcItem[5]._itemName, NZ(NZS_MENU_ABOUT).UTF8String,          NPP_MENU_ITEM_SIZE);
+	funcItem[5]._pFunc = cmdAbout;       funcItem[5]._init2Check = false; funcItem[5]._pShKey = nullptr;
 }
 
 extern "C" NPP_EXPORT const char* getName() { return PLUGIN_NAME; }

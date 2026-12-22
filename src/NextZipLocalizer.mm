@@ -3,6 +3,7 @@
 static NSDictionary<NSNumber*, NSString*>* gEnglish;
 static NSDictionary<NSNumber*, NSString*>* gOverlay;
 static NSString* gLanguage = @"english";
+static NSString* gDirectory;
 
 // ── minimal reader for <Item id="…" name="…"/> rows ─────────────────────────
 @interface _NZLangParser : NSObject <NSXMLParserDelegate>
@@ -41,6 +42,7 @@ NSString* NZF(NZStr id, ...) {
 @implementation NextZipLocalizer
 
 + (NSString*)loadFromDirectory:(NSString*)dir language:(NSString*)stem {
+	gDirectory = dir;
 	NSDictionary* en = nzParseFile([dir stringByAppendingPathComponent:@"english.xml"]);
 	if (en) gEnglish = en;
 	gOverlay = nil; gLanguage = @"english";
@@ -106,6 +108,26 @@ static NSString* nzLanguageFile(NSString* dir, NSString* stem) {
 }
 
 + (NSString*)currentLanguage { return gLanguage; }
++ (NSString*)directory { return gDirectory; }
+
++ (NSArray<NSArray<NSString*>*>*)availableLanguages {
+	NSMutableArray* out = [NSMutableArray array];
+	if (!gDirectory) return out;
+	NSRegularExpression* rx = [NSRegularExpression regularExpressionWithPattern:@"Native-Langue name=\"([^\"]+)\"" options:0 error:nil];
+	NSArray* files = [[[NSFileManager defaultManager] contentsOfDirectoryAtPath:gDirectory error:nil]
+	                  sortedArrayUsingSelector:@selector(caseInsensitiveCompare:)];
+	for (NSString* f in files) {
+		if (![f.pathExtension isEqualToString:@"xml"]) continue;
+		NSString* stem = f.stringByDeletingPathExtension;
+		NSString* head = [[NSString alloc] initWithData:[[NSFileHandle fileHandleForReadingAtPath:[gDirectory stringByAppendingPathComponent:f]] readDataOfLength:2000]
+		                                       encoding:NSUTF8StringEncoding] ?: @"";
+		NSTextCheckingResult* m = [rx firstMatchInString:head options:0 range:NSMakeRange(0, head.length)];
+		NSString* name = m ? [head substringWithRange:[m rangeAtIndex:1]] : stem;
+		NSArray* pair = @[stem, name];
+		if ([stem isEqualToString:@"english"]) [out insertObject:pair atIndex:0]; else [out addObject:pair];
+	}
+	return out;
+}
 
 + (NSString*)stringForId:(NSInteger)id {
 	NSString* s = gOverlay[@(id)];

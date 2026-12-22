@@ -15,7 +15,7 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenu*)buildMainMenuForDelegate:(NextZipAppDelegate*)delegate {
 	NSMenu* root = [[NSMenu alloc] initWithTitle:@""];
-	[root addItem:[self _appMenu]];
+	[root addItem:[self _appMenuForDelegate:delegate]];
 	[root addItem:[self _fileMenuForDelegate:delegate]];
 	[root addItem:[self _editMenu]];
 	[root addItem:[self _windowMenu]];
@@ -25,11 +25,13 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 #pragma mark - Application menu
 
-+ (NSMenuItem*)_appMenu {
++ (NSMenuItem*)_appMenuForDelegate:(NextZipAppDelegate*)delegate {
 	NSMenuItem* appMenuItem = [[NSMenuItem alloc] init];
 	NSMenu* appMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_PRODUCT)];
 
 	addItem(appMenu, NZ(NZS_MENU_ABOUT), @selector(orderFrontStandardAboutPanel:), @"", 0, NSApp);
+	[appMenu addItem:[NSMenuItem separatorItem]];
+	addItem(appMenu, NZ(NZS_MENU_SETTINGS), @selector(showPreferences:), @",", 0, delegate);
 	[appMenu addItem:[NSMenuItem separatorItem]];
 
 	NSMenuItem* services = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_SERVICES) action:nil keyEquivalent:@""];

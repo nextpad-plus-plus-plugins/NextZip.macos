@@ -189,6 +189,17 @@
       <!-- 19xx 插件菜单 -->
       <Item id="1901" name="显示 NextZip 压缩包管理器"/>
       <Item id="1903" name="将当前文件作为压缩包打开"/>
+      <Item id="1904" name="NextZip 偏好设置…"/>
+      <!-- 20xx 偏好设置 -->
+      <Item id="2001" name="NextZip 偏好设置"/>
+      <Item id="2002" name="设置…"/>
+      <Item id="2003" name="隐藏 macOS 元数据条目（__MACOSX、._ 文件）"/>
+      <Item id="2004" name="默认覆盖方式："/>
+      <Item id="2005" name="快速添加的压缩等级："/>
+      <Item id="2006" name="语言："/>
+      <Item id="2007" name="自动（跟随 Nextpad++ / 系统语言）"/>
+      <Item id="2008" name="语言更改在重新启动后生效。"/>
+      <Item id="2009" name="存储"/>
     </Strings>
   </Native-Langue>
 </NextZip>

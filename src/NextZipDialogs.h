@@ -52,4 +52,7 @@
 // entered password (possibly empty), or nil if the user cancelled. `archiveName`
 // is shown in the prompt; pass `wrong:YES` on a retry to show the bad-password hint.
 + (nullable NSString*)promptPasswordForArchive:(nullable NSString*)archiveName wrong:(BOOL)wrong;
+// Modal Preferences window (NextZipPrefs). Returns YES when saved; posts
+// NextZipPrefsDidChangeNotification so open listings refresh.
++ (BOOL)runPreferences;
 @end

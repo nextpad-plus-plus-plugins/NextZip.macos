@@ -22,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (IBAction)openRecentArchive:(id)sender;           // tag = MRU index
 - (IBAction)clearRecentArchives:(nullable id)sender;
 - (IBAction)showNextZipHelp:(nullable id)sender;
+- (IBAction)showPreferences:(nullable id)sender;
 
 @end
 

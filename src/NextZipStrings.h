@@ -203,7 +203,19 @@ enum NZStr {
 
 	// 19xx — plugin menu (FuncItems)
 	NZS_PLUGIN_SHOW_PANEL = 1901,  // Show NextZip Archive Manager
-	NZS_PLUGIN_OPEN_CURRENT = 1903 // Open Current File as Archive
+	NZS_PLUGIN_OPEN_CURRENT = 1903, // Open Current File as Archive
+	NZS_PLUGIN_PREFS      = 1904,  // NextZip Preferences…
+
+	// 20xx — Preferences
+	NZS_PREFS_TITLE       = 2001,  // NextZip Preferences
+	NZS_MENU_SETTINGS     = 2002,  // Settings…
+	NZS_PREFS_HIDE_MACOSX = 2003,  // Hide macOS metadata entries (__MACOSX, ._ files)
+	NZS_PREFS_OVERWRITE   = 2004,  // Default overwrite mode:
+	NZS_PREFS_QUICK_LEVEL = 2005,  // Quick-add compression level:
+	NZS_PREFS_LANGUAGE    = 2006,  // Language:
+	NZS_PREFS_LANG_AUTO   = 2007,  // Automatic (Nextpad++ / system language)
+	NZS_PREFS_RELAUNCH    = 2008,  // Language changes take effect after a relaunch.
+	NZS_SAVE              = 2009   // Save
 };
 
 #endif // NEXTZIP_STRINGS_H

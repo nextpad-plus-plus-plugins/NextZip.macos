@@ -33,6 +33,11 @@ NSString* NZF(NZStr id, ...);
 + (NSString*)systemLanguageStemInDirectory:(NSString*)dir;
 
 + (NSString*)currentLanguage;
+/// The directory the language files were loaded from (nil before loading).
++ (nullable NSString*)directory;
+/// Stem → native display name (from each file's Native-Langue/@name) for every
+/// language file in the loaded directory, English first.
++ (NSArray<NSArray<NSString*>*>*)availableLanguages;
 + (NSString*)stringForId:(NSInteger)id;
 /// Every ID known to the English registry (for tests).
 + (NSArray<NSNumber*>*)allIds;

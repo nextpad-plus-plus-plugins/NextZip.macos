@@ -12,6 +12,7 @@
 #include "NextZipController.h"
 #include "NextZipDialogs.h"
 #include "NextZipLocalizer.h"
+#include "NextZipPrefs.h"
 #include "SevenZipEngine.h"
 #include <memory>
 #include <vector>
@@ -94,11 +95,21 @@ FMNode* findDirByPath(FMNode* root, const std::vector<std::string>& path) {
 	return cur;
 }
 
+// Finder's "Compress" adds a __MACOSX/ folder of ._* AppleDouble files (resource
+// forks, xattrs) — noise for everyone else, hidden from listings by default.
+static bool isMacMetadataPath(const std::vector<std::string>& comps) {
+	if (comps.empty()) return false;
+	if (comps.front() == "__MACOSX") return true;
+	return comps.back().size() > 2 && comps.back().compare(0, 2, "._") == 0;
+}
+
 FMNode* buildTree(const std::vector<NZEntry>& entries) {
 	FMNode* root = new FMNode; root->isDir = true;
+	const bool hideMeta = [NextZipPrefs hideMacMetadata];
 	for (int i = 0; i < (int)entries.size(); i++) {
 		std::vector<std::string> comps = splitPath(entries[i].path);
 		if (comps.empty()) continue;
+		if (hideMeta && isMacMetadataPath(comps)) continue;
 		FMNode* cur = root;
 		for (size_t k = 0; k + 1 < comps.size(); k++) cur = findOrAddDir(cur, comps[k]);
 		const std::string& leaf = comps.back();
@@ -186,7 +197,11 @@ BOOL looksLikeArchive(NSString* path) {
 }
 
 - (instancetype)init {
-	if ((self = [super init])) { _engine.reset(new NextZipEngine()); _root = _cwd = nullptr; }
+	if ((self = [super init])) {
+		_engine.reset(new NextZipEngine()); _root = _cwd = nullptr;
+		[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(prefsDidChange:)
+		                                             name:NextZipPrefsDidChangeNotification object:nil];
+	}
 	return self;
 }
 - (void)dealloc { [[NSNotificationCenter defaultCenter] removeObserver:self]; freeTree(_root); }
@@ -1152,7 +1167,7 @@ BOOL looksLikeArchive(NSString* path) {
 	if (base.length == 0) base = NZ(NZS_DEFAULT_ARCHIVE);
 	NSString* dest = [dir stringByAppendingPathComponent:[base stringByAppendingPathExtension:fmt]];
 	NZAddOptions* o = [NZAddOptions new];
-	o.archivePath = dest; o.format = fmt; o.level = 5; o.password = @""; o.encryptNames = NO; o.deleteAfter = NO;
+	o.archivePath = dest; o.format = fmt; o.level = [NextZipPrefs quickAddLevel]; o.password = @""; o.encryptNames = NO; o.deleteAfter = NO;
 	return [self performAdd:o inputs:inputs notify:notify] ? dest : nil;
 }
 - (void)performAdd:(NZAddOptions*)o inputs:(NSArray<NSString*>*)inputs {
@@ -1217,13 +1232,13 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 }
 - (void)fsExtractHere:(id)s {
 	NSString* a = [self singleArchiveSelection]; if (!a) return;
-	[self extractArchive:a to:[a stringByDeletingLastPathComponent] password:@"" flatten:NO overwrite:0 eliminateRoot:NO];
+	[self extractArchive:a to:[a stringByDeletingLastPathComponent] password:@"" flatten:NO overwrite:[NextZipPrefs overwriteMode] eliminateRoot:NO];
 }
 - (void)fsExtractToSub:(id)s {
 	NSString* a = [self singleArchiveSelection]; if (!a) return;
 	NSString* sub = [[a stringByDeletingLastPathComponent]
 	                  stringByAppendingPathComponent:nzExtractFolderName(a)];
-	[self extractArchive:a to:sub password:@"" flatten:NO overwrite:0 eliminateRoot:NO];
+	[self extractArchive:a to:sub password:@"" flatten:NO overwrite:[NextZipPrefs overwriteMode] eliminateRoot:NO];
 }
 - (void)extractArchive:(NSString*)archivePath to:(NSString*)dest password:(NSString*)pw
                flatten:(BOOL)flatten overwrite:(int)overwrite eliminateRoot:(BOOL)elim {
@@ -1232,11 +1247,22 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	if (ok) [self alert:NZ(NZS_EXTRACT_TITLE) info:NZF(NZS_EXTRACTED_TO, dest)];
 	// failure alert (or silent cancel) is handled inside the helper
 }
-// Finder Service entry (app): extract with defaults — keep paths, auto-rename
-// collisions — prompting for a password if needed; no success alert (the
-// caller reveals the result). Returns YES on success.
+// Finder Service entry (app): extract with defaults — keep paths, the
+// preferred overwrite mode — prompting for a password if needed; no success
+// alert (the caller reveals the result). Returns YES on success.
 - (BOOL)extractArchiveAtPath:(NSString*)archivePath toFolder:(NSString*)dest {
-	return [self runExtractArchive:archivePath to:dest password:@"" flatten:NO overwrite:2 eliminateRoot:NO];
+	return [self runExtractArchive:archivePath to:dest password:@"" flatten:NO overwrite:[NextZipPrefs overwriteMode] eliminateRoot:NO];
+}
+
+// Preferences: run the dialog; a saved change re-lists the open archive (the
+// metadata filter) via NextZipPrefsDidChangeNotification.
+- (void)showPreferences { [NextZipDialogs runPreferences]; }
+- (void)prefsDidChange:(NSNotification*)n {
+	if (!_root || !_engine || _engine->archivePath().empty()) return;
+	std::vector<std::string> cwdPath = _cwd ? nodePath(_cwd) : std::vector<std::string>();
+	freeTree(_root); _root = buildTree(_engine->entries());
+	FMNode* dest = findDirByPath(_root, cwdPath);
+	[self navigateTo:dest ? dest : _root];
 }
 - (BOOL)runExtractArchive:(NSString*)archivePath to:(NSString*)dest password:(NSString*)pw
                   flatten:(BOOL)flatten overwrite:(int)overwrite eliminateRoot:(BOOL)elim {

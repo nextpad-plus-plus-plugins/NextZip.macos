@@ -40,11 +40,12 @@ set(NEXTZIP_CORE_SOURCES
   src/SevenZipEngine.cpp
   src/NextZipController.mm
   src/NextZipDialogs.mm
-  src/NextZipLocalizer.mm)
+  src/NextZipLocalizer.mm
+  src/NextZipPrefs.mm)
 
 # ARC applies to the shared ObjC++ UI files (used by both targets). Source-file
 # properties are directory-scoped, so set once here for both.
-set_source_files_properties(src/NextZipController.mm src/NextZipDialogs.mm src/NextZipLocalizer.mm
+set_source_files_properties(src/NextZipController.mm src/NextZipDialogs.mm src/NextZipLocalizer.mm src/NextZipPrefs.mm
   PROPERTIES COMPILE_FLAGS "-fobjc-arc")
 
 # ID-keyed UI strings (Notepad++ nativeLang style): english.xml is the registry,
