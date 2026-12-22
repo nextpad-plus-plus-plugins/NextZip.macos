@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="Nederlands" filename="dutch.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="Toevoegen aan archief…"/>
+      <Item id="1002" name="Uitpakken…"/>
+      <Item id="1003" name="Testarchief"/>
+      <Item id="1004" name="Verwijderen (naar prullenbak)"/>
+      <Item id="1005" name="Info / Controlesom"/>
+      <Item id="1006" name="Vernieuwen"/>
+      <Item id="1007" name="Archief openen…"/>
+      <Item id="1008" name="Op"/>
+      <Item id="1009" name="Testen"/>
+      <Item id="1010" name="Info"/>
+      <Item id="1011" name="Filteren"/>
+      <Item id="1012" name="Schijf"/>
+      <Item id="1021" name="Naam"/>
+      <Item id="1022" name="Grootte"/>
+      <Item id="1023" name="Verpakt"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="Methode"/>
+      <Item id="1026" name="Gewijzigd"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="Bestanden uitpakken…"/>
+      <Item id="1102" name="Uittreksel hier"/>
+      <Item id="1103" name="Uitpakken naar &quot;%@/&quot;"/>
+      <Item id="1104" name="Toevoegen aan &quot;%@&quot;"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="Archief"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="Openen in Editor"/>
+      <Item id="1202" name="Verwijderen uit archief"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="Toevoegen aan archief"/>
+      <Item id="1302" name="Archief:"/>
+      <Item id="1303" name="Archiefformaat:"/>
+      <Item id="1304" name="Compressieniveau:"/>
+      <Item id="1305" name="Compressiemethode:"/>
+      <Item id="1306" name="Woordenboekgrootte:"/>
+      <Item id="1307" name="Woordgrootte:"/>
+      <Item id="1308" name="Maat massieve blokken:"/>
+      <Item id="1309" name="Aantal CPU threads:"/>
+      <Item id="1310" name="Geheugen voor compressie:"/>
+      <Item id="1311" name="Geheugen voor decomprimeren:"/>
+      <Item id="1312" name="Splitsen naar volumes, bytes:"/>
+      <Item id="1313" name="Parameters:"/>
+      <Item id="1314" name="Updatemodus:"/>
+      <Item id="1315" name="Padmodus:"/>
+      <Item id="1316" name="Opties"/>
+      <Item id="1317" name="Archief SFX maken"/>
+      <Item id="1318" name="Comprimeer gedeelde bestanden"/>
+      <Item id="1319" name="Bestanden verwijderen na compressie"/>
+      <Item id="1320" name="Encryptie"/>
+      <Item id="1321" name="Wachtwoord invoeren:"/>
+      <Item id="1322" name="Wachtwoord opnieuw invoeren:"/>
+      <Item id="1323" name="Versleutelingsmethode:"/>
+      <Item id="1324" name="Versleutel bestandsnamen"/>
+      <Item id="1325" name="Wachtwoord tonen"/>
+      <Item id="1326" name="Annuleer"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="Wachtwoorden komen niet overeen"/>
+      <Item id="1329" name="Voer in beide velden opnieuw hetzelfde wachtwoord in."/>
+      <Item id="1330" name="SFX-archieven worden niet ondersteund in de macOS-build"/>
+      <Item id="1331" name="bijv.100m (optioneel)"/>
+      <Item id="1332" name="geavanceerd, bijv.tc=off"/>
+      <Item id="1333" name="Bestanden toevoegen en vervangen"/>
+      <Item id="1334" name="Update en voeg bestanden toe"/>
+      <Item id="1335" name="Bestaande bestanden vernieuwen"/>
+      <Item id="1336" name="Synchroniseer bestanden"/>
+      <Item id="1337" name="Relatieve padnamen"/>
+      <Item id="1338" name="Volledige padnamen"/>
+      <Item id="1339" name="Absolute padnamen"/>
+      <Item id="1340" name="0 — Opslaan"/>
+      <Item id="1341" name="1 — Snelste"/>
+      <Item id="1342" name="3 — Snel"/>
+      <Item id="1343" name="5 — Normaal"/>
+      <Item id="1344" name="7 — Maximaal"/>
+      <Item id="1345" name="9 — Ultra"/>
+      <Item id="1346" name="* automatisch"/>
+      <Item id="1347" name="Niet-vast"/>
+      <Item id="1348" name="Solide"/>
+      <Item id="1349" name="auto"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="Uittreksel"/>
+      <Item id="1402" name="Uitpakken naar:"/>
+      <Item id="1403" name="Blader…"/>
+      <Item id="1404" name="Uitpakken in submap ‘%@’"/>
+      <Item id="1405" name="Geen padnamen"/>
+      <Item id="1406" name="Elimineer het dupliceren van de hoofdmap"/>
+      <Item id="1407" name="Overschrijven zonder prompt"/>
+      <Item id="1408" name="Sla bestaande bestanden over"/>
+      <Item id="1409" name="Automatisch hernoemen"/>
+      <Item id="1410" name="Overschrijfmodus:"/>
+      <Item id="1411" name="Wachtwoord:"/>
+      <Item id="1412" name="optioneel"/>
+      <Item id="1413" name="Kies"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="Wachtwoord"/>
+      <Item id="1502" name="Voer het wachtwoord in voor “%@”:"/>
+      <Item id="1504" name="Onjuist wachtwoord. Probeer het opnieuw."/>
+      <Item id="1505" name="Informatie"/>
+      <Item id="1506" name="Testen"/>
+      <Item id="1507" name="Checksum-informatie"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="Kan archief niet openen"/>
+      <Item id="1602" name="Kan niet toevoegen aan archief"/>
+      <Item id="1603" name="Binnenin toegevoegd, maar het buitenste archief kon niet worden bijgewerkt"/>
+      <Item id="1604" name="Uitpakken is mislukt"/>
+      <Item id="1605" name="Kan niet terug opslaan in archief"/>
+      <Item id="1606" name="Selecteer eerst een of meer bestanden of mappen."/>
+      <Item id="1607" name="SFX-archieven worden niet ondersteund in de macOS-build: die optie is genegeerd."/>
+      <Item id="1608" name="Splitsen naar volumes wordt nog niet ondersteund; die waarde is genegeerd."/>
+      <Item id="1609" name="Bestaand archief overschrijven?"/>
+      <Item id="1610" name="Overschrijven"/>
+      <Item id="1611" name="Gemaakt:&#10;%@"/>
+      <Item id="1612" name="Toevoegen aan archief mislukt"/>
+      <Item id="1613" name="Selecteer eerst een enkel archiefbestand."/>
+      <Item id="1614" name="Geëxtraheerd naar:&#10;%@"/>
+      <Item id="1615" name="Test mislukt"/>
+      <Item id="1616" name="Archief: %@&#10;&#10;Archieven: 1&#10;Verpakte grootte: %llu bytes&#10;Mappen: %llu&#10;Bestanden: %llu&#10;Grootte: %llu bytes&#10;&#10;%@"/>
+      <Item id="1617" name="Er zijn geen fouten"/>
+      <Item id="1618" name="Verwijderen"/>
+      <Item id="1619" name="Selecteer eerst bestanden of mappen."/>
+      <Item id="1620" name="%lu item(s) naar de prullenbak verplaatsen?"/>
+      <Item id="1621" name="De geselecteerde items worden naar de prullenbak verplaatst."/>
+      <Item id="1622" name="Verplaatsen naar prullenbak"/>
+      <Item id="1623" name="Controlesom"/>
+      <Item id="1624" name="Selecteer eerst een bestand of map."/>
+      <Item id="1625" name="Mappen: %llu&#10;Bestanden: %llu&#10;Grootte: %llu bytes&#10;"/>
+      <Item id="1626" name="&#10;Bestand: %@&#10;"/>
+      <Item id="1627" name="&#10;(Selecteer één bestand om de controlesom te berekenen.)"/>
+      <Item id="1628" name="Selecteer vermeldingen die u wilt verwijderen."/>
+      <Item id="1629" name="%lu item(s) uit het archief verwijderen?"/>
+      <Item id="1630" name="Hierdoor wordt het archief herschreven zonder de geselecteerde vermeldingen."/>
+      <Item id="1631" name="Verwijderen is mislukt"/>
+      <Item id="1632" name="Binnenin opgeslagen, maar het buitenste archief kon niet worden bijgewerkt"/>
+      <Item id="1634" name="Extractie voltooid"/>
+      <Item id="1635" name="Test geslaagd"/>
+      <Item id="1636" name="Geen fouten gedetecteerd (CRCs OK)."/>
+      <Item id="1637" name="&#10;(%lu geneste lagen uitgepakt)"/>
+      <Item id="1638" name="Archief: %@&#10;Formaat: %s&#10;Artikelen: %zu%@"/>
+      <Item id="1639" name="Map"/>
+      <Item id="1640" name="Grootte: %llu&#10;Verpakt: %llu&#10;CRC: %@&#10;Methode: %s&#10;Versleuteld: %@"/>
+      <Item id="1641" name="ja"/>
+      <Item id="1642" name="nee"/>
+      <Item id="1643" name="Archiefbeheer voor Nextpad++.&#10;&#10;Engine: 7-Zip (LGPL).&#10;Extraheert elk formaat dat 7-Zip ondersteunt, inclusief RAR / RAR5.&#10;RAR is alleen voor extractie (unRAR licentie — RAR archieven kunnen niet worden gemaakt).&#10;&#10;GPL."/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;(Toevoegen aan een bestaand archief wordt nog niet ondersteund.)"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="Over NextZip"/>
+      <Item id="1702" name="Diensten"/>
+      <Item id="1703" name="Verberg NextZip"/>
+      <Item id="1704" name="Verberg anderen"/>
+      <Item id="1705" name="Toon alles"/>
+      <Item id="1706" name="Sluit NextZip af"/>
+      <Item id="1707" name="Bestand"/>
+      <Item id="1708" name="Nieuw venster"/>
+      <Item id="1709" name="Archief openen…"/>
+      <Item id="1710" name="Recent geopend"/>
+      <Item id="1711" name="Sluit venster"/>
+      <Item id="1712" name="Bewerken"/>
+      <Item id="1713" name="Ongedaan maken"/>
+      <Item id="1714" name="Opnieuw uitvoeren"/>
+      <Item id="1715" name="Knippen"/>
+      <Item id="1716" name="Kopieer"/>
+      <Item id="1717" name="Plakken"/>
+      <Item id="1718" name="Selecteer Alles"/>
+      <Item id="1719" name="Venster"/>
+      <Item id="1720" name="Minimaliseer"/>
+      <Item id="1721" name="Zoomen"/>
+      <Item id="1722" name="Breng alles naar voren"/>
+      <Item id="1723" name="Hulp"/>
+      <Item id="1724" name="NextZip op GitHub"/>
+      <Item id="1725" name="(geen recente archieven)"/>
+      <Item id="1726" name="Duidelijk menu"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="Archief bestaat al"/>
+      <Item id="1802" name="%@&#10;&#10;(Toevoegen aan een bestaand archief wordt hier niet ondersteund.)"/>
+      <Item id="1803" name="Kan archief niet maken"/>
+      <Item id="1804" name="Archief gemaakt: voeg het handmatig toe"/>
+      <Item id="1805" name="%@&#10;&#10;Uw e-mailapp kan niet zo worden geschreven dat het bestand als bijlage wordt toegevoegd.Het is nu geselecteerd in Finder: sleep het naar het nieuwe bericht."/>
+      <Item id="1806" name="Kies een archief om te openen."/>
+      <Item id="1807" name="Bestand niet gevonden"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="Toon NextZip Archiefbeheer"/>
+      <Item id="1903" name="Open het huidige bestand als archief"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

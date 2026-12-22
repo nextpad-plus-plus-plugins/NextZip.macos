@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="한국어" filename="korean.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="보관함에 추가…"/>
+      <Item id="1002" name="추출…"/>
+      <Item id="1003" name="테스트 아카이브"/>
+      <Item id="1004" name="삭제(휴지통으로)"/>
+      <Item id="1005" name="정보 / 체크섬"/>
+      <Item id="1006" name="새로고침"/>
+      <Item id="1007" name="아카이브 열기…"/>
+      <Item id="1008" name="위로"/>
+      <Item id="1009" name="테스트"/>
+      <Item id="1010" name="정보"/>
+      <Item id="1011" name="필터"/>
+      <Item id="1012" name="디스크"/>
+      <Item id="1021" name="이름"/>
+      <Item id="1022" name="크기"/>
+      <Item id="1023" name="포장됨"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="방법"/>
+      <Item id="1026" name="수정됨"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="파일 추출…"/>
+      <Item id="1102" name="여기서 추출하세요"/>
+      <Item id="1103" name="&quot;%@/&quot;에 추출"/>
+      <Item id="1104" name="&quot;%@&quot;에 추가"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="아카이브"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="편집기에서 열기"/>
+      <Item id="1202" name="아카이브에서 삭제"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="아카이브에 추가"/>
+      <Item id="1302" name="아카이브:"/>
+      <Item id="1303" name="아카이브 형식:"/>
+      <Item id="1304" name="압축 수준:"/>
+      <Item id="1305" name="압축 방법:"/>
+      <Item id="1306" name="사전 크기:"/>
+      <Item id="1307" name="단어 크기:"/>
+      <Item id="1308" name="솔리드 블록 크기:"/>
+      <Item id="1309" name="CPU 스레드 수:"/>
+      <Item id="1310" name="압축용 메모리:"/>
+      <Item id="1311" name="압축 해제용 메모리:"/>
+      <Item id="1312" name="볼륨, 바이트로 분할:"/>
+      <Item id="1313" name="매개변수:"/>
+      <Item id="1314" name="업데이트 모드:"/>
+      <Item id="1315" name="경로 모드:"/>
+      <Item id="1316" name="옵션"/>
+      <Item id="1317" name="SFX 아카이브 생성"/>
+      <Item id="1318" name="공유 파일 압축"/>
+      <Item id="1319" name="압축 후 파일 삭제"/>
+      <Item id="1320" name="암호화"/>
+      <Item id="1321" name="비밀번호 입력:"/>
+      <Item id="1322" name="비밀번호 재입력:"/>
+      <Item id="1323" name="암호화 방법:"/>
+      <Item id="1324" name="파일 이름 암호화"/>
+      <Item id="1325" name="비밀번호 표시"/>
+      <Item id="1326" name="취소"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="비밀번호가 일치하지 않습니다."/>
+      <Item id="1329" name="두 필드에 동일한 비밀번호를 다시 입력하십시오."/>
+      <Item id="1330" name="SFX 아카이브는 macOS 빌드에서 지원되지 않습니다."/>
+      <Item id="1331" name="예를 들어100m(선택사항)"/>
+      <Item id="1332" name="고급, 예를 들어tc=off"/>
+      <Item id="1333" name="파일 추가 및 교체"/>
+      <Item id="1334" name="파일 업데이트 및 추가"/>
+      <Item id="1335" name="기존 파일 새로 고침"/>
+      <Item id="1336" name="파일 동기화"/>
+      <Item id="1337" name="상대 경로 이름"/>
+      <Item id="1338" name="전체 경로 이름"/>
+      <Item id="1339" name="절대 경로 이름"/>
+      <Item id="1340" name="0 – 저장"/>
+      <Item id="1341" name="1 – 가장 빠름"/>
+      <Item id="1342" name="3 — 빠름"/>
+      <Item id="1343" name="5 – 보통"/>
+      <Item id="1344" name="7 – 최대"/>
+      <Item id="1345" name="9 – 울트라"/>
+      <Item id="1346" name="* 자동"/>
+      <Item id="1347" name="비고체"/>
+      <Item id="1348" name="솔리드"/>
+      <Item id="1349" name="자동"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="추출"/>
+      <Item id="1402" name="다음으로 추출:"/>
+      <Item id="1403" name="찾아보기…"/>
+      <Item id="1404" name="하위 폴더 “%@”에 추출"/>
+      <Item id="1405" name="경로 이름 없음"/>
+      <Item id="1406" name="루트 폴더 중복 제거"/>
+      <Item id="1407" name="프롬프트 없이 덮어쓰기"/>
+      <Item id="1408" name="기존 파일 건너뛰기"/>
+      <Item id="1409" name="자동 이름 바꾸기"/>
+      <Item id="1410" name="덮어쓰기 모드:"/>
+      <Item id="1411" name="비밀번호:"/>
+      <Item id="1412" name="선택사항"/>
+      <Item id="1413" name="선택"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="비밀번호"/>
+      <Item id="1502" name="“%@”의 비밀번호를 입력하세요:"/>
+      <Item id="1504" name="잘못된 비밀번호입니다. 다시 시도해 주세요."/>
+      <Item id="1505" name="정보"/>
+      <Item id="1506" name="테스트"/>
+      <Item id="1507" name="체크섬 정보"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="보관 파일을 열 수 없습니다."/>
+      <Item id="1602" name="보관 파일에 추가할 수 없습니다."/>
+      <Item id="1603" name="내부에 추가되었지만 외부 아카이브를 업데이트할 수 없습니다."/>
+      <Item id="1604" name="추출 실패"/>
+      <Item id="1605" name="보관 파일에 다시 저장할 수 없습니다."/>
+      <Item id="1606" name="먼저 하나 이상의 파일이나 폴더를 선택합니다."/>
+      <Item id="1607" name="SFX 아카이브는 macOS 빌드에서 지원되지 않습니다. 해당 옵션은 무시되었습니다."/>
+      <Item id="1608" name="볼륨 분할은 아직 지원되지 않습니다. 해당 값은 무시되었습니다."/>
+      <Item id="1609" name="기존 아카이브를 덮어쓰시겠습니까?"/>
+      <Item id="1610" name="덮어쓰기"/>
+      <Item id="1611" name="생성됨:&#10;%@"/>
+      <Item id="1612" name="아카이브에 추가하지 못했습니다."/>
+      <Item id="1613" name="먼저 단일 아카이브 파일을 선택하십시오."/>
+      <Item id="1614" name="추출 대상:&#10;%@"/>
+      <Item id="1615" name="테스트 실패"/>
+      <Item id="1616" name="아카이브: %@&#10;&#10;아카이브: 1&#10;팩 크기: %llu바이트&#10;폴더: %llu&#10;파일: %llu&#10;크기: %llu바이트&#10;&#10;%@"/>
+      <Item id="1617" name="오류가 없습니다."/>
+      <Item id="1618" name="삭제"/>
+      <Item id="1619" name="먼저 파일이나 폴더를 선택하세요."/>
+      <Item id="1620" name="%lu개 ​​항목을 휴지통으로 이동하시겠습니까?"/>
+      <Item id="1621" name="선택한 항목이 휴지통으로 이동됩니다."/>
+      <Item id="1622" name="휴지통으로 이동"/>
+      <Item id="1623" name="체크섬"/>
+      <Item id="1624" name="먼저 파일이나 폴더를 선택하세요."/>
+      <Item id="1625" name="폴더: %llu&#10;파일: %llu&#10;크기: %llu바이트&#10;"/>
+      <Item id="1626" name="&#10;파일: %@&#10;"/>
+      <Item id="1627" name="&#10;(체크섬을 계산하려면 단일 파일을 선택하세요.)"/>
+      <Item id="1628" name="삭제할 항목을 선택하세요."/>
+      <Item id="1629" name="보관 파일에서 항목 %lu개를 삭제하시겠습니까?"/>
+      <Item id="1630" name="선택한 항목 없이 아카이브를 다시 작성합니다."/>
+      <Item id="1631" name="삭제 실패"/>
+      <Item id="1632" name="내부에 저장되었지만 외부 아카이브를 업데이트할 수 없습니다."/>
+      <Item id="1634" name="추출 완료"/>
+      <Item id="1635" name="테스트 통과"/>
+      <Item id="1636" name="감지된 오류가 없습니다(CRC초 OK)."/>
+      <Item id="1637" name="&#10;(래핑되지 않은 %lu개의 중첩 레이어)"/>
+      <Item id="1638" name="아카이브: %@&#10;형식: %s&#10;항목: %zu%@"/>
+      <Item id="1639" name="폴더"/>
+      <Item id="1640" name="크기: %llu&#10;포장됨: %llu&#10;CRC: %@&#10;방법: %s&#10;암호화됨: %@"/>
+      <Item id="1641" name="응"/>
+      <Item id="1642" name="아니"/>
+      <Item id="1643" name="Nextpad++용 아카이브 관리자.&#10;&#10;엔진: 7-Zip(LGPL).&#10;RAR / RAR5을 포함하여 7-Zip이 지원하는 모든 형식을 추출합니다.&#10;RAR은 추출 전용입니다(unRAR 라이센스 — RAR 아카이브를 생성할 수 없음).&#10;&#10;GPL."/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;(기존 아카이브에 추가하는 기능은 아직 지원되지 않습니다.)"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="NextZip 소개"/>
+      <Item id="1702" name="서비스"/>
+      <Item id="1703" name="NextZip 숨기기"/>
+      <Item id="1704" name="다른 사람 숨기기"/>
+      <Item id="1705" name="모두 표시"/>
+      <Item id="1706" name="NextZip 종료"/>
+      <Item id="1707" name="파일"/>
+      <Item id="1708" name="새 창"/>
+      <Item id="1709" name="아카이브 열기…"/>
+      <Item id="1710" name="최근 열기"/>
+      <Item id="1711" name="창 닫기"/>
+      <Item id="1712" name="편집"/>
+      <Item id="1713" name="실행 취소"/>
+      <Item id="1714" name="다시 실행"/>
+      <Item id="1715" name="컷"/>
+      <Item id="1716" name="복사"/>
+      <Item id="1717" name="붙여넣기"/>
+      <Item id="1718" name="모두 선택"/>
+      <Item id="1719" name="창"/>
+      <Item id="1720" name="최소화"/>
+      <Item id="1721" name="줌"/>
+      <Item id="1722" name="모두 앞으로 가져오기"/>
+      <Item id="1723" name="도움말"/>
+      <Item id="1724" name="GitHub에 NextZip"/>
+      <Item id="1725" name="(최근 아카이브 없음)"/>
+      <Item id="1726" name="메뉴 지우기"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="아카이브가 이미 존재합니다."/>
+      <Item id="1802" name="%@&#10;&#10;(기존 아카이브에 추가하는 것은 여기서 지원되지 않습니다.)"/>
+      <Item id="1803" name="아카이브를 생성할 수 없습니다."/>
+      <Item id="1804" name="아카이브 생성됨 - 수동으로 첨부"/>
+      <Item id="1805" name="%@&#10;&#10;파일을 첨부하도록 메일 앱을 스크립트할 수 없습니다.이제 Finder에서 선택되었습니다. 새 메시지로 드래그하세요."/>
+      <Item id="1806" name="열려는 아카이브를 선택하세요."/>
+      <Item id="1807" name="파일을 찾을 수 없습니다"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="NextZip 아카이브 관리자 표시"/>
+      <Item id="1903" name="현재 파일을 아카이브로 열기"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

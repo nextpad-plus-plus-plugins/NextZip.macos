@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="繁體中文" filename="taiwaneseMandarin.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="新增到存檔..."/>
+      <Item id="1002" name="提取…"/>
+      <Item id="1003" name="測試存檔"/>
+      <Item id="1004" name="刪除（到垃圾箱）"/>
+      <Item id="1005" name="資訊/校驗和"/>
+      <Item id="1006" name="重新整理"/>
+      <Item id="1007" name="開啟存檔..."/>
+      <Item id="1008" name="向上"/>
+      <Item id="1009" name="測試"/>
+      <Item id="1010" name="資訊"/>
+      <Item id="1011" name="過濾器"/>
+      <Item id="1012" name="磁碟"/>
+      <Item id="1021" name="名稱"/>
+      <Item id="1022" name="尺寸"/>
+      <Item id="1023" name="包裝好的"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="方法"/>
+      <Item id="1026" name="修改"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="提取檔案..."/>
+      <Item id="1102" name="在這裡提取"/>
+      <Item id="1103" name="提取到“%@/”"/>
+      <Item id="1104" name="添加到“%@”"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="存檔"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="在編輯器中開啟"/>
+      <Item id="1202" name="從存檔中刪除"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="新增到存檔"/>
+      <Item id="1302" name="存檔："/>
+      <Item id="1303" name="存檔格式："/>
+      <Item id="1304" name="壓縮等級："/>
+      <Item id="1305" name="壓縮方法："/>
+      <Item id="1306" name="字典大小："/>
+      <Item id="1307" name="字大小："/>
+      <Item id="1308" name="實心塊尺寸："/>
+      <Item id="1309" name="CPU 線程數："/>
+      <Item id="1310" name="壓縮記憶體："/>
+      <Item id="1311" name="解壓縮記憶體："/>
+      <Item id="1312" name="分割為磁碟區、位元組："/>
+      <Item id="1313" name="參數："/>
+      <Item id="1314" name="更新方式："/>
+      <Item id="1315" name="路徑模式："/>
+      <Item id="1316" name="選項"/>
+      <Item id="1317" name="建立 SFX 存檔"/>
+      <Item id="1318" name="壓縮共享文件"/>
+      <Item id="1319" name="壓縮後刪除文件"/>
+      <Item id="1320" name="加密"/>
+      <Item id="1321" name="輸入密碼："/>
+      <Item id="1322" name="重新輸入密碼："/>
+      <Item id="1323" name="加密方式："/>
+      <Item id="1324" name="加密檔案名稱"/>
+      <Item id="1325" name="顯示密碼"/>
+      <Item id="1326" name="取消"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="密碼不匹配"/>
+      <Item id="1329" name="在兩個欄位中重新輸入相同的密碼。"/>
+      <Item id="1330" name="macOS 版本不支援 SFX 存檔"/>
+      <Item id="1331" name="例如100m（可選）"/>
+      <Item id="1332" name="高級，例如tc=off"/>
+      <Item id="1333" name="新增和替換文件"/>
+      <Item id="1334" name="更新並添加文件"/>
+      <Item id="1335" name="刷新現有文件"/>
+      <Item id="1336" name="同步文件"/>
+      <Item id="1337" name="相對路徑名"/>
+      <Item id="1338" name="完整路徑名"/>
+      <Item id="1339" name="絕對路徑名"/>
+      <Item id="1340" name="0 — 商店"/>
+      <Item id="1341" name="1 — 最快"/>
+      <Item id="1342" name="3 — 快"/>
+      <Item id="1343" name="5 — 正常"/>
+      <Item id="1344" name="7 — 最大"/>
+      <Item id="1345" name="9 — 超"/>
+      <Item id="1346" name="* 自動"/>
+      <Item id="1347" name="非固體"/>
+      <Item id="1348" name="固體"/>
+      <Item id="1349" name="汽車"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="萃取物"/>
+      <Item id="1402" name="提取到："/>
+      <Item id="1403" name="瀏覽…"/>
+      <Item id="1404" name="解壓縮到子資料夾“%@”"/>
+      <Item id="1405" name="沒有路徑名"/>
+      <Item id="1406" name="消除根資料夾的重複"/>
+      <Item id="1407" name="覆蓋而不提示"/>
+      <Item id="1408" name="跳過現有文件"/>
+      <Item id="1409" name="自動重命名"/>
+      <Item id="1410" name="覆蓋模式："/>
+      <Item id="1411" name="密碼："/>
+      <Item id="1412" name="可選的"/>
+      <Item id="1413" name="選擇"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="密碼"/>
+      <Item id="1502" name="輸入「%@」的密碼："/>
+      <Item id="1504" name="密碼不正確－請重試。"/>
+      <Item id="1505" name="資訊"/>
+      <Item id="1506" name="測試"/>
+      <Item id="1507" name="校驗資訊"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="無法開啟存檔"/>
+      <Item id="1602" name="無法新增至存檔"/>
+      <Item id="1603" name="新增了內部，但無法更新外部存檔"/>
+      <Item id="1604" name="提取失敗"/>
+      <Item id="1605" name="無法儲存回存檔"/>
+      <Item id="1606" name="首先選擇一個或多個文件或資料夾。"/>
+      <Item id="1607" name="macOS 版本不支援 SFX 存檔 — 此選項已被忽略。"/>
+      <Item id="1608" name="尚不支援拆分為磁碟區 - 該值已被忽略。"/>
+      <Item id="1609" name="覆蓋現有存檔？"/>
+      <Item id="1610" name="覆蓋"/>
+      <Item id="1611" name="創建：&#10;%@"/>
+      <Item id="1612" name="新增到存檔失敗"/>
+      <Item id="1613" name="首先選擇一個存檔檔。"/>
+      <Item id="1614" name="提取到：&#10;%@"/>
+      <Item id="1615" name="測試失敗"/>
+      <Item id="1616" name="檔案：%@&#10;&#10;存檔：1&#10;打包大小：%llu 位元組&#10;資料夾：%llu&#10;檔案：%llu&#10;大小：%llu 位元組&#10;&#10;%@"/>
+      <Item id="1617" name="沒有錯誤"/>
+      <Item id="1618" name="刪除"/>
+      <Item id="1619" name="首先選擇文件或資料夾。"/>
+      <Item id="1620" name="將 %lu 項移至回收站？"/>
+      <Item id="1621" name="所選項目將移至廢紙簍。"/>
+      <Item id="1622" name="移至垃圾箱"/>
+      <Item id="1623" name="校驗和"/>
+      <Item id="1624" name="首先選擇一個文件或資料夾。"/>
+      <Item id="1625" name="資料夾：%llu&#10;檔案：%llu&#10;大小：%llu 位元組&#10;"/>
+      <Item id="1626" name="&#10;檔：%@&#10;"/>
+      <Item id="1627" name="&#10;（選擇一個檔案來計算其校驗和。）"/>
+      <Item id="1628" name="選擇要刪除的條目。"/>
+      <Item id="1629" name="從檔案中刪除 %lu 項目嗎？"/>
+      <Item id="1630" name="這將重寫存檔而不包含選定的條目。"/>
+      <Item id="1631" name="刪除失敗"/>
+      <Item id="1632" name="已保存在內部，但無法更新外部存檔"/>
+      <Item id="1634" name="提取完成"/>
+      <Item id="1635" name="測試通過"/>
+      <Item id="1636" name="未偵測到錯誤（CRC 正常）。"/>
+      <Item id="1637" name="&#10;（展開的 %lu 巢狀層）"/>
+      <Item id="1638" name="檔案：%@&#10;格式：%s&#10;項目：%zu%@"/>
+      <Item id="1639" name="資料夾"/>
+      <Item id="1640" name="大小：%llu&#10;包裝：%llu&#10;CRC：%@&#10;方法：%s&#10;加密：%@"/>
+      <Item id="1641" name="是的"/>
+      <Item id="1642" name="不"/>
+      <Item id="1643" name="Nextpad++ 的存檔管理器。 &#10;&#10;引擎：7-Zip (LGPL)。 &#10;提取 7-Zip 支援的所有格式，包括 RAR/RAR5。 &#10;RAR 僅限提取（unRAR 許可證 - 無法建立 RAR 存檔）。 &#10;&#10;GPL。"/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;（尚不支援新增至現有檔案。）"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="關於NextZip"/>
+      <Item id="1702" name="服務"/>
+      <Item id="1703" name="隱藏NextZip"/>
+      <Item id="1704" name="隱藏其他人"/>
+      <Item id="1705" name="顯示全部"/>
+      <Item id="1706" name="退出NextZip"/>
+      <Item id="1707" name="文件"/>
+      <Item id="1708" name="新視窗"/>
+      <Item id="1709" name="開啟檔案..."/>
+      <Item id="1710" name="最近打開"/>
+      <Item id="1711" name="關閉視窗"/>
+      <Item id="1712" name="編輯"/>
+      <Item id="1713" name="撤銷"/>
+      <Item id="1714" name="重做"/>
+      <Item id="1715" name="切"/>
+      <Item id="1716" name="複製"/>
+      <Item id="1717" name="貼上"/>
+      <Item id="1718" name="選擇全部"/>
+      <Item id="1719" name="窗戶"/>
+      <Item id="1720" name="最小化"/>
+      <Item id="1721" name="變焦"/>
+      <Item id="1722" name="將所有內容放在前面"/>
+      <Item id="1723" name="幫助"/>
+      <Item id="1724" name="NextZip於GitHub"/>
+      <Item id="1725" name="（沒有最近的檔案）"/>
+      <Item id="1726" name="清除菜單"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="存檔已存在"/>
+      <Item id="1802" name="%@&#10;&#10;（此處不支援新增至現有檔案。）"/>
+      <Item id="1803" name="無法建立存檔"/>
+      <Item id="1804" name="存檔已建立 - 手動附加"/>
+      <Item id="1805" name="%@&#10;&#10;您的郵件應用程式無法編寫腳本來附加檔案。現在它已在 Finder 中選中 - 將其拖曳到新郵件中。"/>
+      <Item id="1806" name="選擇要開啟的存檔。"/>
+      <Item id="1807" name="找不到文件"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="顯示 NextZip 存檔管理器"/>
+      <Item id="1903" name="開啟目前文件作為存檔"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

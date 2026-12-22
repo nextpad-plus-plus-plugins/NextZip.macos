@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="Türkçe" filename="turkish.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="Arşive ekle…"/>
+      <Item id="1002" name="Çıkart…"/>
+      <Item id="1003" name="Test arşivi"/>
+      <Item id="1004" name="Sil (Çöp Kutusuna)"/>
+      <Item id="1005" name="Bilgi / Sağlama Toplamı"/>
+      <Item id="1006" name="Yenile"/>
+      <Item id="1007" name="Arşivi aç…"/>
+      <Item id="1008" name="Yukarı"/>
+      <Item id="1009" name="testi"/>
+      <Item id="1010" name="Bilgi"/>
+      <Item id="1011" name="Filtre"/>
+      <Item id="1012" name="disk"/>
+      <Item id="1021" name="İsim"/>
+      <Item id="1022" name="Boyut"/>
+      <Item id="1023" name="Paketlenmiş"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="Yöntem"/>
+      <Item id="1026" name="Değiştirildi"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="Dosyaları çıkart…"/>
+      <Item id="1102" name="Buradan Çıkart"/>
+      <Item id="1103" name="&quot;%@/&quot; dizinine çıkart"/>
+      <Item id="1104" name="&quot;%@&quot; öğesine ekle"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="Arşiv"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="Editörde Aç"/>
+      <Item id="1202" name="Arşivden sil"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="Arşive Ekle"/>
+      <Item id="1302" name="Arşiv:"/>
+      <Item id="1303" name="Arşiv formatı:"/>
+      <Item id="1304" name="Sıkıştırma seviyesi:"/>
+      <Item id="1305" name="Sıkıştırma yöntemi:"/>
+      <Item id="1306" name="Sözlük boyutu:"/>
+      <Item id="1307" name="Kelime boyutu:"/>
+      <Item id="1308" name="Katı Blok boyutu:"/>
+      <Item id="1309" name="CPU ileti dizisinin sayısı:"/>
+      <Item id="1310" name="Sıkıştırma Belleği:"/>
+      <Item id="1311" name="Sıkıştırmayı Açma Belleği:"/>
+      <Item id="1312" name="Birimlere, baytlara bölme:"/>
+      <Item id="1313" name="Parametreler:"/>
+      <Item id="1314" name="Güncelleme modu:"/>
+      <Item id="1315" name="Yol modu:"/>
+      <Item id="1316" name="Seçenekler"/>
+      <Item id="1317" name="SFX arşivi oluştur"/>
+      <Item id="1318" name="Paylaşılan dosyaları sıkıştır"/>
+      <Item id="1319" name="Sıkıştırmadan sonra dosyaları silin"/>
+      <Item id="1320" name="Şifreleme"/>
+      <Item id="1321" name="Şifreyi girin:"/>
+      <Item id="1322" name="Şifreyi tekrar girin:"/>
+      <Item id="1323" name="Şifreleme yöntemi:"/>
+      <Item id="1324" name="Dosya adlarını şifrele"/>
+      <Item id="1325" name="Şifreyi Göster"/>
+      <Item id="1326" name="İptal"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="Şifreler eşleşmiyor"/>
+      <Item id="1329" name="Her iki alana da aynı şifreyi tekrar girin."/>
+      <Item id="1330" name="SFX arşivi, macOS yapısında desteklenmiyor"/>
+      <Item id="1331" name="örneğin100m (isteğe bağlı)"/>
+      <Item id="1332" name="gelişmiş, ör.tc=off"/>
+      <Item id="1333" name="Dosya ekleme ve değiştirme"/>
+      <Item id="1334" name="Dosyaları güncelleyin ve ekleyin"/>
+      <Item id="1335" name="Mevcut dosyaları yenile"/>
+      <Item id="1336" name="Dosyaları senkronize et"/>
+      <Item id="1337" name="Göreli yol adları"/>
+      <Item id="1338" name="Tam yol adları"/>
+      <Item id="1339" name="Mutlak yol adları"/>
+      <Item id="1340" name="0 — Mağaza"/>
+      <Item id="1341" name="1 — En hızlı"/>
+      <Item id="1342" name="3 — Hızlı"/>
+      <Item id="1343" name="5 — Normal"/>
+      <Item id="1344" name="7 — Maksimum"/>
+      <Item id="1345" name="9 — Ultra"/>
+      <Item id="1346" name="* otomatik"/>
+      <Item id="1347" name="Katı olmayan"/>
+      <Item id="1348" name="Katı"/>
+      <Item id="1349" name="oto"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="Çıkart"/>
+      <Item id="1402" name="Şuraya çıkar:"/>
+      <Item id="1403" name="Göz at…"/>
+      <Item id="1404" name="“%@” alt klasörüne çıkart"/>
+      <Item id="1405" name="Yol adı yok"/>
+      <Item id="1406" name="Kök klasörün çoğaltılmasını ortadan kaldırın"/>
+      <Item id="1407" name="İstenmeden üzerine yaz"/>
+      <Item id="1408" name="Mevcut dosyaları atla"/>
+      <Item id="1409" name="Otomatik yeniden adlandır"/>
+      <Item id="1410" name="Üzerine yazma modu:"/>
+      <Item id="1411" name="Şifre:"/>
+      <Item id="1412" name="isteğe bağlı"/>
+      <Item id="1413" name="Seç"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="Şifre"/>
+      <Item id="1502" name="“%@” için şifreyi girin:"/>
+      <Item id="1504" name="Yanlış şifre — lütfen tekrar deneyin."/>
+      <Item id="1505" name="Bilgi"/>
+      <Item id="1506" name="Test etme"/>
+      <Item id="1507" name="Sağlama toplamı bilgileri"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="Arşiv açılamadı"/>
+      <Item id="1602" name="Arşive eklenemedi"/>
+      <Item id="1603" name="İçeri eklendi ancak dış arşiv güncellenemedi"/>
+      <Item id="1604" name="Çıkarma işlemi başarısız oldu"/>
+      <Item id="1605" name="Arşive geri kaydedilemedi"/>
+      <Item id="1606" name="Önce bir veya daha fazla dosya veya klasörü seçin."/>
+      <Item id="1607" name="SFX arşivleri, macOS yapısında desteklenmemektedir; bu seçenek göz ardı edilmiştir."/>
+      <Item id="1608" name="Birimlere bölme henüz desteklenmiyor; bu değer göz ardı edildi."/>
+      <Item id="1609" name="Mevcut arşivin üzerine yazılsın mı?"/>
+      <Item id="1610" name="Üzerine yaz"/>
+      <Item id="1611" name="Oluşturuldu:&#10;%@"/>
+      <Item id="1612" name="Arşive eklenemedi"/>
+      <Item id="1613" name="Önce tek bir arşiv dosyası seçin."/>
+      <Item id="1614" name="Şuraya çıkarıldı:&#10;%@"/>
+      <Item id="1615" name="Test başarısız oldu"/>
+      <Item id="1616" name="Arşiv: %@&#10;&#10;Arşivler: 1&#10;Paketlenmiş Boyut: %llu bayt&#10;Klasörler: %llu&#10;Dosyalar: %llu&#10;Boyut: %llu bayt&#10;&#10;%@"/>
+      <Item id="1617" name="Hiçbir hata yok"/>
+      <Item id="1618" name="Sil"/>
+      <Item id="1619" name="Önce dosya veya klasörleri seçin."/>
+      <Item id="1620" name="%lu öğe Çöp Kutusu'na taşınsın mı?"/>
+      <Item id="1621" name="Seçilen öğeler Çöp Kutusu'na taşınacak."/>
+      <Item id="1622" name="Çöp Kutusuna Taşı"/>
+      <Item id="1623" name="Sağlama toplamı"/>
+      <Item id="1624" name="Önce bir dosya veya klasör seçin."/>
+      <Item id="1625" name="Klasörler: %llu&#10;Dosyalar: %llu&#10;Boyut: %llu bayt&#10;"/>
+      <Item id="1626" name="&#10;Dosya: %@&#10;"/>
+      <Item id="1627" name="&#10;(Sağlama toplamını hesaplamak için tek bir dosya seçin.)"/>
+      <Item id="1628" name="Silinecek girişleri seçin."/>
+      <Item id="1629" name="%lu öğe arşivden silinsin mi?"/>
+      <Item id="1630" name="Bu, arşivi seçilen girişler olmadan yeniden yazar."/>
+      <Item id="1631" name="Silinemedi"/>
+      <Item id="1632" name="İçeriye kaydedildi ancak dış arşiv güncellenemedi"/>
+      <Item id="1634" name="Çıkarma tamamlandı"/>
+      <Item id="1635" name="Test geçti"/>
+      <Item id="1636" name="Hiçbir hata algılanmadı (CRCtamam)."/>
+      <Item id="1637" name="&#10;(iç içe yerleştirilmiş %lu katmanın sarması açıldı)"/>
+      <Item id="1638" name="Arşiv: %@&#10;Biçim: %s&#10;Öğeler: %zu%@"/>
+      <Item id="1639" name="Klasör"/>
+      <Item id="1640" name="Boyut: %llu&#10;Paketlenmiş: %llu&#10;CRC: %@&#10;Yöntem: %s&#10;Şifrelenmiş: %@"/>
+      <Item id="1641" name="evet"/>
+      <Item id="1642" name="hayır"/>
+      <Item id="1643" name="Nextpad++ için Arşiv yöneticisi.&#10;&#10;Motor: 7-Zip (LGPL).&#10;RAR / RAR5 dahil olmak üzere 7-Zip'nin desteklediği tüm biçimleri ayıklar.&#10;RAR yalnızca çıkarma amaçlıdır (unRAR lisansı — RAR arşivleri oluşturulamaz).&#10;&#10;GPL."/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;(Mevcut bir arşive ekleme henüz desteklenmemektedir.)"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="NextZip hakkında"/>
+      <Item id="1702" name="Hizmetler"/>
+      <Item id="1703" name="NextZip'ı gizle"/>
+      <Item id="1704" name="Diğerlerini Gizle"/>
+      <Item id="1705" name="Tümünü Göster"/>
+      <Item id="1706" name="NextZip'dan çık"/>
+      <Item id="1707" name="Dosya"/>
+      <Item id="1708" name="Yeni Pencere"/>
+      <Item id="1709" name="Arşivi Aç…"/>
+      <Item id="1710" name="Son Kullanılanları Aç"/>
+      <Item id="1711" name="Pencereyi Kapat"/>
+      <Item id="1712" name="Düzenle"/>
+      <Item id="1713" name="Geri al"/>
+      <Item id="1714" name="Yinele"/>
+      <Item id="1715" name="Kes"/>
+      <Item id="1716" name="Kopyala"/>
+      <Item id="1717" name="Yapıştır"/>
+      <Item id="1718" name="Tümünü Seç"/>
+      <Item id="1719" name="Pencere"/>
+      <Item id="1720" name="Küçült"/>
+      <Item id="1721" name="Yakınlaştır"/>
+      <Item id="1722" name="Herkesi Öne Çıkarın"/>
+      <Item id="1723" name="Yardım"/>
+      <Item id="1724" name="GitHub üzerinde NextZip"/>
+      <Item id="1725" name="(yeni arşiv yok)"/>
+      <Item id="1726" name="Menüyü Temizle"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="Arşiv zaten mevcut"/>
+      <Item id="1802" name="%@&#10;&#10;(Mevcut bir arşive ekleme burada desteklenmemektedir.)"/>
+      <Item id="1803" name="Arşiv oluşturulamadı"/>
+      <Item id="1804" name="Arşiv oluşturuldu — manuel olarak ekleyin"/>
+      <Item id="1805" name="%@&#10;&#10;Posta uygulamanıza dosyayı eklemek için komut dosyası yazılamadı.Artık Finder'da seçilidir; onu yeni mesaja sürükleyin."/>
+      <Item id="1806" name="Açılacak arşivi seçin."/>
+      <Item id="1807" name="Dosya bulunamadı"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="NextZip Arşiv Yöneticisini Göster"/>
+      <Item id="1903" name="Mevcut Dosyayı Arşiv Olarak Aç"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

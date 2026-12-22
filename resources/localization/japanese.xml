@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="日本語" filename="japanese.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="アーカイブに追加…"/>
+      <Item id="1002" name="抽出…"/>
+      <Item id="1003" name="テストアーカイブ"/>
+      <Item id="1004" name="削除（ゴミ箱へ）"/>
+      <Item id="1005" name="情報 / チェックサム"/>
+      <Item id="1006" name="リフレッシュ"/>
+      <Item id="1007" name="アーカイブを開く…"/>
+      <Item id="1008" name="上へ"/>
+      <Item id="1009" name="テスト"/>
+      <Item id="1010" name="情報"/>
+      <Item id="1011" name="フィルター"/>
+      <Item id="1012" name="ディスク"/>
+      <Item id="1021" name="名前"/>
+      <Item id="1022" name="サイズ"/>
+      <Item id="1023" name="詰め込まれた"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="方法"/>
+      <Item id="1026" name="修正済み"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="ファイルを抽出…"/>
+      <Item id="1102" name="ここから抜粋"/>
+      <Item id="1103" name="「%@/」に抽出します"/>
+      <Item id="1104" name="「%@」に追加"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="アーカイブ"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="エディタで開く"/>
+      <Item id="1202" name="アーカイブから削除"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="アーカイブに追加"/>
+      <Item id="1302" name="アーカイブ:"/>
+      <Item id="1303" name="アーカイブ形式:"/>
+      <Item id="1304" name="圧縮レベル:"/>
+      <Item id="1305" name="圧縮方法:"/>
+      <Item id="1306" name="辞書のサイズ:"/>
+      <Item id="1307" name="ワードサイズ:"/>
+      <Item id="1308" name="ソリッドブロックサイズ:"/>
+      <Item id="1309" name="CPU スレッドの数:"/>
+      <Item id="1310" name="圧縮用メモリ:"/>
+      <Item id="1311" name="解凍用メモリ:"/>
+      <Item id="1312" name="ボリューム、バイトに分割:"/>
+      <Item id="1313" name="パラメータ:"/>
+      <Item id="1314" name="更新モード:"/>
+      <Item id="1315" name="パスモード:"/>
+      <Item id="1316" name="オプション"/>
+      <Item id="1317" name="SFX アーカイブを作成する"/>
+      <Item id="1318" name="共有ファイルを圧縮する"/>
+      <Item id="1319" name="圧縮後にファイルを削除する"/>
+      <Item id="1320" name="暗号化"/>
+      <Item id="1321" name="パスワードを入力してください:"/>
+      <Item id="1322" name="パスワードを再入力してください:"/>
+      <Item id="1323" name="暗号化方式:"/>
+      <Item id="1324" name="ファイル名を暗号化する"/>
+      <Item id="1325" name="パスワードを表示"/>
+      <Item id="1326" name="キャンセル"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="パスワードが一致しません"/>
+      <Item id="1329" name="両方のフィールドに同じパスワードを再入力します。"/>
+      <Item id="1330" name="SFX アーカイブは macOS ビルドではサポートされていません"/>
+      <Item id="1331" name="例:100m (オプション)"/>
+      <Item id="1332" name="高度な、例えばtc=off"/>
+      <Item id="1333" name="ファイルの追加と置換"/>
+      <Item id="1334" name="ファイルの更新と追加"/>
+      <Item id="1335" name="既存のファイルを更新する"/>
+      <Item id="1336" name="ファイルを同期する"/>
+      <Item id="1337" name="相対パス名"/>
+      <Item id="1338" name="フルパス名"/>
+      <Item id="1339" name="絶対パス名"/>
+      <Item id="1340" name="0 — ストア"/>
+      <Item id="1341" name="1 — 最速"/>
+      <Item id="1342" name="3 — 速い"/>
+      <Item id="1343" name="5 - ノーマル"/>
+      <Item id="1344" name="7 — 最大"/>
+      <Item id="1345" name="9 — ウルトラ"/>
+      <Item id="1346" name="*自動"/>
+      <Item id="1347" name="非固体"/>
+      <Item id="1348" name="固体"/>
+      <Item id="1349" name="自動"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="抜粋"/>
+      <Item id="1402" name="抽出先:"/>
+      <Item id="1403" name="閲覧…"/>
+      <Item id="1404" name="サブフォルダー「%@」に解凍します"/>
+      <Item id="1405" name="パス名がありません"/>
+      <Item id="1406" name="ルートフォルダーの重複を排除する"/>
+      <Item id="1407" name="プロンプトなしで上書きする"/>
+      <Item id="1408" name="既存のファイルをスキップする"/>
+      <Item id="1409" name="自動名前変更"/>
+      <Item id="1410" name="上書きモード:"/>
+      <Item id="1411" name="パスワード:"/>
+      <Item id="1412" name="オプション"/>
+      <Item id="1413" name="選択してください"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="パスワード"/>
+      <Item id="1502" name="「%@」のパスワードを入力してください:"/>
+      <Item id="1504" name="パスワードが間違っています - もう一度試してください。"/>
+      <Item id="1505" name="情報"/>
+      <Item id="1506" name="テスト"/>
+      <Item id="1507" name="チェックサム情報"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="アーカイブを開けませんでした"/>
+      <Item id="1602" name="アーカイブに追加できませんでした"/>
+      <Item id="1603" name="内部に追加されましたが、外部アーカイブを更新できませんでした"/>
+      <Item id="1604" name="抽出に失敗しました"/>
+      <Item id="1605" name="アーカイブにセーブバックできませんでした"/>
+      <Item id="1606" name="最初に 1 つ以上のファイルまたはフォルダーを選択します。"/>
+      <Item id="1607" name="SFX アーカイブは macOS ビルドではサポートされていません。そのオプションは無視されました。"/>
+      <Item id="1608" name="ボリュームへの分割はまだサポートされていません。その値は無視されました。"/>
+      <Item id="1609" name="既存のアーカイブを上書きしますか?"/>
+      <Item id="1610" name="上書き"/>
+      <Item id="1611" name="作成者:&#10;%@"/>
+      <Item id="1612" name="アーカイブに追加できませんでした"/>
+      <Item id="1613" name="最初に単一のアーカイブ ファイルを選択します。"/>
+      <Item id="1614" name="抽出先:&#10;%@"/>
+      <Item id="1615" name="テストが失敗しました"/>
+      <Item id="1616" name="アーカイブ: %@&#10;&#10;アーカイブ: 1&#10;圧縮サイズ: %llu バイト&#10;フォルダ: %llu&#10;ファイル: %llu&#10;サイズ: %llu バイト&#10;&#10;%@"/>
+      <Item id="1617" name="エラーはありません"/>
+      <Item id="1618" name="削除"/>
+      <Item id="1619" name="最初にファイルまたはフォルダーを選択します。"/>
+      <Item id="1620" name="%lu 個のアイテムをゴミ箱に移動しますか?"/>
+      <Item id="1621" name="選択したアイテムはゴミ箱に移動されます。"/>
+      <Item id="1622" name="ゴミ箱に移動"/>
+      <Item id="1623" name="チェックサム"/>
+      <Item id="1624" name="最初にファイルまたはフォルダーを選択します。"/>
+      <Item id="1625" name="フォルダ: %llu&#10;ファイル: %llu&#10;サイズ: %llu バイト&#10;"/>
+      <Item id="1626" name="&#10;ファイル: %@&#10;"/>
+      <Item id="1627" name="&#10;(単一のファイルを選択してチェックサムを計算します。)"/>
+      <Item id="1628" name="削除するエントリを選択します。"/>
+      <Item id="1629" name="アーカイブから %lu 個のアイテムを削除しますか?"/>
+      <Item id="1630" name="これにより、選択したエントリなしでアーカイブが書き換えられます。"/>
+      <Item id="1631" name="削除に失敗しました"/>
+      <Item id="1632" name="内部に保存されましたが、外部アーカイブを更新できませんでした"/>
+      <Item id="1634" name="抽出が完了しました"/>
+      <Item id="1635" name="テストに合格しました"/>
+      <Item id="1636" name="エラーは検出されませんでした (CRC は OK)。"/>
+      <Item id="1637" name="&#10;（アンラップされた %lu 個のネストされたレイヤー）"/>
+      <Item id="1638" name="アーカイブ: %@&#10;形式: %s&#10;項目: %zu%@"/>
+      <Item id="1639" name="フォルダー"/>
+      <Item id="1640" name="サイズ: %llu&#10;パック: %llu&#10;CRC: %@&#10;方式: %s&#10;暗号化: %@"/>
+      <Item id="1641" name="はい"/>
+      <Item id="1642" name="いいえ"/>
+      <Item id="1643" name="Nextpad++ のアーカイブ マネージャー。&#10;&#10;エンジン: 7-Zip (LGPL)。&#10;RAR / RAR5 を含む、7-Zip がサポートするすべての形式を抽出します。&#10;RAR は抽出のみです (unRAR ライセンス - RAR アーカイブは作成できません)。&#10;&#10;GPL。"/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;（既存のアーカイブへの追加はまだサポートされていません。）"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="NextZipについて"/>
+      <Item id="1702" name="サービス"/>
+      <Item id="1703" name="NextZipを隠す"/>
+      <Item id="1704" name="他の人を隠す"/>
+      <Item id="1705" name="すべて表示"/>
+      <Item id="1706" name="NextZipを終了します"/>
+      <Item id="1707" name="ファイル"/>
+      <Item id="1708" name="新しいウィンドウ"/>
+      <Item id="1709" name="アーカイブを開く…"/>
+      <Item id="1710" name="最近のものを開く"/>
+      <Item id="1711" name="ウィンドウを閉じる"/>
+      <Item id="1712" name="編集"/>
+      <Item id="1713" name="元に戻す"/>
+      <Item id="1714" name="やり直し"/>
+      <Item id="1715" name="カット"/>
+      <Item id="1716" name="コピー"/>
+      <Item id="1717" name="ペースト"/>
+      <Item id="1718" name="すべて選択"/>
+      <Item id="1719" name="窓"/>
+      <Item id="1720" name="最小化する"/>
+      <Item id="1721" name="ズーム"/>
+      <Item id="1722" name="すべてを前面に出す"/>
+      <Item id="1723" name="ヘルプ"/>
+      <Item id="1724" name="GitHub の NextZip"/>
+      <Item id="1725" name="(最近のアーカイブはありません)"/>
+      <Item id="1726" name="メニューをクリア"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="アーカイブはすでに存在します"/>
+      <Item id="1802" name="%@&#10;&#10;（ここでは、既存のアーカイブへの追加はサポートされていません。）"/>
+      <Item id="1803" name="アーカイブを作成できませんでした"/>
+      <Item id="1804" name="アーカイブが作成されました - 手動で添付します"/>
+      <Item id="1805" name="%@&#10;&#10;メール アプリにファイルを添付するスクリプトを作成できませんでした。Finder で選択されているので、新しいメッセージにドラッグします。"/>
+      <Item id="1806" name="開くアーカイブを選択します。"/>
+      <Item id="1807" name="ファイルが見つかりません"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="NextZip アーカイブ マネージャーを表示"/>
+      <Item id="1903" name="現在のファイルをアーカイブとして開く"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

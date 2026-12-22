@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="Italiano" filename="italian.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="Aggiungi all'archivio..."/>
+      <Item id="1002" name="Estrai…"/>
+      <Item id="1003" name="Archivio di prova"/>
+      <Item id="1004" name="Elimina (nel Cestino)"/>
+      <Item id="1005" name="Informazioni / Checksum"/>
+      <Item id="1006" name="Aggiorna"/>
+      <Item id="1007" name="Apri archivio..."/>
+      <Item id="1008" name="Su"/>
+      <Item id="1009" name="Prova"/>
+      <Item id="1010" name="Informazioni"/>
+      <Item id="1011" name="Filtra"/>
+      <Item id="1012" name="Disco"/>
+      <Item id="1021" name="Nome"/>
+      <Item id="1022" name="Dimensioni"/>
+      <Item id="1023" name="Imballato"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="Metodo"/>
+      <Item id="1026" name="Modificato"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="Estrai file..."/>
+      <Item id="1102" name="Estrai qui"/>
+      <Item id="1103" name="Estrai in &quot;%@/&quot;"/>
+      <Item id="1104" name="Aggiungi a &quot;%@&quot;"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="Archivio"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="Apri nell'editor"/>
+      <Item id="1202" name="Elimina dall'archivio"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="Aggiungi all'archivio"/>
+      <Item id="1302" name="Archivio:"/>
+      <Item id="1303" name="Formato archivio:"/>
+      <Item id="1304" name="Livello di compressione:"/>
+      <Item id="1305" name="Metodo di compressione:"/>
+      <Item id="1306" name="Dimensione del dizionario:"/>
+      <Item id="1307" name="Dimensione della parola:"/>
+      <Item id="1308" name="Dimensione del blocco solido:"/>
+      <Item id="1309" name="Numero di CPU thread:"/>
+      <Item id="1310" name="Memoria per la compressione:"/>
+      <Item id="1311" name="Memoria per la decompressione:"/>
+      <Item id="1312" name="Diviso in volumi, byte:"/>
+      <Item id="1313" name="parametri:"/>
+      <Item id="1314" name="Modalità di aggiornamento:"/>
+      <Item id="1315" name="Modalità percorso:"/>
+      <Item id="1316" name="Opzioni"/>
+      <Item id="1317" name="Crea archivio SFX"/>
+      <Item id="1318" name="Comprimi file condivisi"/>
+      <Item id="1319" name="Elimina i file dopo la compressione"/>
+      <Item id="1320" name="Crittografia"/>
+      <Item id="1321" name="Inserisci la password:"/>
+      <Item id="1322" name="Reinserisci la password:"/>
+      <Item id="1323" name="Metodo di crittografia:"/>
+      <Item id="1324" name="Crittografare i nomi dei file"/>
+      <Item id="1325" name="Mostra password"/>
+      <Item id="1326" name="Annulla"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="Le password non corrispondono"/>
+      <Item id="1329" name="Reinserisci la stessa password in entrambi i campi."/>
+      <Item id="1330" name="Gli archivi SFX non sono supportati nella build macOS"/>
+      <Item id="1331" name="ad es.100m (facoltativo)"/>
+      <Item id="1332" name="avanzato, ad es.tc=off"/>
+      <Item id="1333" name="Aggiungi e sostituisci file"/>
+      <Item id="1334" name="Aggiorna e aggiungi file"/>
+      <Item id="1335" name="Aggiorna i file esistenti"/>
+      <Item id="1336" name="Sincronizza i file"/>
+      <Item id="1337" name="Nomi di percorso relativi"/>
+      <Item id="1338" name="Percorsi completi"/>
+      <Item id="1339" name="Nomi di percorso assoluti"/>
+      <Item id="1340" name="0: negozio"/>
+      <Item id="1341" name="1 — Il più veloce"/>
+      <Item id="1342" name="3 – Veloce"/>
+      <Item id="1343" name="5 — Normale"/>
+      <Item id="1344" name="7 — Massimo"/>
+      <Item id="1345" name="9 — Ultra"/>
+      <Item id="1346" name="*automatico"/>
+      <Item id="1347" name="Non solido"/>
+      <Item id="1348" name="Solido"/>
+      <Item id="1349" name="automatico"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="Estratto"/>
+      <Item id="1402" name="Estrai in:"/>
+      <Item id="1403" name="Sfoglia..."/>
+      <Item id="1404" name="Estrai nella sottocartella &quot;%@&quot;"/>
+      <Item id="1405" name="Nessun percorso"/>
+      <Item id="1406" name="Elimina la duplicazione della cartella principale"/>
+      <Item id="1407" name="Sovrascrivi senza richiesta"/>
+      <Item id="1408" name="Salta i file esistenti"/>
+      <Item id="1409" name="Rinomina automatica"/>
+      <Item id="1410" name="Modalità di sovrascrittura:"/>
+      <Item id="1411" name="Parola d'ordine:"/>
+      <Item id="1412" name="facoltativo"/>
+      <Item id="1413" name="Scegli"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="Parola d'ordine"/>
+      <Item id="1502" name="Inserisci la password per &quot;%@&quot;:"/>
+      <Item id="1504" name="Password errata: riprova."/>
+      <Item id="1505" name="Informazioni"/>
+      <Item id="1506" name="Test"/>
+      <Item id="1507" name="Informazioni sul checksum"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="Impossibile aprire l'archivio"/>
+      <Item id="1602" name="Impossibile aggiungere all'archivio"/>
+      <Item id="1603" name="Aggiunto all'interno, ma non è stato possibile aggiornare l'archivio esterno"/>
+      <Item id="1604" name="Estrazione non riuscita"/>
+      <Item id="1605" name="Impossibile salvare nuovamente nell'archivio"/>
+      <Item id="1606" name="Seleziona prima uno o più file o cartelle."/>
+      <Item id="1607" name="Gli archivi SFX non sono supportati nella build macOS: questa opzione è stata ignorata."/>
+      <Item id="1608" name="La divisione in volumi non è ancora supportata: tale valore è stato ignorato."/>
+      <Item id="1609" name="Sovrascrivere l'archivio esistente?"/>
+      <Item id="1610" name="Sovrascrivi"/>
+      <Item id="1611" name="Creato:&#10;%@"/>
+      <Item id="1612" name="Aggiunta all'archivio non riuscita"/>
+      <Item id="1613" name="Seleziona prima un singolo file di archivio."/>
+      <Item id="1614" name="Estratto in:&#10;%@"/>
+      <Item id="1615" name="Prova fallita"/>
+      <Item id="1616" name="Archivio: %@&#10;&#10;Archivi: 1&#10;Dimensione compressa: %llu byte&#10;Cartelle: %llu&#10;File: %llu&#10;Dimensione: %llu byte&#10;&#10;%@"/>
+      <Item id="1617" name="Non ci sono errori"/>
+      <Item id="1618" name="Elimina"/>
+      <Item id="1619" name="Seleziona prima i file o le cartelle."/>
+      <Item id="1620" name="Vuoi spostare %lu elemento/i nel Cestino?"/>
+      <Item id="1621" name="Gli elementi selezionati verranno spostati nel Cestino."/>
+      <Item id="1622" name="Sposta nel cestino"/>
+      <Item id="1623" name="Somma di controllo"/>
+      <Item id="1624" name="Seleziona prima un file o una cartella."/>
+      <Item id="1625" name="Cartelle: %llu&#10;File: %llu&#10;Dimensione: %llu byte&#10;"/>
+      <Item id="1626" name="&#10;File: %@&#10;"/>
+      <Item id="1627" name="&#10;(Seleziona un singolo file per calcolarne il checksum.)"/>
+      <Item id="1628" name="Seleziona le voci da eliminare."/>
+      <Item id="1629" name="Eliminare %lu elemento/i dall'archivio?"/>
+      <Item id="1630" name="Questo riscrive l'archivio senza le voci selezionate."/>
+      <Item id="1631" name="Eliminazione non riuscita"/>
+      <Item id="1632" name="Salvato all'interno, ma non è stato possibile aggiornare l'archivio esterno"/>
+      <Item id="1634" name="Estrazione completata"/>
+      <Item id="1635" name="Prova superata"/>
+      <Item id="1636" name="Nessun errore rilevato (CRCs OK)."/>
+      <Item id="1637" name="&#10;(%lu livelli nidificati scartati)"/>
+      <Item id="1638" name="Archivio: %@&#10;Formato: %s&#10;Elementi: %zu%@"/>
+      <Item id="1639" name="Cartella"/>
+      <Item id="1640" name="Dimensioni: %llu&#10;Imballato: %llu&#10;CRC: %@&#10;Metodo: %s&#10;Crittografato: %@"/>
+      <Item id="1641" name="sì"/>
+      <Item id="1642" name="no"/>
+      <Item id="1643" name="Gestore archivio per Nextpad++.&#10;&#10;Motore: 7-Zip (LGPL).&#10;Estrae tutti i formati supportati da 7-Zip, inclusi RAR/RAR5.&#10;RAR è di sola estrazione (licenza unRAR: non è possibile creare archivi RAR).&#10;&#10;GPL."/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;(L'aggiunta a un archivio esistente non è ancora supportata.)"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="Circa NextZip"/>
+      <Item id="1702" name="Servizi"/>
+      <Item id="1703" name="Nascondi NextZip"/>
+      <Item id="1704" name="Nascondi gli altri"/>
+      <Item id="1705" name="Mostra tutto"/>
+      <Item id="1706" name="Esci da NextZip"/>
+      <Item id="1707" name="Archivio"/>
+      <Item id="1708" name="Nuova finestra"/>
+      <Item id="1709" name="Apri archivio..."/>
+      <Item id="1710" name="Apri Recenti"/>
+      <Item id="1711" name="Chiudi finestra"/>
+      <Item id="1712" name="Modifica"/>
+      <Item id="1713" name="Annulla"/>
+      <Item id="1714" name="Rifare"/>
+      <Item id="1715" name="Taglia"/>
+      <Item id="1716" name="Copia"/>
+      <Item id="1717" name="Incolla"/>
+      <Item id="1718" name="Seleziona tutto"/>
+      <Item id="1719" name="Finestra"/>
+      <Item id="1720" name="Ridurre al minimo"/>
+      <Item id="1721" name="Zoom"/>
+      <Item id="1722" name="Porta tutto in primo piano"/>
+      <Item id="1723" name="Aiuto"/>
+      <Item id="1724" name="NextZip su GitHub"/>
+      <Item id="1725" name="(nessun archivio recente)"/>
+      <Item id="1726" name="Cancella Menù"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="L'archivio esiste già"/>
+      <Item id="1802" name="%@&#10;&#10;(L'aggiunta a un archivio esistente non è supportata qui.)"/>
+      <Item id="1803" name="Impossibile creare l'archivio"/>
+      <Item id="1804" name="Archivio creato: allegalo manualmente"/>
+      <Item id="1805" name="%@&#10;&#10;Non è stato possibile eseguire lo script della tua app di posta per allegare il file.Ora è selezionato nel Finder: trascinalo nel nuovo messaggio."/>
+      <Item id="1806" name="Scegli un archivio da aprire."/>
+      <Item id="1807" name="File non trovato"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="Mostra NextZip Gestore archivio"/>
+      <Item id="1903" name="Apri il file corrente come archivio"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>
