@@ -131,6 +131,14 @@ bool NextZipEngine::loadEngine() {
 	if (!m_impl->dll) { m_error = std::string("dlopen failed: ") + (dlerror() ?: "?"); return false; }
 	m_impl->createObject = (Func_CreateObject)dlsym(m_impl->dll, "CreateObject");
 	if (!m_impl->createObject) { m_error = "CreateObject not found in 7z.so"; return false; }
+	// 7z.so decides at load time whether archive names WITHOUT a UTF-8 marker
+	// (Finder's "Compress" leaves zip flag bit 11 clear) are UTF-8, by probing the
+	// C locale (DllExports2.cpp: g_ForceToUTF8 = IsNativeUTF8()). A GUI process
+	// never calls setlocale, so it sits in the "C" locale, the probe fails, and
+	// such names come back byte-per-char (Latin-1 mojibake, GH #3). macOS file
+	// names are always UTF-8, so force the flag — on the engine's own exported
+	// global, not by changing the host process's locale.
+	if (bool* forceUtf8 = (bool*)dlsym(m_impl->dll, "g_ForceToUTF8")) *forceUtf8 = true;
 	return true;
 }
 
