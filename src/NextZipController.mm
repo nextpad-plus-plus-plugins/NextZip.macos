@@ -172,6 +172,8 @@ BOOL looksLikeArchive(NSString* path) {
 	NSSearchField*                 _searchField;   // archive-pane name filter (app only); nil in the plugin
 	NSPathControl*                 _breadcrumb;
 	NSOutlineView*                 _fsOutline;       // top pane: filesystem browser
+	NSScrollView*                  _fsScroll;        // its scroll view (horizontal scroller too)
+	NSTableColumn*                 _fsColumn;        // the single outline column, sized to content
 	NSArray<NSURL*>*               _fsRoots;
 	NSMutableDictionary*           _fsChildrenCache; // NSURL → NSArray<NSURL*>
 	NSMenu*                        _fsMenu;          // top-pane right-click menu
@@ -186,7 +188,7 @@ BOOL looksLikeArchive(NSString* path) {
 	if ((self = [super init])) { _engine.reset(new NextZipEngine()); _root = _cwd = nullptr; }
 	return self;
 }
-- (void)dealloc { freeTree(_root); }
+- (void)dealloc { [[NSNotificationCenter defaultCenter] removeObserver:self]; freeTree(_root); }
 
 - (void)setEnginePath:(NSString*)sevenZipSoPath {
 	if (sevenZipSoPath.length && _engine) _engine->setEnginePath(sevenZipSoPath.UTF8String);
@@ -273,12 +275,22 @@ BOOL looksLikeArchive(NSString* path) {
 
 	NSScrollView* fsScroll = [[NSScrollView alloc] initWithFrame:NSZeroRect];
 	fsScroll.translatesAutoresizingMaskIntoConstraints = NO;
-	fsScroll.hasVerticalScroller = YES; fsScroll.autohidesScrollers = YES;
+	// Long names (deep trees, CJK paths) must never be lost to "…" with no way to
+	// see them (GH #3): the column is sized to its content (fitFsColumn) and the
+	// pane scrolls sideways when that exceeds its width.
+	fsScroll.hasVerticalScroller = YES; fsScroll.hasHorizontalScroller = YES; fsScroll.autohidesScrollers = YES;
 	fsScroll.scrollerStyle = NSScrollerStyleOverlay; fsScroll.borderType = NSNoBorder;
+	_fsScroll = fsScroll;
 	_fsOutline = [[NSOutlineView alloc] initWithFrame:NSZeroRect];
 	NSTableColumn* fc = [[NSTableColumn alloc] initWithIdentifier:@"fs"];
-	fc.title = @"Disk"; [_fsOutline addTableColumn:fc]; _fsOutline.outlineTableColumn = fc;
+	fc.title = @"Disk"; fc.resizingMask = NSTableColumnNoResizing;
+	[_fsOutline addTableColumn:fc]; _fsOutline.outlineTableColumn = fc; _fsColumn = fc;
+	_fsOutline.columnAutoresizingStyle = NSTableViewNoColumnAutoresizing;
 	_fsOutline.headerView = nil; _fsOutline.dataSource = self; _fsOutline.delegate = self;
+	// Re-fit when the pane gets narrower/wider (split divider, window resize).
+	fsScroll.contentView.postsFrameChangedNotifications = YES;
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(fsClipFrameChanged:)
+	                                             name:NSViewFrameDidChangeNotification object:fsScroll.contentView];
 	_fsOutline.target = self; _fsOutline.doubleAction = @selector(onFsDoubleClick:);
 	_fsOutline.allowsMultipleSelection = YES;
 	_fsMenu = [[NSMenu alloc] initWithTitle:@"fs"]; _fsMenu.delegate = self; _fsOutline.menu = _fsMenu;
@@ -862,8 +874,35 @@ BOOL looksLikeArchive(NSString* path) {
 	}
 	cell.textField.stringValue = url.lastPathComponent ?: url.path;
 	cell.imageView.image = [[NSWorkspace sharedWorkspace] iconForFile:url.path];
+	cell.toolTip = url.path;                          // hover shows the full path
 	return cell;
 }
+
+// Size the single outline column to the widest visible row (indentation +
+// disclosure triangle + icon + name) but never narrower than the pane, so
+// nothing is truncated and the horizontal scroller appears only when needed.
+- (void)fitFsColumn {
+	if (!_fsOutline || !_fsColumn || !_fsScroll) return;
+	static NSDictionary* attrs; static dispatch_once_t once;
+	dispatch_once(&once, ^{ attrs = @{ NSFontAttributeName: [NSFont systemFontOfSize:12] }; });
+	const CGFloat perLevel = _fsOutline.indentationPerLevel;
+	CGFloat maxW = 0;
+	const NSInteger n = _fsOutline.numberOfRows;
+	for (NSInteger r = 0; r < n; r++) {
+		id item = [_fsOutline itemAtRow:r];
+		NSString* name = [item isKindOfClass:NSURL.class] ? ([(NSURL*)item lastPathComponent] ?: [(NSURL*)item path]) : @"";
+		CGFloat w = [name sizeWithAttributes:attrs].width;
+		w += perLevel * (CGFloat)([_fsOutline levelForRow:r] + 1);   // +1: disclosure triangle slot
+		w += 2 + 16 + 5 + 3 + 12;                                    // icon inset, icon, gap, trailing inset, slack
+		if (w > maxW) maxW = w;
+	}
+	const CGFloat clipW = _fsScroll.contentView.bounds.size.width;
+	const CGFloat target = ceil(MAX(maxW, clipW));
+	if (fabs(_fsColumn.width - target) > 0.5) _fsColumn.width = target;
+}
+- (void)fsClipFrameChanged:(NSNotification*)n { [self fitFsColumn]; }
+- (void)outlineViewItemDidExpand:(NSNotification*)n   { if (n.object == _fsOutline) [self fitFsColumn]; }
+- (void)outlineViewItemDidCollapse:(NSNotification*)n { if (n.object == _fsOutline) [self fitFsColumn]; }
 // Single left-click on a file in the top pane → view its contents below.
 - (void)outlineViewSelectionDidChange:(NSNotification*)note {
 	if (note.object != _fsOutline) return;
@@ -1082,6 +1121,7 @@ BOOL looksLikeArchive(NSString* path) {
 	[_fsChildrenCache removeAllObjects];
 	[_fsOutline reloadData];
 	for (id it in expanded) [_fsOutline expandItem:it];
+	[self fitFsColumn];
 }
 
 - (void)fsRefresh:(id)s { [self refreshFs]; }
