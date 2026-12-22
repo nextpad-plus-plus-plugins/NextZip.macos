@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="NextZip Arşiv Yöneticisini Göster"/>
       <Item id="1903" name="Mevcut Dosyayı Arşiv Olarak Aç"/>
+      <Item id="1904" name="NextZip Tercihler…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip Tercihler"/>
+      <Item id="2002" name="Ayarlar…"/>
+      <Item id="2003" name="macOS meta veri girişini gizle (__MACOSX, ._ dosyaları)"/>
+      <Item id="2004" name="Varsayılan üzerine yazma modu:"/>
+      <Item id="2005" name="Hızlı ekleme sıkıştırma düzeyi:"/>
+      <Item id="2006" name="Dil:"/>
+      <Item id="2007" name="Otomatik (Nextpad++ / sistem dili)"/>
+      <Item id="2008" name="Dil değişiklikleri yeniden başlatmanın ardından geçerli olur."/>
+      <Item id="2009" name="Kaydetmek"/>
     </Strings>
   </Native-Langue>
 </NextZip>

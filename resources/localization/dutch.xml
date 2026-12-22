@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="Toon NextZip Archiefbeheer"/>
       <Item id="1903" name="Open het huidige bestand als archief"/>
+      <Item id="1904" name="NextZip Voorkeuren…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip Voorkeuren"/>
+      <Item id="2002" name="Instellingen…"/>
+      <Item id="2003" name="Verberg macOS metadata-items (__MACOSX, ._ bestanden)"/>
+      <Item id="2004" name="Standaard overschrijfmodus:"/>
+      <Item id="2005" name="Compressieniveau snel toevoegen:"/>
+      <Item id="2006" name="Taal:"/>
+      <Item id="2007" name="Automatisch (Nextpad++ / systeemtaal)"/>
+      <Item id="2008" name="Taalwijzigingen worden van kracht na een herlancering."/>
+      <Item id="2009" name="Redden"/>
     </Strings>
   </Native-Langue>
 </NextZip>

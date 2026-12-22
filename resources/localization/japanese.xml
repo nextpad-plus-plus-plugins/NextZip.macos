@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="NextZip アーカイブ マネージャーを表示"/>
       <Item id="1903" name="現在のファイルをアーカイブとして開く"/>
+      <Item id="1904" name="NextZip 設定…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip 設定"/>
+      <Item id="2002" name="設定…"/>
+      <Item id="2003" name="macOS 個のメタデータ エントリ (__MACOSX、._ ファイル) を非表示にします"/>
+      <Item id="2004" name="デフォルトの上書きモード:"/>
+      <Item id="2005" name="クイック追加圧縮レベル:"/>
+      <Item id="2006" name="言語:"/>
+      <Item id="2007" name="自動 (Nextpad++ / システム言語)"/>
+      <Item id="2008" name="言語の変更は再起動後に有効になります。"/>
+      <Item id="2009" name="保存"/>
     </Strings>
   </Native-Langue>
 </NextZip>

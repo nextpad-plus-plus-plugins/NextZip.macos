@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="NextZip 아카이브 관리자 표시"/>
       <Item id="1903" name="현재 파일을 아카이브로 열기"/>
+      <Item id="1904" name="NextZip 환경설정…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip 환경설정"/>
+      <Item id="2002" name="설정…"/>
+      <Item id="2003" name="macOS 메타데이터 항목 숨기기(__MACOSX, ._ 파일)"/>
+      <Item id="2004" name="기본 덮어쓰기 모드:"/>
+      <Item id="2005" name="빠른 추가 압축 수준:"/>
+      <Item id="2006" name="언어:"/>
+      <Item id="2007" name="자동(Nextpad++ / 시스템 언어)"/>
+      <Item id="2008" name="언어 변경은 다시 실행한 후에 적용됩니다."/>
+      <Item id="2009" name="구하다"/>
     </Strings>
   </Native-Langue>
 </NextZip>

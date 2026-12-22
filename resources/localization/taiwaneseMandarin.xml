@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="顯示 NextZip 存檔管理器"/>
       <Item id="1903" name="開啟目前文件作為存檔"/>
+      <Item id="1904" name="NextZip 偏好設定..."/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip偏好設定"/>
+      <Item id="2002" name="設定..."/>
+      <Item id="2003" name="隱藏 macOS 個元資料條目（__MACOSX、._ 檔案）"/>
+      <Item id="2004" name="預設覆蓋模式："/>
+      <Item id="2005" name="快速新增壓縮等級："/>
+      <Item id="2006" name="語言："/>
+      <Item id="2007" name="自動（Nextpad++/系統語言）"/>
+      <Item id="2008" name="語言變更在重新啟動後生效。"/>
+      <Item id="2009" name="節省"/>
     </Strings>
   </Native-Langue>
 </NextZip>

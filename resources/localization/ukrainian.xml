@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="Показати менеджер архівів NextZip"/>
       <Item id="1903" name="Відкрити поточний файл як архів"/>
+      <Item id="1904" name="NextZip Налаштування…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip Налаштування"/>
+      <Item id="2002" name="Налаштування…"/>
+      <Item id="2003" name="Приховати macOS записів метаданих (__MACOSX, ._ файли)"/>
+      <Item id="2004" name="Типовий режим перезапису:"/>
+      <Item id="2005" name="Швидке додавання рівня стиснення:"/>
+      <Item id="2006" name="мова:"/>
+      <Item id="2007" name="Автоматично (Nextpad++ / мова системи)"/>
+      <Item id="2008" name="Зміни мови набувають чинності після перезапуску."/>
+      <Item id="2009" name="зберегти"/>
     </Strings>
   </Native-Langue>
 </NextZip>

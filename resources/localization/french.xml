@@ -191,6 +191,17 @@
       <!-- 19xx plugin menu -->
       <Item id="1901" name="Afficher NextZip Gestionnaire d'archives"/>
       <Item id="1903" name="Ouvrir le fichier actuel en tant qu'archive"/>
+      <Item id="1904" name="NextZip Préférences…"/>
+      <!-- 20xx Preferences -->
+      <Item id="2001" name="NextZip Préférences"/>
+      <Item id="2002" name="Paramètres…"/>
+      <Item id="2003" name="Masquer macOS entrées de métadonnées (__MACOSX, ._ fichiers)"/>
+      <Item id="2004" name="Mode d'écrasement par défaut :"/>
+      <Item id="2005" name="Niveau de compression à ajout rapide :"/>
+      <Item id="2006" name="Langue :"/>
+      <Item id="2007" name="Automatique (Nextpad++/langue du système)"/>
+      <Item id="2008" name="Les changements de langue prennent effet après une relance."/>
+      <Item id="2009" name="Sauvegarder"/>
     </Strings>
   </Native-Langue>
 </NextZip>
