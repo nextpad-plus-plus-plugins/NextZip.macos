@@ -30,6 +30,9 @@ static NSString* const kLanguage        = @"NextZip.Language";
 }
 + (void)setQuickAddLevel:(int)v { [[self d] setInteger:v forKey:kQuickAddLevel]; }
 
++ (BOOL)fsArchivesOnly { return [[self d] boolForKey:@"NextZip.FsArchivesOnly"]; }
++ (void)setFsArchivesOnly:(BOOL)v { [[self d] setBool:v forKey:@"NextZip.FsArchivesOnly"]; }
+
 + (NSString*)languageOverride {
 	NSString* s = [[self d] stringForKey:kLanguage];
 	return (s.length && ![s isEqualToString:@"auto"]) ? s : nil;

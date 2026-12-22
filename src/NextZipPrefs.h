@@ -37,6 +37,11 @@ extern NSString* const NextZipPrefsDidChangeNotification;
 + (nullable NSString*)languageOverride;
 + (void)setLanguageOverride:(nullable NSString*)stem;
 
+/// Folder pane: list only archives and the folders that contain one
+/// (default NO). Remembered across launches.
++ (BOOL)fsArchivesOnly;
++ (void)setFsArchivesOnly:(BOOL)v;
+
 @end
 
 NS_ASSUME_NONNULL_END

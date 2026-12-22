@@ -25,6 +25,9 @@ enum NZStr {
 	NZS_TB_INFO           = 1010,  // Info
 	NZS_FILTER            = 1011,  // Filter
 	NZS_COL_DISK          = 1012,  // Disk
+	NZS_FS_ALL_FILES      = 1013,  // All files
+	NZS_FS_ARCHIVES_ONLY  = 1014,  // Archives only
+	NZS_FS_EXPAND_ARCHIVES= 1015,  // Expand folders with archives
 	NZS_COL_NAME          = 1021,  // Name
 	NZS_COL_SIZE          = 1022,  // Size
 	NZS_COL_PACKED        = 1023,  // Packed

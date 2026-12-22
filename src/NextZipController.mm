@@ -188,6 +188,9 @@ BOOL looksLikeArchive(NSString* path) {
 	NSTableColumn*                 _fsColumn;        // the single outline column, sized to content
 	NSSearchField*                 _fsFilterField;   // live name filter for the file-system pane
 	NSString*                      _fsFilter;        // current filter text ("" = none)
+	NSView*                        _fsFilterButton;  // pill button right of the filter: All files / Archives only menu
+	BOOL                           _fsArchivesOnly;
+	NSMutableDictionary<NSString*, NSNumber*>* _fsArchiveScan;   // folder path → 1 has archive, 0 none, 2 unknown (budget hit)
 	NSArray<NSURL*>*               _fsRoots;
 	NSMutableDictionary*           _fsChildrenCache; // NSURL → NSArray<NSURL*>
 	NSMenu*                        _fsMenu;          // top-pane right-click menu
@@ -297,6 +300,14 @@ BOOL looksLikeArchive(NSString* path) {
 	_fsFilterField.sendsWholeSearchString = NO;
 	_fsFilterField.delegate = self;             // -controlTextDidChange:
 	[top addSubview:_fsFilterField];
+	// Pill button right of the filter (same capsule as the toolbar): a menu with
+	// "All files" / "Archives only". Archives only lists archives and only the
+	// folders that contain one; a folder's right-click menu then offers
+	// "Expand folders with archives" for the tree beneath it.
+	_fsArchivesOnly = [NextZipPrefs fsArchivesOnly];
+	_fsArchiveScan  = [NSMutableDictionary dictionary];
+	_fsFilterButton = [self toolButton:NZ(NZS_FILTER) symbol:@"line.3.horizontal.decrease" action:@selector(fsFilterMenu:)];
+	[top addSubview:_fsFilterButton];
 
 	NSScrollView* fsScroll = [[NSScrollView alloc] initWithFrame:NSZeroRect];
 	fsScroll.translatesAutoresizingMaskIntoConstraints = NO;
@@ -326,17 +337,47 @@ BOOL looksLikeArchive(NSString* path) {
 	              [NSURL fileURLWithPath:@"/" isDirectory:YES] ];
 	// The filter gets its own full-width row under the toolbar, so it never
 	// imposes a minimum pane width (the toolbar already fills a narrow pane).
-	[NSLayoutConstraint activateConstraints:@[
+	// The stack must keep its 28-pt height (NSStackView hugs loosely by default
+	// and would otherwise stretch to absorb slack in the header).
+	[fstb setContentHuggingPriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationVertical];
+	NSMutableArray<NSLayoutConstraint*>* fsCons = [@[
 		[fstb.topAnchor constraintEqualToAnchor:top.topAnchor constant:6],
 		[fstb.leadingAnchor constraintEqualToAnchor:top.leadingAnchor constant:8],
-		[_fsFilterField.topAnchor constraintEqualToAnchor:fstb.bottomAnchor constant:4],
 		[_fsFilterField.leadingAnchor constraintEqualToAnchor:top.leadingAnchor constant:8],
-		[_fsFilterField.trailingAnchor constraintEqualToAnchor:top.trailingAnchor constant:-8],
-		[fsScroll.topAnchor constraintEqualToAnchor:_fsFilterField.bottomAnchor constant:4],
+		[_fsFilterField.trailingAnchor constraintEqualToAnchor:_fsFilterButton.leadingAnchor constant:-6],
+		[_fsFilterButton.centerYAnchor constraintEqualToAnchor:_fsFilterField.centerYAnchor],
+		[_fsFilterButton.trailingAnchor constraintEqualToAnchor:top.trailingAnchor constant:-8],
+		[_fsFilterField.topAnchor constraintGreaterThanOrEqualToAnchor:fstb.bottomAnchor constant:2],
 		[fsScroll.leadingAnchor constraintEqualToAnchor:top.leadingAnchor],
 		[fsScroll.trailingAnchor constraintEqualToAnchor:top.trailingAnchor],
 		[fsScroll.bottomAnchor constraintEqualToAnchor:top.bottomAnchor],
+	] mutableCopy];
+	if (_sideBySidePanes) {
+		// App: the tree top is pinned to the archive pane's rows (set below once
+		// that pane exists); the filter row sits 9 pt above the rule.
+		[fsCons addObject:[_fsFilterField.bottomAnchor constraintEqualToAnchor:fsScroll.topAnchor constant:-9]];
+	} else {
+		// Plugin (stacked): toolbar, filter row, tree — each 4 pt apart.
+		[fsCons addObjectsFromArray:@[
+			[_fsFilterField.topAnchor constraintEqualToAnchor:fstb.bottomAnchor constant:4],
+			[fsScroll.topAnchor constraintEqualToAnchor:_fsFilterField.bottomAnchor constant:4],
+		]];
+	}
+	[NSLayoutConstraint activateConstraints:fsCons];
+	// 1-px rule under the header in the system separator colour (what the
+	// archive pane's column header draws), on the same pixel row as that edge.
+	NSView* fsRule = [[NSView alloc] initWithFrame:NSZeroRect];
+	fsRule.translatesAutoresizingMaskIntoConstraints = NO;
+	fsRule.wantsLayer = YES;
+	fsRule.layer.backgroundColor = [NSColor separatorColor].CGColor;
+	[top addSubview:fsRule];
+	[NSLayoutConstraint activateConstraints:@[
+		[fsRule.leadingAnchor constraintEqualToAnchor:top.leadingAnchor],
+		[fsRule.trailingAnchor constraintEqualToAnchor:top.trailingAnchor],
+		[fsRule.heightAnchor constraintEqualToConstant:1],
+		[fsRule.bottomAnchor constraintEqualToAnchor:fsScroll.topAnchor],
 	]];
+	[self updateFsFilterTint];
 
 	// ── BOTTOM pane: archive contents (breadcrumb ABOVE the toolbar, then table) ──
 	NSView* arc = [[NSView alloc] initWithFrame:NSZeroRect];
@@ -360,6 +401,7 @@ BOOL looksLikeArchive(NSString* path) {
 	]];
 	tb.orientation = NSUserInterfaceLayoutOrientationHorizontal;
 	tb.spacing = 6; tb.translatesAutoresizingMaskIntoConstraints = NO;
+	[tb setContentHuggingPriority:NSLayoutPriorityRequired forOrientation:NSLayoutConstraintOrientationVertical];
 	[arc addSubview:tb];
 
 	// App only: a live name filter to the right of the archive toolbar.
@@ -449,6 +491,12 @@ BOOL looksLikeArchive(NSString* path) {
 	]];
 	[v layoutSubtreeIfNeeded];
 	if (_sideBySidePanes) {
+		// Left header = right header: the tree starts where the archive rows
+		// start (archive scroll view top + its column header height).
+		CGFloat headerH = _table.headerView.frame.size.height;
+		if (headerH < 1) headerH = 28;
+		[fsScroll.topAnchor constraintEqualToAnchor:sc.topAnchor constant:headerH].active = YES;
+		[v layoutSubtreeIfNeeded];
 		[split setPosition:300 ofDividerAtIndex:0];   // ~300px FS pane on the left
 		// Keep the FS pane's width when the window resizes; the archive viewer grows.
 		[split setHoldingPriority:NSLayoutPriorityDefaultLow + 1 forSubviewAtIndex:0];
@@ -887,8 +935,97 @@ BOOL looksLikeArchive(NSString* path) {
 			return [u.lastPathComponent rangeOfString:f options:NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch].location != NSNotFound;
 		}]];
 	}
+	// Archives only: drop other files and every folder known to hold no archive
+	// (folders whose scan hit the budget stay, since they might).
+	if (_fsArchivesOnly) {
+		items = [items filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NSURL* u, NSDictionary* b) {
+			NSNumber* d = nil; [u getResourceValue:&d forKey:NSURLIsDirectoryKey error:nil];
+			if (!d.boolValue) return looksLikeArchive(u.path);
+			return [self folderContainsArchive:u] != 0;
+		}]];
+	}
 	_fsChildrenCache[url] = items;
 	return items;
+}
+
+// Does `dir` contain an archive anywhere below it? 1 yes, 0 no, 2 unknown:
+// the walk is bounded (depth 6, 4000 entries, no hidden items, no package
+// contents) so that expanding "/" never turns into a whole-disk crawl —
+// folders that exhaust the budget are kept but not auto-expanded.
+- (int)folderContainsArchive:(NSURL*)dir {
+	NSNumber* cached = _fsArchiveScan[dir.path];
+	if (cached) return cached.intValue;
+	int result = 0;
+	NSUInteger budget = 4000;
+	NSDirectoryEnumerator<NSURL*>* en = [[NSFileManager defaultManager]
+		enumeratorAtURL:dir includingPropertiesForKeys:@[NSURLIsDirectoryKey]
+		options:NSDirectoryEnumerationSkipsHiddenFiles | NSDirectoryEnumerationSkipsPackageDescendants
+		errorHandler:^BOOL(NSURL* u, NSError* e) { return YES; }];
+	for (NSURL* u in en) {
+		if (en.level > 6) { [en skipDescendants]; continue; }
+		if (budget-- == 0) { result = 2; break; }
+		NSNumber* d = nil; [u getResourceValue:&d forKey:NSURLIsDirectoryKey error:nil];
+		if (!d.boolValue && looksLikeArchive(u.path)) { result = 1; break; }
+	}
+	_fsArchiveScan[dir.path] = @(result);
+	return result;
+}
+
+// The filter pill: a menu with the two listing modes, the current one ticked.
+- (void)fsFilterMenu:(NSButton*)sender {
+	NSMenu* m = [[NSMenu alloc] initWithTitle:@""];
+	NSMenuItem* all = [m addItemWithTitle:NZ(NZS_FS_ALL_FILES) action:@selector(fsSetMode:) keyEquivalent:@""];
+	all.target = self; all.tag = 0; all.state = _fsArchivesOnly ? NSControlStateValueOff : NSControlStateValueOn;
+	NSMenuItem* arc = [m addItemWithTitle:NZ(NZS_FS_ARCHIVES_ONLY) action:@selector(fsSetMode:) keyEquivalent:@""];
+	arc.target = self; arc.tag = 1; arc.state = _fsArchivesOnly ? NSControlStateValueOn : NSControlStateValueOff;
+	NSView* anchor = [sender isKindOfClass:NSView.class] ? sender : _fsFilterButton;
+	[m popUpMenuPositioningItem:nil atLocation:NSMakePoint(0, NSHeight(anchor.bounds) + 4) inView:anchor];
+}
+- (void)fsSetMode:(NSMenuItem*)item {
+	const BOOL archivesOnly = (item.tag == 1);
+	if (archivesOnly == _fsArchivesOnly) return;
+	_fsArchivesOnly = archivesOnly;
+	[NextZipPrefs setFsArchivesOnly:_fsArchivesOnly];
+	[_fsArchiveScan removeAllObjects];
+	[self updateFsFilterTint];
+	[self refreshFs];
+}
+// The pill's lines turn accent-coloured while "Archives only" is on, so the
+// active filter is visible at a glance.
+- (void)updateFsFilterTint {
+	NSButton* b = [_fsFilterButton isKindOfClass:NSButton.class] ? (NSButton*)_fsFilterButton : nil;
+	if (!b && [_fsFilterButton respondsToSelector:@selector(contentView)]) {
+		id cv = [(id)_fsFilterButton contentView];
+		if ([cv isKindOfClass:NSButton.class]) b = cv;
+	}
+	b.contentTintColor = _fsArchivesOnly ? [NSColor controlAccentColor] : [NSColor labelColor];
+}
+// Right-click "Expand folders with archives" (Archives-only mode): open the
+// clicked folder and, beneath it only, every subfolder known to hold an
+// archive, down to the archives themselves. Each level is deferred a turn so
+// it never nests inside the outline's own expand notification; the per-folder
+// scan budget keeps a click on "/" bounded.
+- (void)fsExpandArchiveFolders:(id)s {
+	NSString* p = [self singleFsSelection];
+	if (!p || !pathIsDir(p)) return;
+	NSURL* u = [NSURL fileURLWithPath:p isDirectory:YES];
+	NSInteger row = [_fsOutline rowForItem:u];
+	if (row < 0) return;
+	id item = [_fsOutline itemAtRow:row];
+	if (![_fsOutline isItemExpanded:item]) [_fsOutline expandItem:item];
+	[self expandArchiveFoldersUnder:item];
+}
+- (void)expandArchiveFoldersUnder:(id)item {
+	dispatch_async(dispatch_get_main_queue(), ^{
+		if (!self->_fsArchivesOnly) return;
+		for (NSURL* u in [self fsChildren:item]) {
+			NSNumber* d = nil; [u getResourceValue:&d forKey:NSURLIsDirectoryKey error:nil];
+			if (!d.boolValue || [self folderContainsArchive:u] != 1) continue;
+			if (![self->_fsOutline isItemExpanded:u]) [self->_fsOutline expandItem:u];
+			[self expandArchiveFoldersUnder:u];
+		}
+		[self fitFsColumn];
+	});
 }
 - (NSInteger)outlineView:(NSOutlineView*)ov numberOfChildrenOfItem:(id)item { return (NSInteger)[self fsChildren:item].count; }
 - (id)outlineView:(NSOutlineView*)ov child:(NSInteger)i ofItem:(id)item { return [self fsChildren:item][(NSUInteger)i]; }
@@ -1490,6 +1627,10 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	BOOL singleArchive = single && looksLikeArchive(first);
 	NSString* nameNoExt = [[first lastPathComponent] stringByDeletingPathExtension];
 
+	if (single && _fsArchivesOnly && pathIsDir(first)) {
+		[self addItem:menu title:NZ(NZS_FS_EXPAND_ARCHIVES) action:@selector(fsExpandArchiveFolders:)];
+		[menu addItem:[NSMenuItem separatorItem]];
+	}
 	if (singleArchive) {
 		[self addItem:menu title:NZ(NZS_FS_EXTRACT_FILES) action:@selector(fsExtract:)];
 		[self addItem:menu title:NZ(NZS_FS_EXTRACT_HERE) action:@selector(fsExtractHere:)];
