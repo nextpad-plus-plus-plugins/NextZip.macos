@@ -39,12 +39,17 @@ set(SDK_SOURCES
 set(NEXTZIP_CORE_SOURCES
   src/SevenZipEngine.cpp
   src/NextZipController.mm
-  src/NextZipDialogs.mm)
+  src/NextZipDialogs.mm
+  src/NextZipLocalizer.mm)
 
 # ARC applies to the shared ObjC++ UI files (used by both targets). Source-file
 # properties are directory-scoped, so set once here for both.
-set_source_files_properties(src/NextZipController.mm src/NextZipDialogs.mm
+set_source_files_properties(src/NextZipController.mm src/NextZipDialogs.mm src/NextZipLocalizer.mm
   PROPERTIES COMPILE_FLAGS "-fobjc-arc")
+
+# ID-keyed UI strings (Notepad++ nativeLang style): english.xml is the registry,
+# <stem>.xml the translations. Installed next to the plugin and into the app.
+file(GLOB NEXTZIP_LANG_FILES "${CMAKE_SOURCE_DIR}/resources/localization/*.xml")
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Target 1 — NextZip.dylib (the Nextpad++ plugin)
@@ -78,6 +83,7 @@ if(NEXTZIP_BUILD_PLUGIN)
           DESTINATION "${PLUGIN_INSTALL_DIR}/resources" RENAME nzip.png)
   install(FILES "${CMAKE_SOURCE_DIR}/resources/nzip-dark.png"
           DESTINATION "${PLUGIN_INSTALL_DIR}/resources" RENAME nzip_dark.png)
+  install(FILES ${NEXTZIP_LANG_FILES} DESTINATION "${PLUGIN_INSTALL_DIR}/localization")
 endif()
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -108,6 +114,10 @@ if(NEXTZIP_BUILD_APP)
       set_source_files_properties("${R}" PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
       list(APPEND APP_RESOURCES "${R}")
     endif()
+  endforeach()
+  foreach(L ${NEXTZIP_LANG_FILES})
+    set_source_files_properties("${L}" PROPERTIES MACOSX_PACKAGE_LOCATION "Resources/localization")
+    list(APPEND APP_RESOURCES "${L}")
   endforeach()
 
   add_executable(NextZipApp MACOSX_BUNDLE

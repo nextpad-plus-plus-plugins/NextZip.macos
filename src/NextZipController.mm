@@ -11,6 +11,7 @@
 #import <Cocoa/Cocoa.h>
 #include "NextZipController.h"
 #include "NextZipDialogs.h"
+#include "NextZipLocalizer.h"
 #include "SevenZipEngine.h"
 #include <memory>
 #include <vector>
@@ -262,12 +263,12 @@ BOOL looksLikeArchive(NSString* path) {
 	NSView* top = [[NSView alloc] initWithFrame:NSZeroRect];
 	top.translatesAutoresizingMaskIntoConstraints = NO;
 	NSStackView* fstb = [NSStackView stackViewWithViews:@[
-		[self toolButton:@"Add to archive…" symbol:@"plus" action:@selector(fsAdd:)],
-		[self toolButton:@"Extract…" symbol:@"arrow.down.doc" action:@selector(fsExtract:)],
-		[self toolButton:@"Test archive" symbol:@"checkmark.shield" action:@selector(fsTest:)],
-		[self toolButton:@"Delete (to Trash)" symbol:@"trash" action:@selector(fsDelete:)],
-		[self toolButton:@"Info / Checksum" symbol:@"info.circle" action:@selector(fsInfo:)],
-		[self toolButton:@"Refresh" symbol:@"arrow.clockwise" action:@selector(fsRefresh:)],
+		[self toolButton:NZ(NZS_TB_ADD) symbol:@"plus" action:@selector(fsAdd:)],
+		[self toolButton:NZ(NZS_TB_EXTRACT) symbol:@"arrow.down.doc" action:@selector(fsExtract:)],
+		[self toolButton:NZ(NZS_TB_TEST_ARCHIVE) symbol:@"checkmark.shield" action:@selector(fsTest:)],
+		[self toolButton:NZ(NZS_TB_DELETE_TRASH) symbol:@"trash" action:@selector(fsDelete:)],
+		[self toolButton:NZ(NZS_TB_INFO_CHECKSUM) symbol:@"info.circle" action:@selector(fsInfo:)],
+		[self toolButton:NZ(NZS_TB_REFRESH) symbol:@"arrow.clockwise" action:@selector(fsRefresh:)],
 	]];
 	fstb.orientation = NSUserInterfaceLayoutOrientationHorizontal;
 	fstb.spacing = 6; fstb.translatesAutoresizingMaskIntoConstraints = NO;
@@ -283,7 +284,7 @@ BOOL looksLikeArchive(NSString* path) {
 	_fsScroll = fsScroll;
 	_fsOutline = [[NSOutlineView alloc] initWithFrame:NSZeroRect];
 	NSTableColumn* fc = [[NSTableColumn alloc] initWithIdentifier:@"fs"];
-	fc.title = @"Disk"; fc.resizingMask = NSTableColumnNoResizing;
+	fc.title = NZ(NZS_COL_DISK); fc.resizingMask = NSTableColumnNoResizing;
 	[_fsOutline addTableColumn:fc]; _fsOutline.outlineTableColumn = fc; _fsColumn = fc;
 	_fsOutline.columnAutoresizingStyle = NSTableViewNoColumnAutoresizing;
 	_fsOutline.headerView = nil; _fsOutline.dataSource = self; _fsOutline.delegate = self;
@@ -321,12 +322,12 @@ BOOL looksLikeArchive(NSString* path) {
 	[arc addSubview:_breadcrumb];
 
 	NSStackView* tb = [NSStackView stackViewWithViews:@[
-		[self toolButton:@"Open archive…" symbol:@"folder" action:@selector(actOpen:)],
-		[self toolButton:@"Up" symbol:@"arrow.up" action:@selector(actUp:)],
-		[self toolButton:@"Extract…" symbol:@"square.and.arrow.up" action:@selector(actExtract:)],
-		[self toolButton:@"Test" symbol:@"checkmark.shield" action:@selector(actTest:)],
-		[self toolButton:@"Info" symbol:@"info.circle" action:@selector(actInfo:)],
-		[self toolButton:@"Refresh" symbol:@"arrow.clockwise" action:@selector(actRefresh:)],
+		[self toolButton:NZ(NZS_TB_OPEN_ARCHIVE) symbol:@"folder" action:@selector(actOpen:)],
+		[self toolButton:NZ(NZS_TB_UP) symbol:@"arrow.up" action:@selector(actUp:)],
+		[self toolButton:NZ(NZS_TB_EXTRACT) symbol:@"square.and.arrow.up" action:@selector(actExtract:)],
+		[self toolButton:NZ(NZS_TB_TEST) symbol:@"checkmark.shield" action:@selector(actTest:)],
+		[self toolButton:NZ(NZS_TB_INFO) symbol:@"info.circle" action:@selector(actInfo:)],
+		[self toolButton:NZ(NZS_TB_REFRESH) symbol:@"arrow.clockwise" action:@selector(actRefresh:)],
 	]];
 	tb.orientation = NSUserInterfaceLayoutOrientationHorizontal;
 	tb.spacing = 6; tb.translatesAutoresizingMaskIntoConstraints = NO;
@@ -336,7 +337,7 @@ BOOL looksLikeArchive(NSString* path) {
 	if (_sideBySidePanes) {
 		_searchField = [[NSSearchField alloc] init];
 		_searchField.translatesAutoresizingMaskIntoConstraints = NO;
-		_searchField.placeholderString = @"Filter";
+		_searchField.placeholderString = NZ(NZS_FILTER);
 		_searchField.sendsWholeSearchString = NO;
 		_searchField.delegate = self;             // live filter via -controlTextDidChange:
 		[arc addSubview:_searchField];
@@ -349,8 +350,8 @@ BOOL looksLikeArchive(NSString* path) {
 	_table = [[NSTableView alloc] initWithFrame:NSZeroRect];
 	_table.usesAlternatingRowBackgroundColors = YES; _table.allowsMultipleSelection = YES;
 	struct { NSString* cid; NSString* title; CGFloat w; } cols[] = {
-		{@"name",@"Name",340}, {@"size",@"Size",90}, {@"pack",@"Packed",90},
-		{@"crc",@"CRC",80}, {@"method",@"Method",110}, {@"modified",@"Modified",140},
+		{@"name",NZ(NZS_COL_NAME),340}, {@"size",NZ(NZS_COL_SIZE),90}, {@"pack",NZ(NZS_COL_PACKED),90},
+		{@"crc",NZ(NZS_COL_CRC),80}, {@"method",NZ(NZS_COL_METHOD),110}, {@"modified",NZ(NZS_COL_MODIFIED),140},
 	};
 	for (auto& c : cols) {
 		NSTableColumn* tc = [[NSTableColumn alloc] initWithIdentifier:c.cid]; tc.title = c.title; tc.width = c.w;
@@ -458,7 +459,7 @@ BOOL looksLikeArchive(NSString* path) {
 	NSString* usedPw = nil;
 	if (![self openEngine:_engine.get() path:path initialPw:seedPw quiet:quiet usedPassword:&usedPw]) {
 		if (!quiet && !_engine->lastErrorNeedsPassword())
-			[self alert:@"Could not open archive" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+			[self alert:NZ(NZS_ERR_OPEN) info:[NSString stringWithUTF8String:_engine->error().c_str()]];
 		return;
 	}
 	_displayPath = path;
@@ -701,14 +702,14 @@ BOOL looksLikeArchive(NSString* path) {
 	std::string pw = _archivePassword.length ? std::string(_archivePassword.UTF8String) : std::string();
 
 	if (!_engine->addPaths(inputs, prefix, pw)) {
-		[self alert:@"Could not add to archive" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+		[self alert:NZ(NZS_ERR_ADD) info:[NSString stringWithUTF8String:_engine->error().c_str()]];
 		return;
 	}
 	// Nested (.tar.gz etc.): the inner temp changed → re-wrap outward to the real file.
 	if (_layers.size() > 1) {
 		std::string err;
 		if (![self rewrapOutwardFromInner:err])
-			[self alert:@"Added inside, but couldn't update the outer archive" info:[NSString stringWithUTF8String:err.c_str()]];
+			[self alert:NZ(NZS_ERR_ADD_OUTER) info:[NSString stringWithUTF8String:err.c_str()]];
 	}
 	// Rebuild the tree, staying in the current folder (re-resolve by path post-rebuild).
 	std::vector<std::string> cwdPath = _cwd ? nodePath(_cwd) : std::vector<std::string>();
@@ -946,7 +947,7 @@ BOOL looksLikeArchive(NSString* path) {
 			return YES;
 		}
 		if (!eng->lastErrorNeedsPassword()) {
-			[self alert:@"Extract failed" info:[NSString stringWithUTF8String:eng->error().c_str()]];
+			[self alert:NZ(NZS_ERR_EXTRACT) info:[NSString stringWithUTF8String:eng->error().c_str()]];
 			return NO;
 		}
 		NSString* entered = [NextZipDialogs promptPasswordForArchive:name wrong:retried];
@@ -1044,7 +1045,7 @@ BOOL looksLikeArchive(NSString* path) {
 
 	std::string err;
 	bool ok = [self rewriteChain:chain entry:entry from:std::string(savedPath.UTF8String) error:err];
-	if (!ok) { [self alert:@"Could not save back to archive" info:[NSString stringWithUTF8String:err.c_str()]]; return; }
+	if (!ok) { [self alert:NZ(NZS_ERR_SAVE_BACK) info:[NSString stringWithUTF8String:err.c_str()]]; return; }
 
 	NSLog(@"[NextZip] saved '%s' back into %s", entry.c_str(), chain.front().first.c_str());
 	// If what we just rewrote is the archive currently on screen, refresh the view.
@@ -1128,7 +1129,7 @@ BOOL looksLikeArchive(NSString* path) {
 
 - (void)fsAdd:(id)s {
 	NSArray<NSString*>* inputs = [self selectedFsPaths];
-	if (inputs.count == 0) { [self alert:@"Add to Archive" info:@"Select one or more files or folders first."]; return; }
+	if (inputs.count == 0) { [self alert:NZ(NZS_ADD_TITLE) info:NZ(NZS_SELECT_FILES_FIRST)]; return; }
 	NZAddOptions* o = [NextZipDialogs runAddForInputs:inputs];
 	if (!o) return;
 	[self performAdd:o inputs:inputs];
@@ -1137,28 +1138,38 @@ BOOL looksLikeArchive(NSString* path) {
 	NSString* fmt = [item.representedObject isKindOfClass:[NSString class]] ? item.representedObject : @"7z";
 	NSArray<NSString*>* inputs = [self selectedFsPaths];
 	if (inputs.count == 0) return;
+	[self quickAddInputs:inputs format:fmt notify:YES];
+}
+// "Add to <name>.<fmt>" with default settings, next to the inputs. Returns the
+// archive path on success (nil on failure or cancel). Used by the quick-add
+// menu and by the app's Finder Service.
+- (NSString*)quickAddInputs:(NSArray<NSString*>*)inputs format:(NSString*)fmt notify:(BOOL)notify {
+	if (inputs.count == 0) return nil;
 	NSString* first = inputs.firstObject;
 	NSString* dir = [first stringByDeletingLastPathComponent];
 	NSString* base = inputs.count == 1 ? [[first lastPathComponent] stringByDeletingPathExtension]
 	                                   : [dir lastPathComponent];
-	if (base.length == 0) base = @"Archive";
+	if (base.length == 0) base = NZ(NZS_DEFAULT_ARCHIVE);
 	NSString* dest = [dir stringByAppendingPathComponent:[base stringByAppendingPathExtension:fmt]];
 	NZAddOptions* o = [NZAddOptions new];
 	o.archivePath = dest; o.format = fmt; o.level = 5; o.password = @""; o.encryptNames = NO; o.deleteAfter = NO;
-	[self performAdd:o inputs:inputs];
+	return [self performAdd:o inputs:inputs notify:notify] ? dest : nil;
 }
 - (void)performAdd:(NZAddOptions*)o inputs:(NSArray<NSString*>*)inputs {
-	if (!o.archivePath.length || inputs.count == 0) return;
+	[self performAdd:o inputs:inputs notify:YES];
+}
+- (BOOL)performAdd:(NZAddOptions*)o inputs:(NSArray<NSString*>*)inputs notify:(BOOL)notify {
+	if (!o.archivePath.length || inputs.count == 0) return NO;
 	if (o.createSFX)
-		[self alert:@"Add to Archive" info:@"SFX archives aren’t supported in the macOS build — that option was ignored."];
+		[self alert:NZ(NZS_ADD_TITLE) info:NZ(NZS_SFX_IGNORED)];
 	if (o.splitVolume.length)
-		[self alert:@"Add to Archive" info:@"Splitting to volumes isn’t supported yet — that value was ignored."];
+		[self alert:NZ(NZS_ADD_TITLE) info:NZ(NZS_SPLIT_IGNORED)];
 	if ([[NSFileManager defaultManager] fileExistsAtPath:o.archivePath]) {
 		NSAlert* a = [[NSAlert alloc] init];
-		a.messageText = @"Overwrite existing archive?";
-		a.informativeText = [NSString stringWithFormat:@"%@\n\n(Adding into an existing archive is not yet supported.)", o.archivePath];
-		[a addButtonWithTitle:@"Overwrite"]; [a addButtonWithTitle:@"Cancel"];
-		if ([a runModal] != NSAlertFirstButtonReturn) return;
+		a.messageText = NZ(NZS_OVERWRITE_ASK);
+		a.informativeText = NZF(NZS_OVERWRITE_INFO, o.archivePath);
+		[a addButtonWithTitle:NZ(NZS_OVERWRITE)]; [a addButtonWithTitle:NZ(NZS_CANCEL)];
+		if ([a runModal] != NSAlertFirstButtonReturn) return NO;
 	}
 	NextZipEngine::CompressOptions opt;
 	opt.format        = o.format.UTF8String;
@@ -1179,8 +1190,9 @@ BOOL looksLikeArchive(NSString* path) {
 	for (NSString* p in inputs) if (p.length) ins.push_back(p.UTF8String);
 	bool ok = _engine->compress(o.archivePath.UTF8String, opt, ins);
 	if (ok) { [self refreshFs];
-		[self alert:@"Add to Archive" info:[NSString stringWithFormat:@"Created:\n%@", o.archivePath]]; }
-	else    [self alert:@"Add to Archive failed" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+		if (notify) [self alert:NZ(NZS_ADD_TITLE) info:NZF(NZS_CREATED_AT, o.archivePath)]; }
+	else    [self alert:NZ(NZS_ERR_ADD_FAILED) info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+	return ok;
 }
 
 // Folder name for the "extract into subfolder" variants: strip one extension,
@@ -1192,9 +1204,10 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 		base = [base stringByDeletingPathExtension];
 	return base.length ? base : archivePath.lastPathComponent;
 }
++ (NSString*)extractFolderNameForArchive:(NSString*)archivePath { return nzExtractFolderName(archivePath); }
 - (void)fsExtract:(id)s {
 	NSString* a = [self singleArchiveSelection];
-	if (!a) { [self alert:@"Extract" info:@"Select a single archive file first."]; return; }
+	if (!a) { [self alert:NZ(NZS_EXTRACT_TITLE) info:NZ(NZS_SELECT_ONE_ARCHIVE)]; return; }
 	NZExtractOptions* o = [NextZipDialogs runExtractForArchive:a];
 	if (!o) return;
 	NSString* dest = o.destDir;
@@ -1214,14 +1227,27 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 }
 - (void)extractArchive:(NSString*)archivePath to:(NSString*)dest password:(NSString*)pw
                flatten:(BOOL)flatten overwrite:(int)overwrite eliminateRoot:(BOOL)elim {
-	if (!archivePath.length || !dest.length) return;
+	BOOL ok = [self runExtractArchive:archivePath to:dest password:pw flatten:flatten overwrite:overwrite eliminateRoot:elim];
+	[self refreshFs];
+	if (ok) [self alert:NZ(NZS_EXTRACT_TITLE) info:NZF(NZS_EXTRACTED_TO, dest)];
+	// failure alert (or silent cancel) is handled inside the helper
+}
+// Finder Service entry (app): extract with defaults — keep paths, auto-rename
+// collisions — prompting for a password if needed; no success alert (the
+// caller reveals the result). Returns YES on success.
+- (BOOL)extractArchiveAtPath:(NSString*)archivePath toFolder:(NSString*)dest {
+	return [self runExtractArchive:archivePath to:dest password:@"" flatten:NO overwrite:2 eliminateRoot:NO];
+}
+- (BOOL)runExtractArchive:(NSString*)archivePath to:(NSString*)dest password:(NSString*)pw
+                  flatten:(BOOL)flatten overwrite:(int)overwrite eliminateRoot:(BOOL)elim {
+	if (!archivePath.length || !dest.length) return NO;
 	std::unique_ptr<NextZipEngine> eng(new NextZipEngine());   // fresh engine — don't disturb the open view
 	if (_enginePath.length) eng->setEnginePath(_enginePath.UTF8String);
 	NSString* openPw = nil;
 	if (![self openEngine:eng.get() path:archivePath initialPw:pw quiet:NO usedPassword:&openPw]) {
 		if (!eng->lastErrorNeedsPassword())            // a cancelled prompt stays silent
-			[self alert:@"Extract failed" info:[NSString stringWithUTF8String:eng->error().c_str()]];
-		return;
+			[self alert:NZ(NZS_ERR_EXTRACT) info:[NSString stringWithUTF8String:eng->error().c_str()]];
+		return NO;
 	}
 	if (openPw.length) pw = openPw;                    // header password unlocks the data too
 	// Tarball descent, GATED to the .tar.gz/.tgz family: only when a
@@ -1244,23 +1270,24 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 		eng = std::move(probe);
 	}
 	std::vector<uint32_t> all;                          // empty = everything
-	BOOL ok = [self extractWithEngine:eng.get() indices:all to:dest initialPw:pw
-	                          flatten:flatten overwrite:overwrite eliminateRoot:elim
-	                      archiveName:archivePath.lastPathComponent usedPassword:NULL];
-	[self refreshFs];
-	if (ok) [self alert:@"Extract" info:[NSString stringWithFormat:@"Extracted to:\n%@", dest]];
-	// failure alert (or silent cancel) is handled inside the helper
+	return [self extractWithEngine:eng.get() indices:all to:dest initialPw:pw
+	                       flatten:flatten overwrite:overwrite eliminateRoot:elim
+	                   archiveName:archivePath.lastPathComponent usedPassword:NULL];
 }
 
 - (void)fsTest:(id)s {
 	NSString* a = [self singleArchiveSelection];
-	if (!a) { [self alert:@"Test archive" info:@"Select a single archive file first."]; return; }
+	if (!a) { [self alert:NZ(NZS_TB_TEST_ARCHIVE) info:NZ(NZS_SELECT_ONE_ARCHIVE)]; return; }
+	[self testArchiveAtPath:a];
+}
+// Test + report window; also the app's Finder Service entry.
+- (void)testArchiveAtPath:(NSString*)a {
 	NextZipEngine eng;
 	if (_enginePath.length) eng.setEnginePath(_enginePath.UTF8String);
 	NSString* openPw = nil;
 	if (![self openEngine:&eng path:a initialPw:nil quiet:NO usedPassword:&openPw]) {
 		if (!eng.lastErrorNeedsPassword())
-			[self alert:@"Test failed" info:[NSString stringWithUTF8String:eng.error().c_str()]];
+			[self alert:NZ(NZS_ERR_TEST) info:[NSString stringWithUTF8String:eng.error().c_str()]];
 		return;
 	}
 	std::vector<uint32_t> none;
@@ -1268,20 +1295,19 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	unsigned long long files = 0, folders = 0, size = 0, packed = 0;
 	for (const NZEntry& e : eng.entries()) { if (e.isDir) folders++; else { files++; size += e.size; packed += e.packSize; } }
 	NSString* msg = [NSString stringWithFormat:
-		@"Archive: %@\n\nArchives: 1\nPacked Size: %llu bytes\nFolders: %llu\nFiles: %llu\nSize: %llu bytes\n\n%@",
+		NZ(NZS_TEST_REPORT),
 		a.lastPathComponent, packed, folders, files, size,
-		ok ? @"There are no errors" : [NSString stringWithUTF8String:eng.error().c_str()]];
-	[NextZipDialogs showInfoTitle:@"Testing" text:msg];
+		ok ? NZ(NZS_NO_ERRORS) : [NSString stringWithUTF8String:eng.error().c_str()]];
+	[NextZipDialogs showInfoTitle:NZ(NZS_TESTING) text:msg];
 }
 
 - (void)fsDelete:(id)s {
 	NSArray<NSString*>* paths = [self selectedFsPaths];
-	if (paths.count == 0) { [self alert:@"Delete" info:@"Select files or folders first."]; return; }
+	if (paths.count == 0) { [self alert:NZ(NZS_DELETE) info:NZ(NZS_SELECT_ITEMS_FIRST)]; return; }
 	NSAlert* a = [[NSAlert alloc] init];
-	a.messageText = [NSString stringWithFormat:@"Move %lu item%@ to the Trash?",
-	                 (unsigned long)paths.count, paths.count == 1 ? @"" : @"s"];
-	a.informativeText = paths.count == 1 ? paths.firstObject : @"The selected items will be moved to the Trash.";
-	[a addButtonWithTitle:@"Move to Trash"]; [a addButtonWithTitle:@"Cancel"];
+	a.messageText = NZF(NZS_TRASH_ASK, (unsigned long)paths.count);
+	a.informativeText = paths.count == 1 ? paths.firstObject : NZ(NZS_TRASH_INFO);
+	[a addButtonWithTitle:NZ(NZS_MOVE_TO_TRASH)]; [a addButtonWithTitle:NZ(NZS_CANCEL)];
 	if ([a runModal] != NSAlertFirstButtonReturn) return;
 	NSFileManager* fm = [NSFileManager defaultManager];
 	for (NSString* p in paths) {
@@ -1298,7 +1324,7 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 }
 - (void)computeChecksumForSelection:(NSString*)algo {
 	NSArray<NSString*>* paths = [self selectedFsPaths];
-	if (paths.count == 0) { [self alert:@"Checksum" info:@"Select a file or folder first."]; return; }
+	if (paths.count == 0) { [self alert:NZ(NZS_CHECKSUM) info:NZ(NZS_SELECT_FILE_FIRST)]; return; }
 	NSFileManager* fm = [NSFileManager defaultManager];
 	unsigned long long folders = 0, files = 0, size = 0;
 	NSString* singleFile = (paths.count == 1 && !pathIsDir(paths.firstObject)) ? paths.firstObject : nil;
@@ -1314,9 +1340,9 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 		}
 	}
 	NSMutableString* msg = [NSMutableString string];
-	[msg appendFormat:@"Folders: %llu\nFiles:   %llu\nSize:    %llu bytes\n", folders, files, size];
+	[msg appendFormat:NZ(NZS_CHECKSUM_TOTALS), folders, files, size];
 	if (singleFile) {
-		[msg appendFormat:@"\nFile: %@\n", singleFile.lastPathComponent];
+		[msg appendFormat:NZ(NZS_CHECKSUM_FILE), singleFile.lastPathComponent];
 		NSMutableArray<NSString*>* algos = [NSMutableArray arrayWithObject:@"CRC32"];
 		if (![algo isEqualToString:@"CRC32"]) [algos addObject:algo];
 		for (NSString* a in algos) {
@@ -1327,9 +1353,9 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 				[msg appendFormat:@"%-7@ (%s)\n", a, err.c_str()];
 		}
 	} else {
-		[msg appendString:@"\n(Select a single file to compute its checksum.)"];
+		[msg appendString:NZ(NZS_CHECKSUM_SINGLE)];
 	}
-	[NextZipDialogs showInfoTitle:@"Checksum information" text:msg];
+	[NextZipDialogs showInfoTitle:NZ(NZS_CHECKSUM_INFO) text:msg];
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1343,21 +1369,20 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 - (void)arcDelete:(id)s {
 	if (!_root) return;
 	std::vector<uint32_t> idx = [self selectedIndices];
-	if (idx.empty()) { [self alert:@"Delete" info:@"Select entries to delete."]; return; }
+	if (idx.empty()) { [self alert:NZ(NZS_DELETE) info:NZ(NZS_SELECT_ENTRIES)]; return; }
 	NSAlert* a = [[NSAlert alloc] init];
-	a.messageText = [NSString stringWithFormat:@"Delete %lu item%@ from the archive?",
-	                 (unsigned long)idx.size(), idx.size() == 1 ? @"" : @"s"];
-	a.informativeText = @"This rewrites the archive without the selected entries.";
-	[a addButtonWithTitle:@"Delete"]; [a addButtonWithTitle:@"Cancel"];
+	a.messageText = NZF(NZS_ARC_DELETE_ASK, (unsigned long)idx.size());
+	a.informativeText = NZ(NZS_ARC_DELETE_INFO);
+	[a addButtonWithTitle:NZ(NZS_DELETE)]; [a addButtonWithTitle:NZ(NZS_CANCEL)];
 	if ([a runModal] != NSAlertFirstButtonReturn) return;
 	if (!_engine->deleteEntries(idx)) {
-		[self alert:@"Delete failed" info:[NSString stringWithUTF8String:_engine->error().c_str()]]; return;
+		[self alert:NZ(NZS_ERR_DELETE) info:[NSString stringWithUTF8String:_engine->error().c_str()]]; return;
 	}
 	// nested (.tar.gz): the inner temp changed → re-wrap outward to the real file.
 	if (_layers.size() > 1) {
 		std::string err;
 		if (![self rewrapOutwardFromInner:err])
-			[self alert:@"Saved inside, but couldn't update the outer archive" info:[NSString stringWithUTF8String:err.c_str()]];
+			[self alert:NZ(NZS_ERR_SAVE_OUTER) info:[NSString stringWithUTF8String:err.c_str()]];
 	}
 	freeTree(_root); _root = buildTree(_engine->entries());
 	[self navigateTo:_root];
@@ -1396,25 +1421,25 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	NSString* nameNoExt = [[first lastPathComponent] stringByDeletingPathExtension];
 
 	if (singleArchive) {
-		[self addItem:menu title:@"Extract files…" action:@selector(fsExtract:)];
-		[self addItem:menu title:@"Extract Here" action:@selector(fsExtractHere:)];
-		[self addItem:menu title:[NSString stringWithFormat:@"Extract to \"%@/\"", nameNoExt] action:@selector(fsExtractToSub:)];
-		[self addItem:menu title:@"Test archive" action:@selector(fsTest:)];
+		[self addItem:menu title:NZ(NZS_FS_EXTRACT_FILES) action:@selector(fsExtract:)];
+		[self addItem:menu title:NZ(NZS_FS_EXTRACT_HERE) action:@selector(fsExtractHere:)];
+		[self addItem:menu title:NZF(NZS_FS_EXTRACT_TO, nameNoExt) action:@selector(fsExtractToSub:)];
+		[self addItem:menu title:NZ(NZS_TB_TEST_ARCHIVE) action:@selector(fsTest:)];
 		[menu addItem:[NSMenuItem separatorItem]];
 	}
-	[self addItem:menu title:@"Add to archive…" action:@selector(fsAdd:)];
+	[self addItem:menu title:NZ(NZS_TB_ADD) action:@selector(fsAdd:)];
 	NSString* qbase = single ? nameNoExt : [[first stringByDeletingLastPathComponent] lastPathComponent];
-	if (qbase.length == 0) qbase = @"Archive";
-	[self addItem:menu title:[NSString stringWithFormat:@"Add to \"%@.7z\"", qbase] action:@selector(fsAddQuick:)].representedObject = @"7z";
-	[self addItem:menu title:[NSString stringWithFormat:@"Add to \"%@.zip\"", qbase] action:@selector(fsAddQuick:)].representedObject = @"zip";
-	[self addItem:menu title:[NSString stringWithFormat:@"Add to \"%@.tgz\"", qbase] action:@selector(fsAddQuick:)].representedObject = @"tgz";
+	if (qbase.length == 0) qbase = NZ(NZS_DEFAULT_ARCHIVE);
+	for (NSString* fmt in @[@"7z", @"zip", @"tgz"])
+		[self addItem:menu title:NZF(NZS_FS_ADD_TO_NAMED, [qbase stringByAppendingPathExtension:fmt])
+		        action:@selector(fsAddQuick:)].representedObject = fmt;
 	[menu addItem:[NSMenuItem separatorItem]];
-	NSMenu* crc = [[NSMenu alloc] initWithTitle:@"CRC SHA"];
+	NSMenu* crc = [[NSMenu alloc] initWithTitle:NZ(NZS_FS_CRC_SHA)];
 	for (NSString* alg in @[@"CRC32",@"MD5",@"SHA1",@"SHA256",@"SHA384",@"SHA512"]) {
 		NSMenuItem* it = [[NSMenuItem alloc] initWithTitle:alg action:@selector(fsChecksum:) keyEquivalent:@""];
 		it.target = self; it.representedObject = alg; [crc addItem:it];
 	}
-	NSMenuItem* crcItem = [[NSMenuItem alloc] initWithTitle:@"CRC SHA" action:nil keyEquivalent:@""];
+	NSMenuItem* crcItem = [[NSMenuItem alloc] initWithTitle:NZ(NZS_FS_CRC_SHA) action:nil keyEquivalent:@""];
 	crcItem.submenu = crc; [menu addItem:crcItem];
 }
 - (void)buildArcMenu:(NSMenu*)menu {
@@ -1424,12 +1449,12 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 		[_table selectRowIndexes:[NSIndexSet indexSetWithIndex:cr] byExtendingSelection:NO];
 	FMNode* n = cr >= 0 ? [self nodeAtRow:cr] : nil;
 	if (n && !n->isDir && n->entryIndex >= 0)
-		[self addItem:menu title:@"Open in Editor" action:@selector(arcOpenInEditorMenu:)];
-	[self addItem:menu title:@"Extract…" action:@selector(actExtract:)];
-	[self addItem:menu title:@"Test" action:@selector(actTest:)];
-	[self addItem:menu title:@"Info" action:@selector(actInfo:)];
+		[self addItem:menu title:NZ(NZS_ARC_OPEN_EDITOR) action:@selector(arcOpenInEditorMenu:)];
+	[self addItem:menu title:NZ(NZS_TB_EXTRACT) action:@selector(actExtract:)];
+	[self addItem:menu title:NZ(NZS_TB_TEST) action:@selector(actTest:)];
+	[self addItem:menu title:NZ(NZS_TB_INFO) action:@selector(actInfo:)];
 	[menu addItem:[NSMenuItem separatorItem]];
-	[self addItem:menu title:@"Delete from archive" action:@selector(arcDelete:)];
+	[self addItem:menu title:NZ(NZS_ARC_DELETE) action:@selector(arcDelete:)];
 }
 
 // ── toolbar: extract / test / info ──────────────────────────────────────────────
@@ -1460,14 +1485,14 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	if (!_root) return;
 	std::vector<uint32_t> idx = [self selectedIndices];   // empty = extract everything
 	NSOpenPanel* p = [NSOpenPanel openPanel];
-	p.canChooseFiles = NO; p.canChooseDirectories = YES; p.prompt = @"Extract Here";
+	p.canChooseFiles = NO; p.canChooseDirectories = YES; p.prompt = NZ(NZS_FS_EXTRACT_HERE);
 	if ([p runModal] != NSModalResponseOK || !p.URL) return;
 	NSString* usedPw = nil;
 	if ([self extractWithEngine:_engine.get() indices:idx to:p.URL.path initialPw:_archivePassword
 	                    flatten:NO overwrite:0 eliminateRoot:NO archiveName:_archivePath.lastPathComponent
 	               usedPassword:&usedPw]) {
 		_archivePassword = usedPw;
-		[self alert:@"Extraction complete" info:[NSString stringWithFormat:@"Extracted to:\n%@", p.URL.path]];
+		[self alert:NZ(NZS_EXTRACTION_DONE) info:NZF(NZS_EXTRACTED_TO, p.URL.path)];
 	}
 }
 
@@ -1478,41 +1503,39 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	if ([self testWithEngine:_engine.get() indices:idx initialPw:_archivePassword
 	             archiveName:_archivePath.lastPathComponent usedPassword:&usedPw]) {
 		_archivePassword = usedPw;
-		[self alert:@"Test passed" info:@"No errors detected (CRCs OK)."];
+		[self alert:NZ(NZS_TEST_PASSED) info:NZ(NZS_TEST_PASSED_INFO)];
 	}
 	else if (_engine->lastErrorNeedsPassword())
 		return;   // user cancelled the password prompt — no nag
 	else
-		[self alert:@"Test failed" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+		[self alert:NZ(NZS_ERR_TEST) info:[NSString stringWithUTF8String:_engine->error().c_str()]];
 }
 
 - (void)actInfo:(id)s {
 	FMNode* n = [self nodeAtRow:_table.selectedRow];
 	if (!n) {
 		NSString* nested = (_layers.size() > 1)
-			? [NSString stringWithFormat:@"\n(unwrapped %lu nested layers)", (unsigned long)_layers.size() - 1] : @"";
-		[self alert:@"NextZip" info:[NSString stringWithFormat:@"Archive: %@\nFormat: %s\nItems: %zu%@",
+			? NZF(NZS_UNWRAPPED_LAYERS, (unsigned long)_layers.size() - 1) : @"";
+		[self alert:NZ(NZS_PRODUCT) info:[NSString stringWithFormat:NZ(NZS_ARCHIVE_INFO),
 			_displayPath ?: _archivePath, _engine->format().c_str(), _engine->entries().size(), nested]]; return;
 	}
-	if (n->entryIndex < 0) { [self alert:@"Folder" info:[NSString stringWithUTF8String:n->name.c_str()]]; return; }
+	if (n->entryIndex < 0) { [self alert:NZ(NZS_FOLDER) info:[NSString stringWithUTF8String:n->name.c_str()]]; return; }
 	const NZEntry& e = _engine->entries()[n->entryIndex];
 	[self alert:[NSString stringWithUTF8String:e.path.c_str()]
-	       info:[NSString stringWithFormat:@"Size: %llu\nPacked: %llu\nCRC: %@\nMethod: %s\nEncrypted: %@",
+	       info:[NSString stringWithFormat:NZ(NZS_ENTRY_INFO),
 	             (unsigned long long)e.size, (unsigned long long)e.packSize,
 	             e.hasCrc ? [NSString stringWithFormat:@"%08X", e.crc] : @"—",
-	             e.method.c_str(), e.encrypted ? @"yes" : @"no"]];
+	             e.method.c_str(), e.encrypted ? NZ(NZS_YES) : NZ(NZS_NO)]];
 }
 
 - (void)showAbout {
-	[self alert:@"NextZip" info:@"Archive manager for Nextpad++.\n\nEngine: 7-Zip (LGPL).\n"
-	  "Extracts every format 7-Zip supports, including RAR / RAR5.\n"
-	  "RAR is extraction-only (unRAR license — RAR archives cannot be created).\n\nGPL."];
+	[self alert:NZ(NZS_PRODUCT) info:NZ(NZS_ABOUT_TEXT)];
 }
 
 - (void)alert:(NSString*)msg info:(NSString*)info {
 	NSAlert* a = [[NSAlert alloc] init];
 	a.messageText = msg; a.informativeText = info ?: @"";
-	[a addButtonWithTitle:@"OK"];
+	[a addButtonWithTitle:NZ(NZS_OK)];
 	NSWindow* w = _panelView.window;
 	if (w) [a beginSheetModalForWindow:w completionHandler:nil]; else [a runModal];
 }

@@ -1,5 +1,6 @@
 #import "NextZipMenuBuilder.h"
 #import "NextZipAppDelegate.h"
+#import "NextZipLocalizer.h"
 
 static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
                            NSString* key, NSEventModifierFlags mods, id target) {
@@ -26,24 +27,24 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenuItem*)_appMenu {
 	NSMenuItem* appMenuItem = [[NSMenuItem alloc] init];
-	NSMenu* appMenu = [[NSMenu alloc] initWithTitle:@"NextZip"];
+	NSMenu* appMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_PRODUCT)];
 
-	addItem(appMenu, @"About NextZip", @selector(orderFrontStandardAboutPanel:), @"", 0, NSApp);
+	addItem(appMenu, NZ(NZS_MENU_ABOUT), @selector(orderFrontStandardAboutPanel:), @"", 0, NSApp);
 	[appMenu addItem:[NSMenuItem separatorItem]];
 
-	NSMenuItem* services = [[NSMenuItem alloc] initWithTitle:@"Services" action:nil keyEquivalent:@""];
-	NSMenu* servicesMenu = [[NSMenu alloc] initWithTitle:@"Services"];
+	NSMenuItem* services = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_SERVICES) action:nil keyEquivalent:@""];
+	NSMenu* servicesMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_SERVICES)];
 	services.submenu = servicesMenu;
 	[NSApp setServicesMenu:servicesMenu];
 	[appMenu addItem:services];
 	[appMenu addItem:[NSMenuItem separatorItem]];
 
-	addItem(appMenu, @"Hide NextZip", @selector(hide:), @"h", 0, NSApp);
-	addItem(appMenu, @"Hide Others", @selector(hideOtherApplications:), @"h",
+	addItem(appMenu, NZ(NZS_MENU_HIDE), @selector(hide:), @"h", 0, NSApp);
+	addItem(appMenu, NZ(NZS_MENU_HIDE_OTHERS), @selector(hideOtherApplications:), @"h",
 	        NSEventModifierFlagOption | NSEventModifierFlagCommand, NSApp);
-	addItem(appMenu, @"Show All", @selector(unhideAllApplications:), @"", 0, NSApp);
+	addItem(appMenu, NZ(NZS_MENU_SHOW_ALL), @selector(unhideAllApplications:), @"", 0, NSApp);
 	[appMenu addItem:[NSMenuItem separatorItem]];
-	addItem(appMenu, @"Quit NextZip", @selector(terminate:), @"q", 0, NSApp);
+	addItem(appMenu, NZ(NZS_MENU_QUIT), @selector(terminate:), @"q", 0, NSApp);
 
 	appMenuItem.submenu = appMenu;
 	return appMenuItem;
@@ -53,20 +54,20 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenuItem*)_fileMenuForDelegate:(NextZipAppDelegate*)delegate {
 	NSMenuItem* fileMenuItem = [[NSMenuItem alloc] init];
-	NSMenu* fileMenu = [[NSMenu alloc] initWithTitle:@"File"];
+	NSMenu* fileMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_FILE)];
 
-	addItem(fileMenu, @"New Window", @selector(newWindow:), @"n", 0, delegate);
-	addItem(fileMenu, @"Open Archive…", @selector(openArchive:), @"o", 0, delegate);
+	addItem(fileMenu, NZ(NZS_MENU_NEW_WINDOW), @selector(newWindow:), @"n", 0, delegate);
+	addItem(fileMenu, NZ(NZS_MENU_OPEN_ARCHIVE), @selector(openArchive:), @"o", 0, delegate);
 
-	NSMenuItem* openRecentItem = [[NSMenuItem alloc] initWithTitle:@"Open Recent" action:nil keyEquivalent:@""];
-	NSMenu* openRecentMenu = [[NSMenu alloc] initWithTitle:@"Open Recent"];
+	NSMenuItem* openRecentItem = [[NSMenuItem alloc] initWithTitle:NZ(NZS_MENU_OPEN_RECENT) action:nil keyEquivalent:@""];
+	NSMenu* openRecentMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_OPEN_RECENT)];
 	openRecentMenu.delegate = delegate;
 	openRecentMenu.autoenablesItems = NO;
 	openRecentItem.submenu = openRecentMenu;
 	[fileMenu addItem:openRecentItem];
 
 	[fileMenu addItem:[NSMenuItem separatorItem]];
-	addItem(fileMenu, @"Close Window", @selector(performClose:), @"w", 0, nil);
+	addItem(fileMenu, NZ(NZS_MENU_CLOSE_WINDOW), @selector(performClose:), @"w", 0, nil);
 
 	fileMenuItem.submenu = fileMenu;
 	return fileMenuItem;
@@ -76,16 +77,16 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenuItem*)_editMenu {
 	NSMenuItem* editMenuItem = [[NSMenuItem alloc] init];
-	NSMenu* editMenu = [[NSMenu alloc] initWithTitle:@"Edit"];
+	NSMenu* editMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_EDIT)];
 
-	addItem(editMenu, @"Undo", @selector(undo:), @"z", 0, nil);
-	addItem(editMenu, @"Redo", @selector(redo:), @"z",
+	addItem(editMenu, NZ(NZS_MENU_UNDO), @selector(undo:), @"z", 0, nil);
+	addItem(editMenu, NZ(NZS_MENU_REDO), @selector(redo:), @"z",
 	        NSEventModifierFlagCommand | NSEventModifierFlagShift, nil);
 	[editMenu addItem:[NSMenuItem separatorItem]];
-	addItem(editMenu, @"Cut", @selector(cut:), @"x", 0, nil);
-	addItem(editMenu, @"Copy", @selector(copy:), @"c", 0, nil);
-	addItem(editMenu, @"Paste", @selector(paste:), @"v", 0, nil);
-	addItem(editMenu, @"Select All", @selector(selectAll:), @"a", 0, nil);
+	addItem(editMenu, NZ(NZS_MENU_CUT), @selector(cut:), @"x", 0, nil);
+	addItem(editMenu, NZ(NZS_MENU_COPY), @selector(copy:), @"c", 0, nil);
+	addItem(editMenu, NZ(NZS_MENU_PASTE), @selector(paste:), @"v", 0, nil);
+	addItem(editMenu, NZ(NZS_MENU_SELECT_ALL), @selector(selectAll:), @"a", 0, nil);
 
 	editMenuItem.submenu = editMenu;
 	return editMenuItem;
@@ -95,12 +96,12 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenuItem*)_windowMenu {
 	NSMenuItem* windowMenuItem = [[NSMenuItem alloc] init];
-	NSMenu* windowMenu = [[NSMenu alloc] initWithTitle:@"Window"];
+	NSMenu* windowMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_WINDOW)];
 
-	addItem(windowMenu, @"Minimize", @selector(performMiniaturize:), @"m", 0, nil);
-	addItem(windowMenu, @"Zoom", @selector(performZoom:), @"", 0, nil);
+	addItem(windowMenu, NZ(NZS_MENU_MINIMIZE), @selector(performMiniaturize:), @"m", 0, nil);
+	addItem(windowMenu, NZ(NZS_MENU_ZOOM), @selector(performZoom:), @"", 0, nil);
 	[windowMenu addItem:[NSMenuItem separatorItem]];
-	addItem(windowMenu, @"Bring All to Front", @selector(arrangeInFront:), @"", 0, NSApp);
+	addItem(windowMenu, NZ(NZS_MENU_BRING_FRONT), @selector(arrangeInFront:), @"", 0, NSApp);
 
 	[NSApp setWindowsMenu:windowMenu];
 	windowMenuItem.submenu = windowMenu;
@@ -111,9 +112,9 @@ static NSMenuItem* addItem(NSMenu* m, NSString* title, SEL action,
 
 + (NSMenuItem*)_helpMenuForDelegate:(NextZipAppDelegate*)delegate {
 	NSMenuItem* helpMenuItem = [[NSMenuItem alloc] init];
-	NSMenu* helpMenu = [[NSMenu alloc] initWithTitle:@"Help"];
+	NSMenu* helpMenu = [[NSMenu alloc] initWithTitle:NZ(NZS_MENU_HELP)];
 
-	addItem(helpMenu, @"NextZip on GitHub", @selector(showNextZipHelp:), @"", 0, delegate);
+	addItem(helpMenu, NZ(NZS_MENU_GITHUB), @selector(showNextZipHelp:), @"", 0, delegate);
 
 	[NSApp setHelpMenu:helpMenu];
 	helpMenuItem.submenu = helpMenu;

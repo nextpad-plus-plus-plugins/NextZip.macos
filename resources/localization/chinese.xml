@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip 简体中文界面字符串。ID 以 english.xml 为准；此处缺少的 ID 回退为英文。
+  &#10; 表示换行。%@ / %lu / %llu / %s / %zu 为占位符，须原样保留并保持顺序。
+-->
+<NextZip>
+  <Native-Langue name="中文简体" filename="chinese.xml">
+    <Strings>
+      <!-- 10xx 面板工具栏、筛选、列 -->
+      <Item id="1001" name="添加到压缩包…"/>
+      <Item id="1002" name="解压…"/>
+      <Item id="1003" name="测试压缩包"/>
+      <Item id="1004" name="删除（移到废纸篓）"/>
+      <Item id="1005" name="信息 / 校验和"/>
+      <Item id="1006" name="刷新"/>
+      <Item id="1007" name="打开压缩包…"/>
+      <Item id="1008" name="上一级"/>
+      <Item id="1009" name="测试"/>
+      <Item id="1010" name="信息"/>
+      <Item id="1011" name="筛选"/>
+      <Item id="1012" name="磁盘"/>
+      <Item id="1021" name="名称"/>
+      <Item id="1022" name="大小"/>
+      <Item id="1023" name="压缩后大小"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="方式"/>
+      <Item id="1026" name="修改时间"/>
+      <!-- 11xx 文件系统窗格右键菜单 -->
+      <Item id="1101" name="解压文件…"/>
+      <Item id="1102" name="解压到当前位置"/>
+      <Item id="1103" name="解压到 &quot;%@/&quot;"/>
+      <Item id="1104" name="添加到 &quot;%@&quot;"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="压缩包"/>
+      <!-- 12xx 压缩包窗格右键菜单 -->
+      <Item id="1201" name="在编辑器中打开"/>
+      <Item id="1202" name="从压缩包中删除"/>
+      <!-- 13xx 添加到压缩包对话框 -->
+      <Item id="1301" name="添加到压缩包"/>
+      <Item id="1302" name="压缩包："/>
+      <Item id="1303" name="压缩格式："/>
+      <Item id="1304" name="压缩等级："/>
+      <Item id="1305" name="压缩方式："/>
+      <Item id="1306" name="字典大小："/>
+      <Item id="1307" name="单词大小："/>
+      <Item id="1308" name="固实数据块大小："/>
+      <Item id="1309" name="CPU 线程数："/>
+      <Item id="1310" name="压缩内存用量："/>
+      <Item id="1311" name="解压内存用量："/>
+      <Item id="1312" name="分卷大小（字节）："/>
+      <Item id="1313" name="参数："/>
+      <Item id="1314" name="更新方式："/>
+      <Item id="1315" name="路径模式："/>
+      <Item id="1316" name="选项"/>
+      <Item id="1317" name="创建自解压压缩包"/>
+      <Item id="1318" name="压缩共享文件"/>
+      <Item id="1319" name="压缩后删除源文件"/>
+      <Item id="1320" name="加密"/>
+      <Item id="1321" name="输入密码："/>
+      <Item id="1322" name="再次输入密码："/>
+      <Item id="1323" name="加密算法："/>
+      <Item id="1324" name="加密文件名"/>
+      <Item id="1325" name="显示密码"/>
+      <Item id="1326" name="取消"/>
+      <Item id="1327" name="好"/>
+      <Item id="1328" name="两次输入的密码不一致"/>
+      <Item id="1329" name="请在两个字段中输入相同的密码。"/>
+      <Item id="1330" name="macOS 版本不支持自解压压缩包"/>
+      <Item id="1331" name="例如 100m（可选）"/>
+      <Item id="1332" name="高级参数，例如 tc=off"/>
+      <Item id="1333" name="添加并替换文件"/>
+      <Item id="1334" name="更新并添加文件"/>
+      <Item id="1335" name="仅更新已存在的文件"/>
+      <Item id="1336" name="同步文件"/>
+      <Item id="1337" name="相对路径"/>
+      <Item id="1338" name="完整路径"/>
+      <Item id="1339" name="绝对路径"/>
+      <Item id="1340" name="0 — 仅存储"/>
+      <Item id="1341" name="1 — 最快"/>
+      <Item id="1342" name="3 — 快速"/>
+      <Item id="1343" name="5 — 标准"/>
+      <Item id="1344" name="7 — 最大"/>
+      <Item id="1345" name="9 — 极限"/>
+      <Item id="1346" name="* 自动"/>
+      <Item id="1347" name="非固实"/>
+      <Item id="1348" name="固实"/>
+      <Item id="1349" name="自动"/>
+      <!-- 14xx 解压对话框 -->
+      <Item id="1401" name="解压"/>
+      <Item id="1402" name="解压到："/>
+      <Item id="1403" name="浏览…"/>
+      <Item id="1404" name="解压到子文件夹“%@”"/>
+      <Item id="1405" name="不保留路径"/>
+      <Item id="1406" name="去除重复的根文件夹"/>
+      <Item id="1407" name="直接覆盖，不提示"/>
+      <Item id="1408" name="跳过已存在的文件"/>
+      <Item id="1409" name="自动重命名"/>
+      <Item id="1410" name="覆盖方式："/>
+      <Item id="1411" name="密码："/>
+      <Item id="1412" name="可选"/>
+      <Item id="1413" name="选择"/>
+      <!-- 15xx 密码提示、信息窗口 -->
+      <Item id="1501" name="密码"/>
+      <Item id="1502" name="请输入“%@”的密码："/>
+      <Item id="1504" name="密码不正确，请重试。"/>
+      <Item id="1505" name="信息"/>
+      <Item id="1506" name="测试"/>
+      <Item id="1507" name="校验和信息"/>
+      <!-- 16xx 提示与消息 -->
+      <Item id="1601" name="无法打开压缩包"/>
+      <Item id="1602" name="无法添加到压缩包"/>
+      <Item id="1603" name="已添加到内层，但无法更新外层压缩包"/>
+      <Item id="1604" name="解压失败"/>
+      <Item id="1605" name="无法保存回压缩包"/>
+      <Item id="1606" name="请先选择一个或多个文件或文件夹。"/>
+      <Item id="1607" name="macOS 版本不支持自解压压缩包——已忽略该选项。"/>
+      <Item id="1608" name="暂不支持分卷压缩——已忽略该值。"/>
+      <Item id="1609" name="覆盖已存在的压缩包？"/>
+      <Item id="1610" name="覆盖"/>
+      <Item id="1611" name="已创建：&#10;%@"/>
+      <Item id="1612" name="添加到压缩包失败"/>
+      <Item id="1613" name="请先选择单个压缩包文件。"/>
+      <Item id="1614" name="已解压到：&#10;%@"/>
+      <Item id="1615" name="测试失败"/>
+      <Item id="1616" name="压缩包：%@&#10;&#10;压缩包数：1&#10;压缩后大小：%llu 字节&#10;文件夹：%llu&#10;文件：%llu&#10;大小：%llu 字节&#10;&#10;%@"/>
+      <Item id="1617" name="没有错误"/>
+      <Item id="1618" name="删除"/>
+      <Item id="1619" name="请先选择文件或文件夹。"/>
+      <Item id="1620" name="要将 %lu 个项目移到废纸篓吗？"/>
+      <Item id="1621" name="所选项目将被移到废纸篓。"/>
+      <Item id="1622" name="移到废纸篓"/>
+      <Item id="1623" name="校验和"/>
+      <Item id="1624" name="请先选择一个文件或文件夹。"/>
+      <Item id="1625" name="文件夹：%llu&#10;文件：  %llu&#10;大小：  %llu 字节&#10;"/>
+      <Item id="1626" name="&#10;文件：%@&#10;"/>
+      <Item id="1627" name="&#10;（选择单个文件以计算其校验和。）"/>
+      <Item id="1628" name="请选择要删除的条目。"/>
+      <Item id="1629" name="要从压缩包中删除 %lu 个项目吗？"/>
+      <Item id="1630" name="这将重写压缩包，去除所选条目。"/>
+      <Item id="1631" name="删除失败"/>
+      <Item id="1632" name="已保存到内层，但无法更新外层压缩包"/>
+      <Item id="1634" name="解压完成"/>
+      <Item id="1635" name="测试通过"/>
+      <Item id="1636" name="未发现错误（CRC 正确）。"/>
+      <Item id="1637" name="&#10;（已展开 %lu 层嵌套）"/>
+      <Item id="1638" name="压缩包：%@&#10;格式：%s&#10;条目数：%zu%@"/>
+      <Item id="1639" name="文件夹"/>
+      <Item id="1640" name="大小：%llu&#10;压缩后：%llu&#10;CRC：%@&#10;方式：%s&#10;已加密：%@"/>
+      <Item id="1641" name="是"/>
+      <Item id="1642" name="否"/>
+      <Item id="1643" name="Nextpad++ 的压缩包管理器。&#10;&#10;引擎：7-Zip（LGPL）。&#10;可解压 7-Zip 支持的所有格式，包括 RAR / RAR5。&#10;RAR 仅支持解压（受 unRAR 许可限制，不能创建 RAR 压缩包）。&#10;&#10;GPL。"/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;（暂不支持添加到已存在的压缩包。）"/>
+      <!-- 17xx 独立应用菜单 -->
+      <Item id="1701" name="关于 NextZip"/>
+      <Item id="1702" name="服务"/>
+      <Item id="1703" name="隐藏 NextZip"/>
+      <Item id="1704" name="隐藏其他"/>
+      <Item id="1705" name="全部显示"/>
+      <Item id="1706" name="退出 NextZip"/>
+      <Item id="1707" name="文件"/>
+      <Item id="1708" name="新建窗口"/>
+      <Item id="1709" name="打开压缩包…"/>
+      <Item id="1710" name="打开最近使用"/>
+      <Item id="1711" name="关闭窗口"/>
+      <Item id="1712" name="编辑"/>
+      <Item id="1713" name="撤销"/>
+      <Item id="1714" name="重做"/>
+      <Item id="1715" name="剪切"/>
+      <Item id="1716" name="拷贝"/>
+      <Item id="1717" name="粘贴"/>
+      <Item id="1718" name="全选"/>
+      <Item id="1719" name="窗口"/>
+      <Item id="1720" name="最小化"/>
+      <Item id="1721" name="缩放"/>
+      <Item id="1722" name="前置全部窗口"/>
+      <Item id="1723" name="帮助"/>
+      <Item id="1724" name="NextZip 的 GitHub 页面"/>
+      <Item id="1725" name="（没有最近使用的压缩包）"/>
+      <Item id="1726" name="清除菜单"/>
+      <!-- 18xx 独立应用（服务、打开面板、最近使用） -->
+      <Item id="1801" name="压缩包已存在"/>
+      <Item id="1802" name="%@&#10;&#10;（此处不支持添加到已存在的压缩包。）"/>
+      <Item id="1803" name="无法创建压缩包"/>
+      <Item id="1804" name="压缩包已创建——请手动添加附件"/>
+      <Item id="1805" name="%@&#10;&#10;无法通过脚本让邮件应用附加该文件。文件已在访达中选中——请将其拖入新邮件。"/>
+      <Item id="1806" name="选择要打开的压缩包。"/>
+      <Item id="1807" name="文件未找到"/>
+      <!-- 19xx 插件菜单 -->
+      <Item id="1901" name="显示 NextZip 压缩包管理器"/>
+      <Item id="1903" name="将当前文件作为压缩包打开"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

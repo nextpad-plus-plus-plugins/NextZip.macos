@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NextZip UI strings — the ID registry (Notepad++ nativeLang style).
+  Code refers to IDs from src/NextZipStrings.h; this file holds the English
+  text for every one of them. Other languages mirror the IDs they translate;
+  any ID they omit falls back to this file. &#10; is a line break.
+-->
+<NextZip>
+  <Native-Langue name="English" filename="english.xml">
+    <Strings>
+      <!-- 10xx panel toolbars, filter, columns -->
+      <Item id="1001" name="Add to archive…"/>
+      <Item id="1002" name="Extract…"/>
+      <Item id="1003" name="Test archive"/>
+      <Item id="1004" name="Delete (to Trash)"/>
+      <Item id="1005" name="Info / Checksum"/>
+      <Item id="1006" name="Refresh"/>
+      <Item id="1007" name="Open archive…"/>
+      <Item id="1008" name="Up"/>
+      <Item id="1009" name="Test"/>
+      <Item id="1010" name="Info"/>
+      <Item id="1011" name="Filter"/>
+      <Item id="1012" name="Disk"/>
+      <Item id="1021" name="Name"/>
+      <Item id="1022" name="Size"/>
+      <Item id="1023" name="Packed"/>
+      <Item id="1024" name="CRC"/>
+      <Item id="1025" name="Method"/>
+      <Item id="1026" name="Modified"/>
+      <!-- 11xx file-system pane context menu -->
+      <Item id="1101" name="Extract files…"/>
+      <Item id="1102" name="Extract Here"/>
+      <Item id="1103" name="Extract to &quot;%@/&quot;"/>
+      <Item id="1104" name="Add to &quot;%@&quot;"/>
+      <Item id="1105" name="CRC SHA"/>
+      <Item id="1106" name="Archive"/>
+      <!-- 12xx archive pane context menu -->
+      <Item id="1201" name="Open in Editor"/>
+      <Item id="1202" name="Delete from archive"/>
+      <!-- 13xx Add to Archive dialog -->
+      <Item id="1301" name="Add to Archive"/>
+      <Item id="1302" name="Archive:"/>
+      <Item id="1303" name="Archive format:"/>
+      <Item id="1304" name="Compression level:"/>
+      <Item id="1305" name="Compression method:"/>
+      <Item id="1306" name="Dictionary size:"/>
+      <Item id="1307" name="Word size:"/>
+      <Item id="1308" name="Solid Block size:"/>
+      <Item id="1309" name="Number of CPU threads:"/>
+      <Item id="1310" name="Memory for Compressing:"/>
+      <Item id="1311" name="Memory for Decompressing:"/>
+      <Item id="1312" name="Split to volumes, bytes:"/>
+      <Item id="1313" name="Parameters:"/>
+      <Item id="1314" name="Update mode:"/>
+      <Item id="1315" name="Path mode:"/>
+      <Item id="1316" name="Options"/>
+      <Item id="1317" name="Create SFX archive"/>
+      <Item id="1318" name="Compress shared files"/>
+      <Item id="1319" name="Delete files after compression"/>
+      <Item id="1320" name="Encryption"/>
+      <Item id="1321" name="Enter password:"/>
+      <Item id="1322" name="Reenter password:"/>
+      <Item id="1323" name="Encryption method:"/>
+      <Item id="1324" name="Encrypt file names"/>
+      <Item id="1325" name="Show Password"/>
+      <Item id="1326" name="Cancel"/>
+      <Item id="1327" name="OK"/>
+      <Item id="1328" name="Passwords do not match"/>
+      <Item id="1329" name="Re-enter the same password in both fields."/>
+      <Item id="1330" name="SFX archives are not supported in the macOS build"/>
+      <Item id="1331" name="e.g. 100m (optional)"/>
+      <Item id="1332" name="advanced, e.g. tc=off"/>
+      <Item id="1333" name="Add and replace files"/>
+      <Item id="1334" name="Update and add files"/>
+      <Item id="1335" name="Freshen existing files"/>
+      <Item id="1336" name="Synchronize files"/>
+      <Item id="1337" name="Relative pathnames"/>
+      <Item id="1338" name="Full pathnames"/>
+      <Item id="1339" name="Absolute pathnames"/>
+      <Item id="1340" name="0 — Store"/>
+      <Item id="1341" name="1 — Fastest"/>
+      <Item id="1342" name="3 — Fast"/>
+      <Item id="1343" name="5 — Normal"/>
+      <Item id="1344" name="7 — Maximum"/>
+      <Item id="1345" name="9 — Ultra"/>
+      <Item id="1346" name="* auto"/>
+      <Item id="1347" name="Non-solid"/>
+      <Item id="1348" name="Solid"/>
+      <Item id="1349" name="auto"/>
+      <!-- 14xx Extract dialog -->
+      <Item id="1401" name="Extract"/>
+      <Item id="1402" name="Extract to:"/>
+      <Item id="1403" name="Browse…"/>
+      <Item id="1404" name="Extract into subfolder “%@”"/>
+      <Item id="1405" name="No pathnames"/>
+      <Item id="1406" name="Eliminate duplication of root folder"/>
+      <Item id="1407" name="Overwrite without prompt"/>
+      <Item id="1408" name="Skip existing files"/>
+      <Item id="1409" name="Auto rename"/>
+      <Item id="1410" name="Overwrite mode:"/>
+      <Item id="1411" name="Password:"/>
+      <Item id="1412" name="optional"/>
+      <Item id="1413" name="Choose"/>
+      <!-- 15xx password prompt, info windows -->
+      <Item id="1501" name="Password"/>
+      <Item id="1502" name="Enter password for “%@”:"/>
+      <Item id="1504" name="Incorrect password — please try again."/>
+      <Item id="1505" name="Information"/>
+      <Item id="1506" name="Testing"/>
+      <Item id="1507" name="Checksum information"/>
+      <!-- 16xx alerts and messages -->
+      <Item id="1601" name="Could not open archive"/>
+      <Item id="1602" name="Could not add to archive"/>
+      <Item id="1603" name="Added inside, but couldn't update the outer archive"/>
+      <Item id="1604" name="Extract failed"/>
+      <Item id="1605" name="Could not save back to archive"/>
+      <Item id="1606" name="Select one or more files or folders first."/>
+      <Item id="1607" name="SFX archives aren’t supported in the macOS build — that option was ignored."/>
+      <Item id="1608" name="Splitting to volumes isn’t supported yet — that value was ignored."/>
+      <Item id="1609" name="Overwrite existing archive?"/>
+      <Item id="1610" name="Overwrite"/>
+      <Item id="1611" name="Created:&#10;%@"/>
+      <Item id="1612" name="Add to Archive failed"/>
+      <Item id="1613" name="Select a single archive file first."/>
+      <Item id="1614" name="Extracted to:&#10;%@"/>
+      <Item id="1615" name="Test failed"/>
+      <Item id="1616" name="Archive: %@&#10;&#10;Archives: 1&#10;Packed Size: %llu bytes&#10;Folders: %llu&#10;Files: %llu&#10;Size: %llu bytes&#10;&#10;%@"/>
+      <Item id="1617" name="There are no errors"/>
+      <Item id="1618" name="Delete"/>
+      <Item id="1619" name="Select files or folders first."/>
+      <Item id="1620" name="Move %lu item(s) to the Trash?"/>
+      <Item id="1621" name="The selected items will be moved to the Trash."/>
+      <Item id="1622" name="Move to Trash"/>
+      <Item id="1623" name="Checksum"/>
+      <Item id="1624" name="Select a file or folder first."/>
+      <Item id="1625" name="Folders: %llu&#10;Files:   %llu&#10;Size:    %llu bytes&#10;"/>
+      <Item id="1626" name="&#10;File: %@&#10;"/>
+      <Item id="1627" name="&#10;(Select a single file to compute its checksum.)"/>
+      <Item id="1628" name="Select entries to delete."/>
+      <Item id="1629" name="Delete %lu item(s) from the archive?"/>
+      <Item id="1630" name="This rewrites the archive without the selected entries."/>
+      <Item id="1631" name="Delete failed"/>
+      <Item id="1632" name="Saved inside, but couldn't update the outer archive"/>
+      <Item id="1634" name="Extraction complete"/>
+      <Item id="1635" name="Test passed"/>
+      <Item id="1636" name="No errors detected (CRCs OK)."/>
+      <Item id="1637" name="&#10;(unwrapped %lu nested layers)"/>
+      <Item id="1638" name="Archive: %@&#10;Format: %s&#10;Items: %zu%@"/>
+      <Item id="1639" name="Folder"/>
+      <Item id="1640" name="Size: %llu&#10;Packed: %llu&#10;CRC: %@&#10;Method: %s&#10;Encrypted: %@"/>
+      <Item id="1641" name="yes"/>
+      <Item id="1642" name="no"/>
+      <Item id="1643" name="Archive manager for Nextpad++.&#10;&#10;Engine: 7-Zip (LGPL).&#10;Extracts every format 7-Zip supports, including RAR / RAR5.&#10;RAR is extraction-only (unRAR license — RAR archives cannot be created).&#10;&#10;GPL."/>
+      <Item id="1644" name="NextZip"/>
+      <Item id="1645" name="%@&#10;&#10;(Adding into an existing archive is not yet supported.)"/>
+      <!-- 17xx standalone app menus -->
+      <Item id="1701" name="About NextZip"/>
+      <Item id="1702" name="Services"/>
+      <Item id="1703" name="Hide NextZip"/>
+      <Item id="1704" name="Hide Others"/>
+      <Item id="1705" name="Show All"/>
+      <Item id="1706" name="Quit NextZip"/>
+      <Item id="1707" name="File"/>
+      <Item id="1708" name="New Window"/>
+      <Item id="1709" name="Open Archive…"/>
+      <Item id="1710" name="Open Recent"/>
+      <Item id="1711" name="Close Window"/>
+      <Item id="1712" name="Edit"/>
+      <Item id="1713" name="Undo"/>
+      <Item id="1714" name="Redo"/>
+      <Item id="1715" name="Cut"/>
+      <Item id="1716" name="Copy"/>
+      <Item id="1717" name="Paste"/>
+      <Item id="1718" name="Select All"/>
+      <Item id="1719" name="Window"/>
+      <Item id="1720" name="Minimize"/>
+      <Item id="1721" name="Zoom"/>
+      <Item id="1722" name="Bring All to Front"/>
+      <Item id="1723" name="Help"/>
+      <Item id="1724" name="NextZip on GitHub"/>
+      <Item id="1725" name="(no recent archives)"/>
+      <Item id="1726" name="Clear Menu"/>
+      <!-- 18xx standalone app delegate -->
+      <Item id="1801" name="Archive already exists"/>
+      <Item id="1802" name="%@&#10;&#10;(Adding into an existing archive isn't supported here.)"/>
+      <Item id="1803" name="Could not create archive"/>
+      <Item id="1804" name="Archive created — attach it manually"/>
+      <Item id="1805" name="%@&#10;&#10;Your mail app couldn't be scripted to attach the file. It's now selected in Finder — drag it into the new message."/>
+      <Item id="1806" name="Choose an archive to open."/>
+      <Item id="1807" name="File not found"/>
+      <!-- 19xx plugin menu -->
+      <Item id="1901" name="Show NextZip Archive Manager"/>
+      <Item id="1903" name="Open Current File as Archive"/>
+    </Strings>
+  </Native-Langue>
+</NextZip>

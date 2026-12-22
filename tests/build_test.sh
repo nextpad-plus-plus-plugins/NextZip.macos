@@ -25,9 +25,16 @@ SDK=(
   $SZ/CPP/7zip/Common/FileStreams.cpp
 )
 mkdir -p build/tests
-clang++ -std=c++17 -O1 -w -I "$SZ/CPP" -I "$SZ" -I src \
-  "tests/$name.cpp" src/SevenZipEngine.cpp "${SDK[@]}" -ldl \
-  -o "build/tests/$name"
+if [ -f "tests/$name.mm" ]; then
+  # Objective-C++ test (no engine): links the localizer against Foundation.
+  clang++ -std=c++17 -O1 -w -fobjc-arc -I src \
+    "tests/$name.mm" src/NextZipLocalizer.mm -framework Foundation \
+    -o "build/tests/$name"
+else
+  clang++ -std=c++17 -O1 -w -I "$SZ/CPP" -I "$SZ" -I src \
+    "tests/$name.cpp" src/SevenZipEngine.cpp "${SDK[@]}" -ldl \
+    -o "build/tests/$name"
+fi
 echo "built build/tests/$name"
 if [ "$1" = "--run" ]; then
   NZ_ENGINE="${NZ_ENGINE:-$PWD/deps/7z.so}" "build/tests/$name"

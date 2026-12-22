@@ -12,8 +12,11 @@
 #include "NppPluginInterfaceMac.h"
 #include "Scintilla.h"
 #import <Cocoa/Cocoa.h>
+#include <dlfcn.h>
+#include <os/log.h>
 #include "NextZipController.h"
 #include "NextZipHost.h"
+#include "NextZipLocalizer.h"
 
 static const char* PLUGIN_NAME = "NextZip";
 static const int   NB_FUNC = 5;
@@ -111,17 +114,35 @@ static void cmdOpenCurrent()  { [controller() openCurrentEditorFile]; }
 static void cmdAbout()        { [controller() showAbout]; }
 
 // ── exports ───────────────────────────────────────────────────────────────────
+// The plugin's own folder (…/plugins/NextZip), located from this dylib's path:
+// a dylib loaded into the host has no NSBundle of its own.
+static NSString* pluginDirectory() {
+	Dl_info info;
+	if (dladdr((void*)&setInfo, &info) && info.dli_fname)
+		return [[NSString stringWithUTF8String:info.dli_fname] stringByDeletingLastPathComponent];
+	return nil;
+}
+
 extern "C" NPP_EXPORT void setInfo(NppData data) {
 	nppData = data;
-	strlcpy(funcItem[0]._itemName, "Show NextZip Archive Manager", NPP_MENU_ITEM_SIZE);
+	// UI strings follow the host's language (its "language" default), from
+	// <plugin dir>/localization/<stem>.xml over english.xml. Loaded before the
+	// FuncItem names so the Plugins menu is translated too.
+	NSString* dir = pluginDirectory();
+	NSString* lang = @"english";
+	if (dir) lang = [NextZipLocalizer loadFromDirectory:[dir stringByAppendingPathComponent:@"localization"]
+	                                           language:[NextZipLocalizer hostLanguageStem]];
+	os_log(OS_LOG_DEFAULT, "[NextZip] language: %{public}s (host says %{public}s, strings in %{public}s)",
+	       lang.UTF8String, [NextZipLocalizer hostLanguageStem].UTF8String, (dir ?: @"?").UTF8String);
+	strlcpy(funcItem[0]._itemName, NZ(NZS_PLUGIN_SHOW_PANEL).UTF8String,   NPP_MENU_ITEM_SIZE);
 	funcItem[0]._pFunc = cmdShowPanel;   funcItem[0]._init2Check = false; funcItem[0]._pShKey = nullptr;
-	strlcpy(funcItem[1]._itemName, "Open Archive…",            NPP_MENU_ITEM_SIZE);
+	strlcpy(funcItem[1]._itemName, NZ(NZS_MENU_OPEN_ARCHIVE).UTF8String,   NPP_MENU_ITEM_SIZE);
 	funcItem[1]._pFunc = cmdOpenArchive; funcItem[1]._init2Check = false; funcItem[1]._pShKey = nullptr;
-	strlcpy(funcItem[2]._itemName, "Open Current File as Archive", NPP_MENU_ITEM_SIZE);
+	strlcpy(funcItem[2]._itemName, NZ(NZS_PLUGIN_OPEN_CURRENT).UTF8String, NPP_MENU_ITEM_SIZE);
 	funcItem[2]._pFunc = cmdOpenCurrent; funcItem[2]._init2Check = false; funcItem[2]._pShKey = nullptr;
-	strlcpy(funcItem[3]._itemName, "—",                        NPP_MENU_ITEM_SIZE);
+	strlcpy(funcItem[3]._itemName, "—",                                    NPP_MENU_ITEM_SIZE);
 	funcItem[3]._pFunc = nullptr;        funcItem[3]._init2Check = false; funcItem[3]._pShKey = nullptr;
-	strlcpy(funcItem[4]._itemName, "About NextZip",            NPP_MENU_ITEM_SIZE);
+	strlcpy(funcItem[4]._itemName, NZ(NZS_MENU_ABOUT).UTF8String,          NPP_MENU_ITEM_SIZE);
 	funcItem[4]._pFunc = cmdAbout;       funcItem[4]._init2Check = false; funcItem[4]._pShKey = nullptr;
 }
 

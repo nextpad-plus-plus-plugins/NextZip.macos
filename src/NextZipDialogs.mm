@@ -7,6 +7,7 @@
  * NextZip 2026 (GPL).
  */
 #import "NextZipDialogs.h"
+#import "NextZipLocalizer.h"
 
 @implementation NZAddOptions @end
 @implementation NZExtractOptions @end
@@ -112,7 +113,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 - (void)ok:(id)s {
 	if (![[self pwText] isEqualToString:[self pwText2]]) {
 		NSAlert* a = [[NSAlert alloc] init];
-		a.messageText = @"Passwords do not match"; a.informativeText = @"Re-enter the same password in both fields.";
+		a.messageText = NZ(NZS_PW_MISMATCH); a.informativeText = NZ(NZS_PW_MISMATCH_INFO);
 		[a runModal]; return;
 	}
 	[NSApp stopModalWithCode:NSModalResponseOK];
@@ -164,8 +165,8 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	self.methodPopup.enabled = !isTar && methods.count > 0;
 
 	// levels (mask per format)
-	NSArray<NSArray*>* allLevels = @[@[@"0 — Store",@0],@[@"1 — Fastest",@1],@[@"3 — Fast",@3],
-		@[@"5 — Normal",@5],@[@"7 — Maximum",@7],@[@"9 — Ultra",@9]];
+	NSArray<NSArray*>* allLevels = @[@[NZ(NZS_LEVEL_STORE),@0],@[NZ(NZS_LEVEL_FASTEST),@1],@[NZ(NZS_LEVEL_FAST),@3],
+		@[NZ(NZS_LEVEL_NORMAL),@5],@[NZ(NZS_LEVEL_MAXIMUM),@7],@[NZ(NZS_LEVEL_ULTRA),@9]];
 	NSMutableArray<NSArray*>* levs = [NSMutableArray array];
 	for (NSArray* lv in allLevels) {
 		int n = [lv[1] intValue];
@@ -178,7 +179,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 		if (ok) [levs addObject:lv];
 	}
 	nzFill(self.levelPopup, levs);
-	[self.levelPopup selectItemWithTitle:@"5 — Normal"];
+	[self.levelPopup selectItemWithTitle:NZ(NZS_LEVEL_NORMAL)];
 	if (self.levelPopup.indexOfSelectedItem < 0) [self.levelPopup selectItemAtIndex:self.levelPopup.numberOfItems/2];
 	self.levelPopup.enabled = !isTar;
 
@@ -196,7 +197,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	self.encNamesCheck.enabled = is7z;
 	if (!is7z) self.encNamesCheck.state = NSControlStateValueOff;
 	self.sfxCheck.enabled = NO;     // SFX module not shipped on macOS
-	self.sfxCheck.toolTip = @"SFX archives are not supported in the macOS build";
+	self.sfxCheck.toolTip = NZ(NZS_ADD_SFX_TIP);
 
 	[self methodChanged:nil];
 }
@@ -210,7 +211,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	BOOL isDeflate = [m isEqualToString:@"Deflate"] || [m isEqualToString:@"Deflate64"];
 
 	// dictionary list
-	NSMutableArray<NSArray*>* dicts = [NSMutableArray arrayWithObject:@[@"* auto"]];
+	NSMutableArray<NSArray*>* dicts = [NSMutableArray arrayWithObject:@[NZ(NZS_AUTO_STAR)]];
 	if (isLZMA) {
 		const unsigned long long K = 1024, M = 1024*1024;
 		unsigned long long sizes[] = {64*K,128*K,256*K,512*K,1*M,2*M,3*M,4*M,6*M,8*M,12*M,16*M,24*M,32*M,48*M,64*M,96*M,128*M,192*M,256*M,384*M,512*M,768*M,1024*M,1536*M};
@@ -231,7 +232,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	self.dictPopup.enabled = !store && (isLZMA || isPPMd || isBZip);
 
 	// word size / order list
-	NSMutableArray<NSArray*>* words = [NSMutableArray arrayWithObject:@[@"* auto"]];
+	NSMutableArray<NSArray*>* words = [NSMutableArray arrayWithObject:@[NZ(NZS_AUTO_STAR)]];
 	static const int lzmaW[] = {8,12,16,24,32,48,64,96,128,192,273};
 	static const int ppmdO[] = {2,3,4,5,6,8,10,12,16,24,32};
 	static const int deflW[] = {8,16,32,64,128,258};
@@ -247,7 +248,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 
 - (void)updateMem {
 	NSNumber* d = nzSelNum(self.dictPopup);
-	if (!d) { self.memCompLabel.stringValue = @"auto"; self.memDecompLabel.stringValue = @"auto"; return; }
+	if (!d) { self.memCompLabel.stringValue = NZ(NZS_AUTO); self.memDecompLabel.stringValue = NZ(NZS_AUTO); return; }
 	unsigned long long dict = d.unsignedLongLongValue, M = 1024*1024;
 	NSString* m = [self method];
 	if ([m isEqualToString:@"LZMA"] || [m isEqualToString:@"LZMA2"]) {
@@ -274,7 +275,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	self.pathField = [NSTextField textFieldWithString:defPath ?: @""];
 	[self.pathField.widthAnchor constraintEqualToConstant:540].active = YES;
 	NSButton* dots = [NSButton buttonWithTitle:@"…" target:self action:@selector(browse:)];
-	NSStackView* pathRow = nzRow(@[nzLabel(@"Archive:"), self.pathField, dots]);
+	NSStackView* pathRow = nzRow(@[nzLabel(NZ(NZS_ADD_ARCHIVE)), self.pathField, dots]);
 
 	self.fmtPopup = nzPopup(); [self.fmtPopup addItemsWithTitles:@[@"7z",@"zip",@"tar",@"tgz",@"gzip",@"bzip2",@"xz"]];
 	self.fmtPopup.target = self; self.fmtPopup.action = @selector(formatChanged:);
@@ -283,69 +284,69 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	self.dictPopup = nzPopup(); self.dictPopup.target = self; self.dictPopup.action = @selector(memTick:);
 	self.wordPopup = nzPopup();
 	self.solidPopup = nzPopup();
-	nzFill(self.solidPopup, @[@[@"* auto"],@[@"Non-solid",@"off"],@[@"1 MB",@"1048576b"],@[@"4 MB",@"4194304b"],
+	nzFill(self.solidPopup, @[@[NZ(NZS_AUTO_STAR)],@[NZ(NZS_NON_SOLID),@"off"],@[@"1 MB",@"1048576b"],@[@"4 MB",@"4194304b"],
 		@[@"16 MB",@"16777216b"],@[@"64 MB",@"67108864b"],@[@"256 MB",@"268435456b"],@[@"1 GB",@"1073741824b"],
-		@[@"4 GB",@"4294967296b"],@[@"8 GB",@"8589934592b"],@[@"Solid",@"on"]]);
+		@[@"4 GB",@"4294967296b"],@[@"8 GB",@"8589934592b"],@[NZ(NZS_SOLID),@"on"]]);
 	self.threadsPopup = nzPopup();
-	NSMutableArray<NSArray*>* th = [NSMutableArray arrayWithObject:@[@"* auto"]];
+	NSMutableArray<NSArray*>* th = [NSMutableArray arrayWithObject:@[NZ(NZS_AUTO_STAR)]];
 	for (NSUInteger i = 1; i <= maxThreads; i++) [th addObject:@[@(i).stringValue,@(i)]];
 	nzFill(self.threadsPopup, th);
 	self.threadsMaxLabel = nzLabel([NSString stringWithFormat:@"/ %lu", (unsigned long)maxThreads]);
 	self.memPopup = nzPopup();
-	NSMutableArray<NSArray*>* mu = [NSMutableArray arrayWithObject:@[@"* auto"]];
+	NSMutableArray<NSArray*>* mu = [NSMutableArray arrayWithObject:@[NZ(NZS_AUTO_STAR)]];
 	static const int pcts[] = {10,20,30,40,50,60,70,80,90,100};
 	for (int pct : pcts) [mu addObject:@[[NSString stringWithFormat:@"%d%%",pct],[NSString stringWithFormat:@"%d%%",pct]]];
 	nzFill(self.memPopup, mu);
-	self.memCompLabel = nzLabel(@"auto"); self.memDecompLabel = nzLabel(@"auto");
-	self.splitField = [NSTextField textFieldWithString:@""]; self.splitField.placeholderString = @"e.g. 100m (optional)";
-	self.paramsField = [NSTextField textFieldWithString:@""]; self.paramsField.placeholderString = @"advanced, e.g. tc=off";
+	self.memCompLabel = nzLabel(NZ(NZS_AUTO)); self.memDecompLabel = nzLabel(NZ(NZS_AUTO));
+	self.splitField = [NSTextField textFieldWithString:@""]; self.splitField.placeholderString = NZ(NZS_ADD_SPLIT_HINT);
+	self.paramsField = [NSTextField textFieldWithString:@""]; self.paramsField.placeholderString = NZ(NZS_ADD_PARAMS_HINT);
 
 	NSGridView* leftGrid = [self gridRows:@[
-		@[nzLabel(@"Archive format:"),     self.fmtPopup],
-		@[nzLabel(@"Compression level:"),  self.levelPopup],
-		@[nzLabel(@"Compression method:"), self.methodPopup],
-		@[nzLabel(@"Dictionary size:"),    self.dictPopup],
-		@[nzLabel(@"Word size:"),          self.wordPopup],
-		@[nzLabel(@"Solid Block size:"),   self.solidPopup],
-		@[nzLabel(@"Number of CPU threads:"), nzRow(@[self.threadsPopup, self.threadsMaxLabel])],
-		@[nzLabel(@"Memory for Compressing:"),   nzRow(@[self.memCompLabel, self.memPopup])],
-		@[nzLabel(@"Memory for Decompressing:"), self.memDecompLabel],
-		@[nzLabel(@"Split to volumes, bytes:"),  self.splitField],
-		@[nzLabel(@"Parameters:"),               self.paramsField],
+		@[nzLabel(NZ(NZS_ADD_FORMAT)),     self.fmtPopup],
+		@[nzLabel(NZ(NZS_ADD_LEVEL)),      self.levelPopup],
+		@[nzLabel(NZ(NZS_ADD_METHOD)),     self.methodPopup],
+		@[nzLabel(NZ(NZS_ADD_DICT)),       self.dictPopup],
+		@[nzLabel(NZ(NZS_ADD_WORD)),       self.wordPopup],
+		@[nzLabel(NZ(NZS_ADD_SOLID)),      self.solidPopup],
+		@[nzLabel(NZ(NZS_ADD_THREADS)),    nzRow(@[self.threadsPopup, self.threadsMaxLabel])],
+		@[nzLabel(NZ(NZS_ADD_MEM_COMP)),   nzRow(@[self.memCompLabel, self.memPopup])],
+		@[nzLabel(NZ(NZS_ADD_MEM_DECOMP)), self.memDecompLabel],
+		@[nzLabel(NZ(NZS_ADD_SPLIT)),      self.splitField],
+		@[nzLabel(NZ(NZS_ADD_PARAMS)),     self.paramsField],
 	]];
 
 	// right column
 	self.updatePopup = nzPopup();
-	[self.updatePopup addItemsWithTitles:@[@"Add and replace files",@"Update and add files",@"Freshen existing files",@"Synchronize files"]];
+	[self.updatePopup addItemsWithTitles:@[NZ(NZS_UPD_ADD_REPLACE),NZ(NZS_UPD_UPDATE_ADD),NZ(NZS_UPD_FRESHEN),NZ(NZS_UPD_SYNC)]];
 	self.pathModePopup = nzPopup();
-	[self.pathModePopup addItemsWithTitles:@[@"Relative pathnames",@"Full pathnames",@"Absolute pathnames"]];
+	[self.pathModePopup addItemsWithTitles:@[NZ(NZS_PATH_RELATIVE),NZ(NZS_PATH_FULL),NZ(NZS_PATH_ABSOLUTE)]];
 	NSGridView* rtGrid = [self gridRows:@[
-		@[nzLabel(@"Update mode:"), self.updatePopup],
-		@[nzLabel(@"Path mode:"),   self.pathModePopup],
+		@[nzLabel(NZ(NZS_ADD_UPDATE_MODE)), self.updatePopup],
+		@[nzLabel(NZ(NZS_PATH_MODE)),       self.pathModePopup],
 	]];
 
-	self.sfxCheck    = [NSButton checkboxWithTitle:@"Create SFX archive" target:nil action:nil];
-	self.sharedCheck = [NSButton checkboxWithTitle:@"Compress shared files" target:nil action:nil];
-	self.deleteCheck = [NSButton checkboxWithTitle:@"Delete files after compression" target:nil action:nil];
+	self.sfxCheck    = [NSButton checkboxWithTitle:NZ(NZS_ADD_SFX) target:nil action:nil];
+	self.sharedCheck = [NSButton checkboxWithTitle:NZ(NZS_ADD_SHARED) target:nil action:nil];
+	self.deleteCheck = [NSButton checkboxWithTitle:NZ(NZS_ADD_DELETE_AFTER) target:nil action:nil];
 	NSStackView* optsStack = [NSStackView stackViewWithViews:@[self.sfxCheck, self.sharedCheck, self.deleteCheck]];
 	optsStack.orientation = NSUserInterfaceLayoutOrientationVertical; optsStack.alignment = NSLayoutAttributeLeading; optsStack.spacing = 6;
-	NSBox* optsBox = nzBox(@"Options", optsStack);
+	NSBox* optsBox = nzBox(NZ(NZS_ADD_OPTIONS), optsStack);
 
 	self.pwField  = [[NSSecureTextField alloc] init]; [self.pwField.widthAnchor constraintEqualToConstant:220].active = YES;
 	self.pwField2 = [[NSSecureTextField alloc] init]; [self.pwField2.widthAnchor constraintEqualToConstant:220].active = YES;
 	self.pwPlain  = [NSTextField textFieldWithString:@""]; self.pwPlain.hidden = YES; [self.pwPlain.widthAnchor constraintEqualToConstant:220].active = YES;
 	self.pwPlain2 = [NSTextField textFieldWithString:@""]; self.pwPlain2.hidden = YES; [self.pwPlain2.widthAnchor constraintEqualToConstant:220].active = YES;
-	self.showPwCheck = [NSButton checkboxWithTitle:@"Show Password" target:self action:@selector(showPwToggled:)];
+	self.showPwCheck = [NSButton checkboxWithTitle:NZ(NZS_SHOW_PASSWORD) target:self action:@selector(showPwToggled:)];
 	self.encMethodPopup = nzPopup();
-	self.encNamesCheck = [NSButton checkboxWithTitle:@"Encrypt file names" target:nil action:nil];
+	self.encNamesCheck = [NSButton checkboxWithTitle:NZ(NZS_ADD_ENC_NAMES) target:nil action:nil];
 	NSGridView* encGrid = [self gridRows:@[
-		@[nzLabel(@"Enter password:"),    nzRow(@[self.pwField,  self.pwPlain])],
-		@[nzLabel(@"Reenter password:"),  nzRow(@[self.pwField2, self.pwPlain2])],
+		@[nzLabel(NZ(NZS_ENTER_PASSWORD)),  nzRow(@[self.pwField,  self.pwPlain])],
+		@[nzLabel(NZ(NZS_ADD_REENTER_PW)),  nzRow(@[self.pwField2, self.pwPlain2])],
 		@[[NSGridCell emptyContentView],  self.showPwCheck],
-		@[nzLabel(@"Encryption method:"), self.encMethodPopup],
+		@[nzLabel(NZ(NZS_ADD_ENC_METHOD)), self.encMethodPopup],
 		@[[NSGridCell emptyContentView],  self.encNamesCheck],
 	]];
-	NSBox* encBox = nzBox(@"Encryption", encGrid);
+	NSBox* encBox = nzBox(NZ(NZS_ADD_ENCRYPTION), encGrid);
 
 	NSStackView* rightCol = [NSStackView stackViewWithViews:@[rtGrid, optsBox, encBox]];
 	rightCol.orientation = NSUserInterfaceLayoutOrientationVertical;
@@ -355,8 +356,8 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	columns.orientation = NSUserInterfaceLayoutOrientationHorizontal;
 	columns.alignment = NSLayoutAttributeTop; columns.spacing = 24;
 
-	NSButton* cancel = [NSButton buttonWithTitle:@"Cancel" target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
-	NSButton* ok = [NSButton buttonWithTitle:@"OK" target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
+	NSButton* cancel = [NSButton buttonWithTitle:NZ(NZS_CANCEL) target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
+	NSButton* ok = [NSButton buttonWithTitle:NZ(NZS_OK) target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
 	NSView* spacer = [[NSView alloc] init]; [spacer setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
 	NSStackView* btns = nzRow(@[spacer, cancel, ok]);
 
@@ -383,7 +384,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	NSSize fit = root.fittingSize;
 	NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,fit.width,fit.height)
 		styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
-	w.title = @"Add to Archive";
+	w.title = NZ(NZS_ADD_TITLE);
 	w.contentView = c;
 	[w center];
 	self.win = w;
@@ -440,7 +441,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 - (void)cancel:(id)s { [NSApp stopModalWithCode:NSModalResponseCancel]; }
 - (void)browse:(id)s {
 	NSOpenPanel* p = [NSOpenPanel openPanel];
-	p.canChooseFiles = NO; p.canChooseDirectories = YES; p.canCreateDirectories = YES; p.prompt = @"Choose";
+	p.canChooseFiles = NO; p.canChooseDirectories = YES; p.canCreateDirectories = YES; p.prompt = NZ(NZS_CHOOSE);
 	NSString* cur = self.destField.stringValue;
 	if (cur.length) p.directoryURL = [NSURL fileURLWithPath:cur];
 	if ([p runModal] == NSModalResponseOK && p.URL) self.destField.stringValue = p.URL.path;
@@ -454,31 +455,31 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 
 	self.destField = [NSTextField textFieldWithString:dir ?: @""];
 	[self.destField.widthAnchor constraintEqualToConstant:380].active = YES;
-	NSButton* browse = [NSButton buttonWithTitle:@"Browse…" target:self action:@selector(browse:)];
-	[v addArrangedSubview:nzRow(@[nzLabel(@"Extract to:"), self.destField, browse])];
+	NSButton* browse = [NSButton buttonWithTitle:NZ(NZS_BROWSE) target:self action:@selector(browse:)];
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_EXTRACT_TO)), self.destField, browse])];
 
-	self.subfolderCheck = [NSButton checkboxWithTitle:[NSString stringWithFormat:@"Extract into subfolder “%@”", sub ?: @""] target:nil action:nil];
+	self.subfolderCheck = [NSButton checkboxWithTitle:NZF(NZS_EXTRACT_SUBFOLDER, sub ?: @"") target:nil action:nil];
 	self.subfolderCheck.state = NSControlStateValueOn;
 	[v addArrangedSubview:self.subfolderCheck];
 
 	self.pathModePopup = nzPopup();
-	[self.pathModePopup addItemsWithTitles:@[@"Full pathnames", @"No pathnames"]];
-	[v addArrangedSubview:nzRow(@[nzLabel(@"Path mode:"), self.pathModePopup])];
+	[self.pathModePopup addItemsWithTitles:@[NZ(NZS_PATH_FULL), NZ(NZS_PATH_NONE)]];
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_PATH_MODE)), self.pathModePopup])];
 
-	self.eliminateRootCheck = [NSButton checkboxWithTitle:@"Eliminate duplication of root folder" target:nil action:nil];
+	self.eliminateRootCheck = [NSButton checkboxWithTitle:NZ(NZS_ELIMINATE_ROOT) target:nil action:nil];
 	[v addArrangedSubview:self.eliminateRootCheck];
 
 	self.overwritePopup = nzPopup();
-	[self.overwritePopup addItemsWithTitles:@[@"Overwrite without prompt", @"Skip existing files", @"Auto rename"]];
-	[v addArrangedSubview:nzRow(@[nzLabel(@"Overwrite mode:"), self.overwritePopup])];
+	[self.overwritePopup addItemsWithTitles:@[NZ(NZS_OVERWRITE_ALWAYS), NZ(NZS_OVERWRITE_SKIP), NZ(NZS_OVERWRITE_RENAME)]];
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_OVERWRITE_MODE)), self.overwritePopup])];
 
 	self.pwField = [NSTextField textFieldWithString:@""];
-	self.pwField.placeholderString = @"optional";
+	self.pwField.placeholderString = NZ(NZS_OPTIONAL);
 	[self.pwField.widthAnchor constraintEqualToConstant:240].active = YES;
-	[v addArrangedSubview:nzRow(@[nzLabel(@"Password:"), self.pwField])];
+	[v addArrangedSubview:nzRow(@[nzLabel(NZ(NZS_PASSWORD_LABEL)), self.pwField])];
 
-	NSButton* cancel = [NSButton buttonWithTitle:@"Cancel" target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
-	NSButton* ok = [NSButton buttonWithTitle:@"Extract" target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
+	NSButton* cancel = [NSButton buttonWithTitle:NZ(NZS_CANCEL) target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
+	NSButton* ok = [NSButton buttonWithTitle:NZ(NZS_EXTRACT_TITLE) target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
 	NSView* spacer = [[NSView alloc] init]; [spacer setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
 	NSStackView* btns = nzRow(@[spacer, cancel, ok]);
 	[v addArrangedSubview:btns];
@@ -487,7 +488,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 
 	NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,560,310)
 		styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
-	w.title = @"Extract";
+	w.title = NZ(NZS_EXTRACT_TITLE);
 	NSView* c = [[NSView alloc] initWithFrame:w.frame];
 	[c addSubview:v];
 	[NSLayoutConstraint activateConstraints:@[
@@ -544,11 +545,9 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	v.translatesAutoresizingMaskIntoConstraints = NO;
 	v.edgeInsets = NSEdgeInsetsMake(16,16,16,16);
 
-	[v addArrangedSubview:nzLabel(name.length
-		? [NSString stringWithFormat:@"Enter password for “%@”:", name]
-		: @"Enter password:")];
+	[v addArrangedSubview:nzLabel(name.length ? NZF(NZS_PW_FOR_ARCHIVE, name) : NZ(NZS_ENTER_PASSWORD))];
 	if (wrong) {
-		NSTextField* warn = nzLabel(@"Incorrect password — please try again.");
+		NSTextField* warn = nzLabel(NZ(NZS_PW_WRONG));
 		warn.textColor = [NSColor systemRedColor];
 		[v addArrangedSubview:warn];
 	}
@@ -571,11 +570,11 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 		[self.plain.trailingAnchor  constraintEqualToAnchor:v.trailingAnchor constant:-16],
 	]];
 
-	self.showCheck = [NSButton checkboxWithTitle:@"Show Password" target:self action:@selector(showToggled:)];
+	self.showCheck = [NSButton checkboxWithTitle:NZ(NZS_SHOW_PASSWORD) target:self action:@selector(showToggled:)];
 	[v addArrangedSubview:self.showCheck];
 
-	NSButton* cancel = [NSButton buttonWithTitle:@"Cancel" target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
-	NSButton* ok = [NSButton buttonWithTitle:@"OK" target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
+	NSButton* cancel = [NSButton buttonWithTitle:NZ(NZS_CANCEL) target:self action:@selector(cancel:)]; cancel.keyEquivalent = @"\033";
+	NSButton* ok = [NSButton buttonWithTitle:NZ(NZS_OK) target:self action:@selector(ok:)]; ok.keyEquivalent = @"\r";
 	NSView* spacer = [[NSView alloc] init]; [spacer setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
 	NSStackView* btns = nzRow(@[spacer, cancel, ok]);
 	[v addArrangedSubview:btns];
@@ -596,7 +595,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 
 	NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,fit.width,fit.height)
 		styleMask:NSWindowStyleMaskTitled backing:NSBackingStoreBuffered defer:NO];
-	w.title = @"Password";
+	w.title = NZ(NZS_PW_TITLE);
 	w.contentView = c; [w center];
 	self.win = w;
 }
@@ -617,7 +616,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	NSString* first = inputs.firstObject;
 	NSString* dir = [first stringByDeletingLastPathComponent];
 	NSString* base = inputs.count == 1 ? [[first lastPathComponent] stringByDeletingPathExtension] : [dir lastPathComponent];
-	if (base.length == 0) base = @"Archive";
+	if (base.length == 0) base = NZ(NZS_DEFAULT_ARCHIVE);
 	NSString* def = [dir stringByAppendingPathComponent:[base stringByAppendingPathExtension:@"7z"]];
 	_NZAddController* c = [_NZAddController new];
 	[c buildWithDefaultPath:def];
@@ -636,7 +635,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 + (void)showInfoTitle:(NSString*)title text:(NSString*)text {
 	NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0,0,640,360)
 		styleMask:(NSWindowStyleMaskTitled | NSWindowStyleMaskResizable) backing:NSBackingStoreBuffered defer:NO];
-	w.title = title ?: @"Information";
+	w.title = title ?: NZ(NZS_INFORMATION);
 	NSScrollView* sc = [[NSScrollView alloc] initWithFrame:NSMakeRect(0,40,640,320)];
 	sc.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
 	sc.hasVerticalScroller = YES; sc.borderType = NSNoBorder;
@@ -649,7 +648,7 @@ static NSBox* nzBox(NSString* title, NSView* content) {
 	tv.verticallyResizable = YES; tv.horizontallyResizable = NO;
 	tv.autoresizingMask = NSViewWidthSizable; tv.textContainer.widthTracksTextView = YES;
 	sc.documentView = tv;
-	NSButton* ok = [NSButton buttonWithTitle:@"OK" target:NSApp action:@selector(stopModal)];
+	NSButton* ok = [NSButton buttonWithTitle:NZ(NZS_OK) target:NSApp action:@selector(stopModal)];
 	ok.keyEquivalent = @"\r"; ok.frame = NSMakeRect(640-100, 6, 90, 30);
 	ok.autoresizingMask = NSViewMinXMargin | NSViewMaxYMargin;
 	NSView* c = [[NSView alloc] initWithFrame:NSMakeRect(0,0,640,360)];
