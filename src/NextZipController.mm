@@ -360,7 +360,7 @@ BOOL looksLikeArchive(NSString* path) {
 
 	NSScrollView* sc = [[NSScrollView alloc] initWithFrame:NSZeroRect];
 	sc.translatesAutoresizingMaskIntoConstraints = NO;
-	sc.hasVerticalScroller = YES; sc.hasHorizontalScroller = YES;
+	sc.hasVerticalScroller = NO; sc.hasHorizontalScroller = NO;   // enabled once rows exist (updateArchiveScrollers)
 	sc.autohidesScrollers = YES; sc.scrollerStyle = NSScrollerStyleOverlay; sc.borderType = NSNoBorder;
 	_table = [[NSTableView alloc] initWithFrame:NSZeroRect];
 	_table.usesAlternatingRowBackgroundColors = YES; _table.allowsMultipleSelection = YES;
@@ -550,7 +550,7 @@ BOOL looksLikeArchive(NSString* path) {
 		c.font = [NSFont systemFontOfSize:11];
 	}
 	[_table deselectAll:nil];
-	[_table reloadData];
+	[_table reloadData]; [self updateArchiveScrollers];
 }
 - (void)actBreadcrumb:(id)sender {
 	NSPathControlItem* clicked = _breadcrumb.clickedPathItem;
@@ -584,10 +584,15 @@ BOOL looksLikeArchive(NSString* path) {
 // Live archive-pane name filter (app only). Fires on every keystroke and on the
 // search field's clear button.
 - (void)controlTextDidChange:(NSNotification*)note {
+	if (note.object == _fsFilterField) {
+		_fsFilter = [(_fsFilterField.stringValue ?: @"") copy];
+		[self refreshFs];                        // drops the children cache, keeps expansion
+		return;
+	}
 	if (note.object != _searchField) return;
 	_arcFilter = [(_searchField.stringValue ?: @"") copy];
 	[self rebuildVisibleRows];
-	[_table reloadData];
+	[_table reloadData]; [self updateArchiveScrollers];
 }
 
 - (NSView*)tableView:(NSTableView*)tv viewForTableColumn:(NSTableColumn*)col row:(NSInteger)row {
@@ -912,9 +917,27 @@ BOOL looksLikeArchive(NSString* path) {
 		w += 2 + 16 + 5 + 3 + 12;                                    // icon inset, icon, gap, trailing inset, slack
 		if (w > maxW) maxW = w;
 	}
+	// The outline's frame is wider than its one column by the intercell spacing
+	// AppKit adds around it (2×17 pt on macOS 26, 2×3 on older) — measure that
+	// overshoot rather than guess it, and size the column so the frame exactly
+	// fills the pane; otherwise the few extra points conjure a horizontal
+	// scroller on an empty pane.
+	const CGFloat overshoot = MAX(0, _fsOutline.frame.size.width - _fsColumn.width);
 	const CGFloat clipW = _fsScroll.contentView.bounds.size.width;
-	const CGFloat target = ceil(MAX(maxW, clipW));
+	const CGFloat target = ceil(MAX(maxW, clipW - overshoot));
 	if (fabs(_fsColumn.width - target) > 0.5) _fsColumn.width = target;
+}
+
+// The archive table is 6 fixed columns wide (~970 pt), so in a narrow window a
+// horizontal scroller is legitimate once an archive is listed — but an empty
+// table has nothing to scroll, and the legacy bar would steal 19 pt of height
+// and summon a vertical one too. Scrollers only while there are rows.
+- (void)updateArchiveScrollers {
+	NSScrollView* sc = _table.enclosingScrollView;
+	if (!sc) return;
+	const BOOL hasRows = _table.numberOfRows > 0;
+	sc.hasVerticalScroller = hasRows;
+	sc.hasHorizontalScroller = hasRows;
 }
 - (void)fsClipFrameChanged:(NSNotification*)n { [self fitFsColumn]; }
 - (void)outlineViewItemDidExpand:(NSNotification*)n   { if (n.object == _fsOutline) [self fitFsColumn]; }
