@@ -6,7 +6,7 @@ API), so it handles every format 7-Zip supports.
 
 ## Status
 
-- ✅ 7-Zip engine (v26.01) fetched from 7-zip.org at build time (not vendored),
+- ✅ 7-Zip engine (v26.06) fetched from the official ip7z/7zip GitHub release at build time (not vendored),
   sha256-verified, and built as a universal arm64+x86_64 shared lib
   (`deps/7z.so`) via `deps/build-7z-engine.sh`.
 - ✅ In-process engine wrapper (`src/SevenZipEngine.{h,cpp}`) — `dlopen`s the

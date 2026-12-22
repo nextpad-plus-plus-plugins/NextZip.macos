@@ -22,12 +22,15 @@ BUNDLE="$SRC/CPP/7zip/Bundles/Format7zF"
 JOBS="$(sysctl -n hw.ncpu)"
 
 # ── bootstrap: fetch + verify + extract upstream 7-Zip if not present ──────────
-SZ_VER="2601"                       # 7-Zip 26.01 (2026-04-27)
+SZ_VER="2606"                       # 7-Zip 26.06 (2026-11-06)
 SZ_TARBALL="7z${SZ_VER}-src.tar.xz"
-SZ_URL="https://www.7-zip.org/a/${SZ_TARBALL}"
-SZ_SHA256="b2389e0e930b2f9a348cf0fe7d9870a46482a8ec044ee0bdf42e2136db31c3d6"
+# 7-zip.org's download page links the 26.x sources to the official GitHub
+# releases (www.7-zip.org/a/ no longer carries them). sha256 verified against
+# the SourceForge mirror copy on 2026-12-21.
+SZ_URL="https://github.com/ip7z/7zip/releases/download/26.06/${SZ_TARBALL}"
+SZ_SHA256="a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4"
 if [ ! -f "$BUNDLE/makefile" ]; then
-	echo "[7z] source not present — fetching 7-Zip ${SZ_VER} from 7-zip.org…"
+	echo "[7z] source not present — fetching 7-Zip ${SZ_VER}…"
 	TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 	curl -fL --retry 3 -o "$TMP/$SZ_TARBALL" "$SZ_URL"
 	echo "${SZ_SHA256}  ${TMP}/${SZ_TARBALL}" | shasum -a 256 -c -
@@ -62,11 +65,16 @@ fi
 x86_asm_flag="USE_ASM="
 command -v nasm >/dev/null 2>&1 && x86_asm_flag="USE_ASM=1"
 
+# Upstream's var_mac_*.mak hard-code their own -mmacosx-version-min (26.06:
+# 10.15 for x86_64, 11.0 for arm64), which beats MACOSX_DEPLOYMENT_TARGET.
+# Override MY_ARCH on the make command line so both slices carry OUR floor.
 echo "[7z] building arm64 (native asm)…"
-( cd "$BUNDLE" && make -s -j"$JOBS" -f ../../cmpl_mac_arm64.mak )
+( cd "$BUNDLE" && make -s -j"$JOBS" -f ../../cmpl_mac_arm64.mak \
+    MY_ARCH="-arch arm64 -mmacosx-version-min=${MACOSX_DEPLOYMENT_TARGET}" )
 
 echo "[7z] building x86_64 ($x86_asm_flag)…"
-( cd "$BUNDLE" && make -s -j"$JOBS" -f ../../cmpl_mac_x64.mak $x86_asm_flag )
+( cd "$BUNDLE" && make -s -j"$JOBS" -f ../../cmpl_mac_x64.mak $x86_asm_flag \
+    MY_ARCH="-arch x86_64 -mmacosx-version-min=${MACOSX_DEPLOYMENT_TARGET}" )
 
 ARM="$BUNDLE/b/m_arm64/7z.so"
 X64="$BUNDLE/b/m_x64/7z.so"
