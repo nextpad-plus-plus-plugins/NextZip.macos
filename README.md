@@ -38,7 +38,9 @@ password + progress sheets.
 ```sh
 deps/build-7z-engine.sh          # fetches + verifies + builds the universal 7z.so engine
 cmake -S . -B build && cmake --build build
-cmake --install build            # → ~/.nextpad++/plugins/NextZip/{NextZip.dylib, 7z.so}
+cmake --install build            # → ~/Library/Application Support/Nextpad++/plugins/NextZip/
+                                 #   {NextZip.dylib, 7z.so, License.txt, unRarLicense.txt,
+                                 #    resources/nzip.png, resources/nzip_dark.png}
 ```
 The first build downloads the 7-Zip source (~1.5 MB) from 7-zip.org and
 sha256-verifies it; subsequent builds reuse `deps/7zip/`.

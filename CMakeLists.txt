@@ -65,19 +65,26 @@ if(NEXTZIP_BUILD_PLUGIN)
   # Stamp the version into the dylib's Mach-O current_version (Plugins Admin reads it).
   target_link_options(NextZip PRIVATE "-Wl,-current_version,${PROJECT_VERSION}")
 
-  # install: the plugin dylib + the vendored universal 7z.so engine
-  set(PLUGIN_INSTALL_DIR "$ENV{HOME}/.nextpad++/plugins/NextZip")
+  # install: the plugin dylib + the vendored universal 7z.so engine + licences +
+  # the toolbar icon pair (the host looks for <hint> / <hint>_dark under
+  # resources/). This is also the release zip layout: stage with
+  # `DESTDIR=<tmp> cmake --install build`, then zip the NextZip/ folder.
+  set(PLUGIN_INSTALL_DIR "$ENV{HOME}/Library/Application Support/Nextpad++/plugins/NextZip")
   install(TARGETS NextZip DESTINATION "${PLUGIN_INSTALL_DIR}")
   install(FILES "${CMAKE_SOURCE_DIR}/deps/7z.so" DESTINATION "${PLUGIN_INSTALL_DIR}")
   install(FILES "${SZ}/DOC/License.txt" "${SZ}/DOC/unRarLicense.txt"
           DESTINATION "${PLUGIN_INSTALL_DIR}" OPTIONAL)
+  install(FILES "${CMAKE_SOURCE_DIR}/resources/nzip-light.png"
+          DESTINATION "${PLUGIN_INSTALL_DIR}/resources" RENAME nzip.png)
+  install(FILES "${CMAKE_SOURCE_DIR}/resources/nzip-dark.png"
+          DESTINATION "${PLUGIN_INSTALL_DIR}/resources" RENAME nzip_dark.png)
 endif()
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Target 2 — NextZip.app (standalone macOS app, same core)
 # ─────────────────────────────────────────────────────────────────────────────
 if(NEXTZIP_BUILD_APP)
-  set(NEXTZIP_APP_VERSION "1.0.2")
+  set(NEXTZIP_APP_VERSION "1.0.3")
 
   set(APP_SHELL_SOURCES
     shell-app/main.mm

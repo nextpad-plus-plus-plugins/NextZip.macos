@@ -129,8 +129,21 @@ extern "C" NPP_EXPORT const char* getName() { return PLUGIN_NAME; }
 
 extern "C" NPP_EXPORT FuncItem* getFuncsArray(int* nbF) { *nbF = NB_FUNC; return funcItem; }
 
+// Toolbar button that toggles the panel. The host resolves the icon file in the
+// plugin folder's resources/ (nzip.png, plus nzip_dark.png in dark mode) and
+// re-resolves it on theme change; _cmdIDs exist only once the host has
+// registered the FuncItems, hence NPPN_TBMODIFICATION.
+static void registerToolbarIcon() {
+	static bool done = false;
+	if (done || funcItem[0]._cmdID == 0) return;
+	nppData._sendMessage(nppData._nppHandle, NPPM_ADDTOOLBARICON_FORDARKMODE,
+	                     (uintptr_t)funcItem[0]._cmdID, (intptr_t)"nzip.png");
+	done = true;
+}
+
 extern "C" NPP_EXPORT void beNotified(SCNotification* n) {
 	if (!n) return;
+	if (n->nmhdr.code == NPPN_TBMODIFICATION) { registerToolbarIcon(); return; }
 	if (n->nmhdr.code == NPPN_FILESAVED && g_controller) {
 		// Map the saved buffer to its path; if it's a file we extracted from an
 		// archive, write the edits back into the archive.
