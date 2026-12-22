@@ -36,9 +36,18 @@ public:
 	bool        loadEngine();           // dlopen + resolve CreateObject
 	bool        isEngineLoaded() const;
 
-	// Open an archive and enumerate entries. Returns true on success.
-	bool        open(const std::string& archivePath);
+	// Open an archive and enumerate entries. Returns true on success. Split
+	// archives (x.part1.rar + x.part2.rar …, x.rar + x.r00 …) are followed across
+	// their volumes in the same folder. Archives with encrypted headers (7z -mhe,
+	// RAR -hp) need the password here: on failure lastErrorNeedsPassword() says
+	// whether a (different) password would help.
+	bool        open(const std::string& archivePath, const std::string& password = std::string());
 	void        close();
+
+	// After open(): number of volumes the archive spans (1 = not split), and the
+	// name of the first volume 7-Zip could not find ("" if the set is complete).
+	unsigned           volumeCount()   const { return m_volumes; }
+	const std::string& missingVolume() const { return m_missingVolume; }
 
 	const std::vector<NZEntry>& entries() const { return m_entries; }
 	const std::string& format() const { return m_format; }   // detected format name
@@ -57,10 +66,10 @@ public:
 	// Verify entries (decompress + CRC-check, no files written). indices empty = all.
 	bool test(const std::vector<uint32_t>& indices, const std::string& password = std::string());
 
-	// After the most recent extract()/test(): did it fail specifically because the
-	// archive is encrypted and the password was missing or wrong? Lets the UI
-	// prompt for a password and retry (Windows 7-Zip behaviour). Reset to false at
-	// the start of every extract()/test() call.
+	// After the most recent open()/extract()/test(): did it fail specifically
+	// because the archive is encrypted and the password was missing or wrong?
+	// Lets the UI prompt for a password and retry (Windows 7-Zip behaviour).
+	// Reset to false at the start of every open()/extract()/test() call.
 	bool lastErrorNeedsPassword() const { return m_needPassword; }
 
 	// Replace one entry's content with the bytes of localFile, rewriting the
@@ -123,7 +132,12 @@ private:
 	Impl*                m_impl;
 	std::vector<NZEntry> m_entries;
 	std::string          m_enginePath, m_format, m_error, m_archivePath;
-	bool                 m_needPassword = false;  // last extract/test failed on encryption
+	bool                 m_needPassword = false;  // last open/extract/test failed on encryption
+	unsigned             m_volumes = 1;           // volumes spanned by the open archive
+	std::string          m_missingVolume;         // first volume 7-Zip could not find
+
+	bool        classifyPasswordIssue(bool asked, bool defined, bool wrong, bool writeError) const;
+	std::string dataErrorText(const char* base) const;
 };
 
 #endif // NINEZIP_SEVENZIPENGINE_H

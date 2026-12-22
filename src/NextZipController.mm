@@ -439,12 +439,18 @@ BOOL looksLikeArchive(NSString* path) {
 - (void)openArchiveAtPath:(NSString*)path { [self openArchiveAtPath:path quiet:NO]; }
 - (void)openArchiveAtPath:(NSString*)path quiet:(BOOL)quiet {
 	[self ensurePanel];
-	if (!_engine->open(path.UTF8String)) {
-		if (!quiet) [self alert:@"Could not open archive" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
+	// Re-opening the archive already on screen (Refresh, save-back) reuses its
+	// password; anything else starts without one and may prompt (header-encrypted
+	// 7z/RAR). Quiet opens — single clicks in the file-system pane — never prompt.
+	NSString* seedPw = [path isEqualToString:_displayPath] ? _archivePassword : nil;
+	NSString* usedPw = nil;
+	if (![self openEngine:_engine.get() path:path initialPw:seedPw quiet:quiet usedPassword:&usedPw]) {
+		if (!quiet && !_engine->lastErrorNeedsPassword())
+			[self alert:@"Could not open archive" info:[NSString stringWithUTF8String:_engine->error().c_str()]];
 		return;
 	}
 	_displayPath = path;
-	_archivePassword = nil;            // a different archive → forget the cached password
+	_archivePassword = usedPw;         // a different archive → forget the cached password
 	_layers.clear();
 	_layers.push_back({ std::string(path.UTF8String), std::string() });
 
@@ -789,7 +795,8 @@ BOOL looksLikeArchive(NSString* path) {
 	NSString* enginePath = info[@"enginePath"];
 	if (enginePath.length) eng.setEnginePath(enginePath.UTF8String);
 	NSString* archivePath = info[@"archivePath"];
-	if (!archivePath.length || !eng.open(archivePath.UTF8String)) {
+	NSString* dragPw = info[@"password"];              // cached for the on-screen archive; "" if none
+	if (!archivePath.length || !eng.open(archivePath.UTF8String, dragPw.length ? std::string(dragPw.UTF8String) : std::string())) {
 		completionHandler(fail(eng.error())); return;
 	}
 	std::vector<uint32_t> idx;
@@ -910,6 +917,30 @@ BOOL looksLikeArchive(NSString* path) {
 	}
 }
 
+// Open an archive, prompting for a password when its HEADERS are encrypted
+// (7z -mhe, RAR -hp) and retrying until it opens or the user cancels. Quiet
+// mode never prompts. On NO: eng->lastErrorNeedsPassword() distinguishes a
+// cancelled prompt (stay silent) from a genuine open error (show eng->error()).
+- (BOOL)openEngine:(NextZipEngine*)eng
+              path:(NSString*)path
+         initialPw:(NSString*)initialPw
+             quiet:(BOOL)quiet
+      usedPassword:(NSString* _Nullable * _Nullable)outPw {
+	std::string pw = initialPw.length ? std::string(initialPw.UTF8String) : std::string();
+	BOOL retried = (initialPw.length > 0);
+	for (;;) {
+		if (eng->open(path.UTF8String, pw)) {
+			if (outPw) *outPw = pw.empty() ? nil : [NSString stringWithUTF8String:pw.c_str()];
+			return YES;
+		}
+		if (quiet || !eng->lastErrorNeedsPassword()) return NO;
+		NSString* entered = [NextZipDialogs promptPasswordForArchive:path.lastPathComponent wrong:retried];
+		if (entered == nil) return NO;           // user cancelled (needsPassword stays set)
+		pw = std::string(entered.UTF8String);
+		retried = YES;
+	}
+}
+
 // As above, for "Test archive" (no files written). Returns YES if the archive
 // verifies. On failure leaves eng->error() set for the caller to display; returns
 // NO silently if the user cancels the password prompt.
@@ -984,7 +1015,7 @@ BOOL looksLikeArchive(NSString* path) {
 		// dangling node and the just-saved file would appear to vanish until the
 		// next fresh open. Re-resolve the same path in the rebuilt tree instead.
 		std::vector<std::string> cwdPath = _cwd ? nodePath(_cwd) : std::vector<std::string>();
-		_engine->open(_archivePath.UTF8String);
+		_engine->open(_archivePath.UTF8String, _archivePassword.length ? std::string(_archivePassword.UTF8String) : std::string());
 		freeTree(_root); _root = buildTree(_engine->entries());
 		FMNode* dest = findDirByPath(_root, cwdPath);
 		[self navigateTo:dest ? dest : _root];
@@ -1146,9 +1177,13 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	if (!archivePath.length || !dest.length) return;
 	std::unique_ptr<NextZipEngine> eng(new NextZipEngine());   // fresh engine — don't disturb the open view
 	if (_enginePath.length) eng->setEnginePath(_enginePath.UTF8String);
-	if (!eng->open(archivePath.UTF8String)) {
-		[self alert:@"Extract failed" info:[NSString stringWithUTF8String:eng->error().c_str()]]; return;
+	NSString* openPw = nil;
+	if (![self openEngine:eng.get() path:archivePath initialPw:pw quiet:NO usedPassword:&openPw]) {
+		if (!eng->lastErrorNeedsPassword())            // a cancelled prompt stays silent
+			[self alert:@"Extract failed" info:[NSString stringWithUTF8String:eng->error().c_str()]];
+		return;
 	}
+	if (openPw.length) pw = openPw;                    // header password unlocks the data too
 	// Tarball descent, GATED to the .tar.gz/.tgz family: only when a
 	// single-stream wrapper's lone payload is a TAR do we extract the tar's
 	// files instead of the bare inner file. Anything else keeps the plain
@@ -1181,9 +1216,15 @@ static NSString* nzExtractFolderName(NSString* archivePath) {
 	NSString* a = [self singleArchiveSelection];
 	if (!a) { [self alert:@"Test archive" info:@"Select a single archive file first."]; return; }
 	NextZipEngine eng;
-	if (!eng.open(a.UTF8String)) { [self alert:@"Test failed" info:[NSString stringWithUTF8String:eng.error().c_str()]]; return; }
+	if (_enginePath.length) eng.setEnginePath(_enginePath.UTF8String);
+	NSString* openPw = nil;
+	if (![self openEngine:&eng path:a initialPw:nil quiet:NO usedPassword:&openPw]) {
+		if (!eng.lastErrorNeedsPassword())
+			[self alert:@"Test failed" info:[NSString stringWithUTF8String:eng.error().c_str()]];
+		return;
+	}
 	std::vector<uint32_t> none;
-	BOOL ok = [self testWithEngine:&eng indices:none initialPw:nil archiveName:a.lastPathComponent usedPassword:NULL];
+	BOOL ok = [self testWithEngine:&eng indices:none initialPw:openPw archiveName:a.lastPathComponent usedPassword:NULL];
 	unsigned long long files = 0, folders = 0, size = 0, packed = 0;
 	for (const NZEntry& e : eng.entries()) { if (e.isDir) folders++; else { files++; size += e.size; packed += e.packSize; } }
 	NSString* msg = [NSString stringWithFormat:

@@ -148,11 +148,92 @@ void NextZipEngine::close() {
 	m_format.clear();
 }
 
-bool NextZipEngine::open(const std::string& archivePath) {
+// ── open callback: serves further volumes + the open-time password ──────────
+// Without this, 7-Zip stops after the FIRST volume of a split archive (both RAR
+// handlers `break` when no IArchiveOpenVolumeCallback is offered), so a file
+// continuing into part 2 extracts truncated — reported as "wrong password" on an
+// encrypted set (GH #4) — and header-encrypted 7z/RAR can't be opened at all.
+namespace {
+using namespace NWindows::NFile;
+
+class COpenCB Z7_final :
+	public IArchiveOpenCallback,
+	public IArchiveOpenVolumeCallback,
+	public ICryptoGetTextPassword,
+	public CMyUnknownImp
+{
+	Z7_IFACES_IMP_UNK_3(IArchiveOpenCallback, IArchiveOpenVolumeCallback, ICryptoGetTextPassword)
+public:
+	FString  Dir;                      // folder of the archive (normalized, trailing '/')
+	UString  BaseName;                 // file name of the archive being opened
+	UInt64   BaseSize = 0;
+	UString  Password;
+	bool     PasswordIsDefined = false;
+	bool     PasswordWasAsked = false; // the handler needed a password to read headers
+	std::vector<std::string> Volumes;  // extra volumes it asked for and we found (UTF-8)
+};
+
+Z7_COM7F_IMF(COpenCB::SetTotal(const UInt64*, const UInt64*))     { return S_OK; }
+Z7_COM7F_IMF(COpenCB::SetCompleted(const UInt64*, const UInt64*)) { return S_OK; }
+
+// 7-Zip derives the next volume name from kpidName (x.part1.rar → x.part2.rar,
+// x.rar → x.r00 …) and asks GetStream for it.
+Z7_COM7F_IMF(COpenCB::GetProperty(PROPID propID, PROPVARIANT* value)) {
+	NCOM::CPropVariant prop;
+	switch (propID) {
+		case kpidName:  prop = BaseName; break;
+		case kpidSize:  prop = BaseSize; break;
+		case kpidIsDir: prop = false;    break;
+		default: break;
+	}
+	prop.Detach(value);
+	return S_OK;
+}
+
+Z7_COM7F_IMF(COpenCB::GetStream(const wchar_t* name, IInStream** inStream)) {
+	*inStream = NULL;
+	if (!name || !*name) return S_FALSE;
+	const UString uname(name);
+	const FString path = Dir + us2fs(uname);
+	CInFileStream* spec = new CInFileStream;
+	CMyComPtr<IInStream> stream(spec);
+	if (!spec->Open(path)) return S_FALSE;     // no such volume → the handler stops cleanly
+	AString a = UnicodeStringToMultiByte(uname, CP_UTF8);
+	Volumes.push_back(std::string(a.Ptr(), (size_t)a.Len()));
+	*inStream = stream.Detach();
+	return S_OK;
+}
+
+Z7_COM7F_IMF(COpenCB::CryptoGetTextPassword(BSTR* password)) {
+	PasswordWasAsked = true;
+	if (!PasswordIsDefined) return E_ABORT;    // no password yet → caller prompts + retries
+	return StringToBstr(Password, password);
+}
+} // namespace
+
+bool NextZipEngine::open(const std::string& archivePath, const std::string& password) {
 	close();
+	m_needPassword = false;
+	m_volumes = 1;
+	m_missingVolume.clear();
 	if (!loadEngine()) return false;
 
 	const FString fpath = us2fs(GetUnicodeString(archivePath.c_str()));
+
+	COpenCB* cb = new COpenCB;
+	CMyComPtr<IArchiveOpenCallback> cbPtr(cb);
+	{
+		std::string dir, name = archivePath;
+		if (size_t s = archivePath.find_last_of('/'); s != std::string::npos) {
+			dir = archivePath.substr(0, s + 1); name = archivePath.substr(s + 1);
+		}
+		cb->Dir = us2fs(GetUnicodeString(dir.c_str()));
+		if (!cb->Dir.IsEmpty()) NName::NormalizeDirPathPrefix(cb->Dir);
+		cb->BaseName = GetUnicodeString(name.c_str());
+		struct stat st;
+		if (::stat(archivePath.c_str(), &st) == 0) cb->BaseSize = (UInt64)st.st_size;
+	}
+	if (!password.empty()) { cb->Password = GetUnicodeString(password.c_str()); cb->PasswordIsDefined = true; }
 
 	for (const FmtId& fmt : kFormats) {
 		GUID clsid = FormatGUID(fmt.id);
@@ -164,16 +245,43 @@ bool NextZipEngine::open(const std::string& archivePath) {
 		CMyComPtr<IInStream> file = fileSpec;
 		if (!fileSpec->Open(fpath)) { m_error = "cannot open file: " + archivePath; return false; }
 
+		cb->Volumes.clear();
+		cb->PasswordWasAsked = false;
 		const UInt64 scanSize = 1 << 23;
-		if (arc->Open(file, &scanSize, NULL) == S_OK) {
+		if (arc->Open(file, &scanSize, cbPtr) == S_OK) {
 			m_impl->arc = arc;
 			m_format = fmt.name;
 			break;
 		}
+		// A handler that asked for a password has recognized the format: stop here
+		// rather than letting the signature scanners (gzip/xz/…) "find" a stream
+		// inside the encrypted bytes.
+		if (cb->PasswordWasAsked) break;
 	}
 
-	if (!m_impl->arc) { m_error = "not a recognized archive: " + archivePath; return false; }
+	if (!m_impl->arc) {
+		if (cb->PasswordWasAsked) {
+			m_needPassword = true;
+			m_error = password.empty() ? "password required" : "wrong password";
+		} else {
+			m_error = "not a recognized archive: " + archivePath;
+		}
+		return false;
+	}
 	m_archivePath = archivePath;
+	m_volumes = 1 + (unsigned)cb->Volumes.size();
+	{
+		// Split archives report the volume count and a "Missing volume : X" error.
+		NCOM::CPropVariant prop;
+		if (m_impl->arc->GetArchiveProperty(kpidNumVolumes, &prop) == S_OK && prop.vt == VT_UI4 && prop.ulVal > 0)
+			m_volumes = prop.ulVal;
+		prop.Clear();
+		if (m_impl->arc->GetArchiveProperty(kpidError, &prop) == S_OK && prop.vt == VT_BSTR && prop.bstrVal) {
+			std::string err = PropToUtf8(prop);
+			const char* tag = "Missing volume : ";
+			if (err.compare(0, strlen(tag), tag) == 0) m_missingVolume = err.substr(strlen(tag));
+		}
+	}
 
 	UInt32 num = 0;
 	m_impl->arc->GetNumberOfItems(&num);
@@ -360,18 +468,39 @@ bool NextZipEngine::extract(const std::vector<uint32_t>& indices, const std::str
 	// the callback was asked for a password and no genuine write error occurred —
 	// flag it so the UI can prompt and retry. WriteError (disk full etc.) is NOT a
 	// password problem even though it also aborts.
-	bool pwIssue = cb->PasswordWasAsked && !cb->WriteError;
+	const bool pwIssue = classifyPasswordIssue(cb->PasswordWasAsked, cb->PasswordIsDefined,
+	                                           cb->WrongPassword, cb->WriteError);
 	if (hr != S_OK) {
 		if (pwIssue) { m_needPassword = true; m_error = password.empty() ? "password required" : "wrong password"; }
-		else m_error = "extract failed";
+		else m_error = dataErrorText("extract failed");
 		return false;
 	}
 	if (cb->NumErrors) {
 		if (pwIssue) { m_needPassword = true; m_error = password.empty() ? "password required" : "wrong password"; }
-		else m_error = "extract completed with errors";
+		else m_error = dataErrorText("extract completed with errors");
 		return false;
 	}
 	return true;
+}
+
+// 7z can't tell a wrong password from corrupt data (both surface as a CRC/data
+// error), so by default any failure after a password request counts as a
+// password problem. On a split archive a truncated/missing volume ALSO fails
+// that way, which is how GH #4 got "invalid password" for a correct one — there
+// we trust only an explicit kWrongPassword (RAR5/zip verify the password itself)
+// or a missing password.
+bool NextZipEngine::classifyPasswordIssue(bool asked, bool defined, bool wrong, bool writeError) const {
+	if (!asked || writeError) return false;
+	if (!defined || wrong) return true;
+	const bool split = m_volumes > 1 || !m_missingVolume.empty();
+	return !split;
+}
+
+std::string NextZipEngine::dataErrorText(const char* base) const {
+	std::string s = base;
+	if (!m_missingVolume.empty()) s += " — missing volume: " + m_missingVolume;
+	else if (m_volumes > 1)       s += " (data error in a multi-volume archive)";
+	return s;
 }
 
 bool NextZipEngine::test(const std::vector<uint32_t>& indices, const std::string& password) {
@@ -386,15 +515,16 @@ bool NextZipEngine::test(const std::vector<uint32_t>& indices, const std::string
 	const UInt32* idx = sorted.empty() ? NULL : sorted.data();
 	const UInt32  num = sorted.empty() ? (UInt32)(Int32)-1 : (UInt32)sorted.size();
 	HRESULT hr = m_impl->arc->Extract(idx, num, BoolToInt(true), cbPtr);   // testMode = true
-	bool pwIssue = cb->PasswordWasAsked && !cb->WriteError;
+	const bool pwIssue = classifyPasswordIssue(cb->PasswordWasAsked, cb->PasswordIsDefined,
+	                                           cb->WrongPassword, cb->WriteError);
 	if (hr != S_OK) {
 		if (pwIssue) { m_needPassword = true; m_error = password.empty() ? "password required" : "wrong password"; }
-		else m_error = "test failed";
+		else m_error = dataErrorText("test failed");
 		return false;
 	}
 	if (cb->NumErrors) {
 		if (pwIssue) { m_needPassword = true; m_error = password.empty() ? "password required" : "wrong password"; }
-		else m_error = "test found errors (bad CRC / corrupt)";
+		else m_error = dataErrorText("test found errors (bad CRC / corrupt)");
 		return false;
 	}
 	return true;
