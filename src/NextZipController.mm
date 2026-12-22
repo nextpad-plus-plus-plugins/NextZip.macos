@@ -186,6 +186,8 @@ BOOL looksLikeArchive(NSString* path) {
 	NSOutlineView*                 _fsOutline;       // top pane: filesystem browser
 	NSScrollView*                  _fsScroll;        // its scroll view (horizontal scroller too)
 	NSTableColumn*                 _fsColumn;        // the single outline column, sized to content
+	NSSearchField*                 _fsFilterField;   // live name filter for the file-system pane
+	NSString*                      _fsFilter;        // current filter text ("" = none)
 	NSArray<NSURL*>*               _fsRoots;
 	NSMutableDictionary*           _fsChildrenCache; // NSURL → NSArray<NSURL*>
 	NSMenu*                        _fsMenu;          // top-pane right-click menu
@@ -288,6 +290,13 @@ BOOL looksLikeArchive(NSString* path) {
 	fstb.orientation = NSUserInterfaceLayoutOrientationHorizontal;
 	fstb.spacing = 6; fstb.translatesAutoresizingMaskIntoConstraints = NO;
 	[top addSubview:fstb];
+	// Live name filter for the tree, right of the toolbar (both shells).
+	_fsFilterField = [[NSSearchField alloc] init];
+	_fsFilterField.translatesAutoresizingMaskIntoConstraints = NO;
+	_fsFilterField.placeholderString = NZ(NZS_FILTER);
+	_fsFilterField.sendsWholeSearchString = NO;
+	_fsFilterField.delegate = self;             // -controlTextDidChange:
+	[top addSubview:_fsFilterField];
 
 	NSScrollView* fsScroll = [[NSScrollView alloc] initWithFrame:NSZeroRect];
 	fsScroll.translatesAutoresizingMaskIntoConstraints = NO;
@@ -315,10 +324,15 @@ BOOL looksLikeArchive(NSString* path) {
 	_fsChildrenCache = [NSMutableDictionary dictionary];
 	_fsRoots = @[ [NSURL fileURLWithPath:NSHomeDirectory() isDirectory:YES],
 	              [NSURL fileURLWithPath:@"/" isDirectory:YES] ];
+	// The filter gets its own full-width row under the toolbar, so it never
+	// imposes a minimum pane width (the toolbar already fills a narrow pane).
 	[NSLayoutConstraint activateConstraints:@[
 		[fstb.topAnchor constraintEqualToAnchor:top.topAnchor constant:6],
 		[fstb.leadingAnchor constraintEqualToAnchor:top.leadingAnchor constant:8],
-		[fsScroll.topAnchor constraintEqualToAnchor:fstb.bottomAnchor constant:4],
+		[_fsFilterField.topAnchor constraintEqualToAnchor:fstb.bottomAnchor constant:4],
+		[_fsFilterField.leadingAnchor constraintEqualToAnchor:top.leadingAnchor constant:8],
+		[_fsFilterField.trailingAnchor constraintEqualToAnchor:top.trailingAnchor constant:-8],
+		[fsScroll.topAnchor constraintEqualToAnchor:_fsFilterField.bottomAnchor constant:4],
 		[fsScroll.leadingAnchor constraintEqualToAnchor:top.leadingAnchor],
 		[fsScroll.trailingAnchor constraintEqualToAnchor:top.trailingAnchor],
 		[fsScroll.bottomAnchor constraintEqualToAnchor:top.bottomAnchor],
@@ -866,6 +880,13 @@ BOOL looksLikeArchive(NSString* path) {
 		if (da.boolValue != db.boolValue) return da.boolValue ? NSOrderedAscending : NSOrderedDescending;
 		return [a.lastPathComponent localizedCaseInsensitiveCompare:b.lastPathComponent];
 	}];
+	// Name filter (files and folders alike; the roots are never filtered).
+	if (_fsFilter.length) {
+		NSString* f = _fsFilter;
+		items = [items filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:^BOOL(NSURL* u, NSDictionary* b) {
+			return [u.lastPathComponent rangeOfString:f options:NSCaseInsensitiveSearch | NSDiacriticInsensitiveSearch].location != NSNotFound;
+		}]];
+	}
 	_fsChildrenCache[url] = items;
 	return items;
 }
