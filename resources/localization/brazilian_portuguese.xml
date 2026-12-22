@@ -21,6 +21,9 @@
       <Item id="1010" name="Informações"/>
       <Item id="1011" name="Filtro"/>
       <Item id="1012" name="Disco"/>
+      <Item id="1013" name="Todos os arquivos"/>
+      <Item id="1014" name="Somente arquivos"/>
+      <Item id="1015" name="Expanda pastas com arquivos"/>
       <Item id="1021" name="Nome"/>
       <Item id="1022" name="Tamanho"/>
       <Item id="1023" name="Embalado"/>

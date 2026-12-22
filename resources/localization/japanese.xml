@@ -21,6 +21,9 @@
       <Item id="1010" name="情報"/>
       <Item id="1011" name="フィルター"/>
       <Item id="1012" name="ディスク"/>
+      <Item id="1013" name="すべてのファイル"/>
+      <Item id="1014" name="アーカイブのみ"/>
+      <Item id="1015" name="アーカイブのあるフォルダーを展開する"/>
       <Item id="1021" name="名前"/>
       <Item id="1022" name="サイズ"/>
       <Item id="1023" name="詰め込まれた"/>

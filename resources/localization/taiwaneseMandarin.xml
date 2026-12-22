@@ -21,6 +21,9 @@
       <Item id="1010" name="資訊"/>
       <Item id="1011" name="過濾器"/>
       <Item id="1012" name="磁碟"/>
+      <Item id="1013" name="所有文件"/>
+      <Item id="1014" name="僅限檔案"/>
+      <Item id="1015" name="展開包含存檔的資料夾"/>
       <Item id="1021" name="名稱"/>
       <Item id="1022" name="尺寸"/>
       <Item id="1023" name="包裝好的"/>

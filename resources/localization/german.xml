@@ -21,6 +21,9 @@
       <Item id="1010" name="Infos"/>
       <Item id="1011" name="Filtern"/>
       <Item id="1012" name="Diskette"/>
+      <Item id="1013" name="Alle Dateien"/>
+      <Item id="1014" name="Nur Archive"/>
+      <Item id="1015" name="Erweitern Sie Ordner mit Archiven"/>
       <Item id="1021" name="Name"/>
       <Item id="1022" name="Größe"/>
       <Item id="1023" name="Verpackt"/>

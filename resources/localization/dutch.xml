@@ -21,6 +21,9 @@
       <Item id="1010" name="Info"/>
       <Item id="1011" name="Filteren"/>
       <Item id="1012" name="Schijf"/>
+      <Item id="1013" name="Alle bestanden"/>
+      <Item id="1014" name="Alleen archieven"/>
+      <Item id="1015" name="Vouw mappen uit met archieven"/>
       <Item id="1021" name="Naam"/>
       <Item id="1022" name="Grootte"/>
       <Item id="1023" name="Verpakt"/>

@@ -21,6 +21,9 @@
       <Item id="1010" name="Informacje"/>
       <Item id="1011" name="Filtruj"/>
       <Item id="1012" name="Dysk"/>
+      <Item id="1013" name="Wszystkie pliki"/>
+      <Item id="1014" name="Tylko archiwa"/>
+      <Item id="1015" name="Rozwiń foldery z archiwami"/>
       <Item id="1021" name="Imię"/>
       <Item id="1022" name="Rozmiar"/>
       <Item id="1023" name="Zapakowany"/>

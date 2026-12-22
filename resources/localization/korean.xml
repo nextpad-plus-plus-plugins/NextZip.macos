@@ -21,6 +21,9 @@
       <Item id="1010" name="정보"/>
       <Item id="1011" name="필터"/>
       <Item id="1012" name="디스크"/>
+      <Item id="1013" name="모든 파일"/>
+      <Item id="1014" name="아카이브만"/>
+      <Item id="1015" name="아카이브로 폴더 확장"/>
       <Item id="1021" name="이름"/>
       <Item id="1022" name="크기"/>
       <Item id="1023" name="포장됨"/>
